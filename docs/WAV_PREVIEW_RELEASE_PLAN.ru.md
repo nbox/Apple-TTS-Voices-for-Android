@@ -70,7 +70,7 @@ WAV. Нельзя проверять WAV manifest как будто он нах�
 
 ```sh
 REMOTE_MANIFEST=/path/to/Apple-tts-voices-Android-models/manifest.json \
-PREVIEW_REPOSITORY=https://github.com/<owner>/<main-app-repository> \
+PREVIEW_REPOSITORY=https://github.com/nbox/Apple-TTS-Voices-for-Android \
 ./build --online --device-candidate --preview-samples
 ```
 

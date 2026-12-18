@@ -64,23 +64,23 @@ The model repository gate is reproducible with
 `REMOTE_MANIFEST=/path/to/approved/remote-packages.json ./build --online`.
 The target preview-enabled gate additionally requires separate model/preview
 repository configuration and a complete approved WAV manifest (243/243).
-The current synthetic-manifest run completed all **299** unit tests, lint,
-release assembly, signature verification and alignment; it is still not a
-publishable build because the URLs are placeholders.
+The preview-enabled candidate completed all **299** unit tests, lint, release
+assembly, signature verification and alignment against the real model and preview
+manifests. It is not a public release because it uses a test key and physical
+ARM64 acceptance is still open.
 
 Latest local technical artifact: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`,
-33,928,401 bytes, SHA-256
-`3b8020794101a06796dd11b223f88abfaa1c41fd51b67ab0aa9e36b0ed68f281`.
-It embeds the synthetic manifest and is not a device candidate.
+33,948,099 bytes, SHA-256
+`c9b3d390fb01232b7ad0e582dde25db717339687dfbce59257c58fe101499aad`.
+It is the preview-enabled technical candidate, not a production release.
 
 The slim build now also delivers the shared Maui runtime (`maui-common`) as a
 separate verified remote package before the first Maui or Siri voice; it is not
 embedded in the APK.
 
-The target prerelease is preview-enabled. Before building it, obtain and approve
-all 243 WAVs in the main application repository, create `sample-links.json`, and
-configure separate model and preview repositories. A model-only APK remains an
-intermediate transport check, not the target manual candidate.
+The target prerelease is preview-enabled and the 243/243 sample manifest is
+published. The remaining gate is physical device acceptance. A model-only APK
+is only an intermediate transport check, not the target manual candidate.
 
 Manifest generation now reopens every staged ZIP and verifies its complete
 `AssetData/Contents/` entry set and payload SHA-256 before emitting release URLs.

@@ -63,7 +63,7 @@ manifest `243/243` в основном репозитории и раздели�
 
 ```sh
 REMOTE_MANIFEST=/path/to/approved/remote-packages.json \
-PREVIEW_REPOSITORY=https://github.com/<owner>/<main-app-repository> \
+PREVIEW_REPOSITORY=https://github.com/nbox/Apple-TTS-Voices-for-Android \
 ./build --online --device-candidate --preview-samples
 ```
 

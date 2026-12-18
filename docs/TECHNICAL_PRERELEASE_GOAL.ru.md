@@ -42,7 +42,7 @@ production release после этой проверки — production signing �
    удалённая revision повторно проверена при сборке кандидата.
 3. Собрать preview-enabled APK с реальным model manifest и отдельным
    `PREVIEW_REPOSITORY`:
-   `REMOTE_MANIFEST=/path/to/Apple-tts-voices-Android-models/manifest.json PREVIEW_REPOSITORY=https://github.com/<owner>/<app-repository> ./build --online --device-candidate --preview-samples`
+   `REMOTE_MANIFEST=/path/to/Apple-tts-voices-Android-models/manifest.json PREVIEW_REPOSITORY=https://github.com/nbox/Apple-TTS-Voices-for-Android ./build --online --device-candidate --preview-samples`
 4. Проверить APK inspection, arm64-only, отсутствие model assets и размер.
 5. Установить APK на физическое ARM64-устройство.
 6. Проверить download/install/synthesis/delete/reinstall для профилей всех backend.

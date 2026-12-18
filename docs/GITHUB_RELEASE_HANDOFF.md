@@ -1,6 +1,6 @@
 # GitHub release handoff
 
-> **Current state (2026-12-18):** repository `nbox/Apple-tts-voices-Android-models` and ordinary Release `model-pack-1.0.0` are published. All 29 assets are present and reachable. The old “create repository/upload assets” steps below are historical and no longer pending. The next gate is completing the full WAV preview set, separating model and preview repositories, then building the preview-enabled device candidate for physical ARM64 acceptance. Production signing remains post-acceptance.
+> **Current state (2026-12-18):** repository `nbox/Apple-tts-voices-Android-models` and ordinary Release `model-pack-1.0.0` are published. All 29 assets are present and reachable. The old “create repository/upload assets” steps below are historical and no longer pending. The model and preview repositories are separated, the full WAV preview set is published, and the preview-enabled device candidate is built. The next gate is physical ARM64 acceptance; production signing remains post-acceptance. Production signing remains post-acceptance.
 
 
 This document is the handoff from the local prerelease build to the first
@@ -72,13 +72,13 @@ exact sizes, hashes and payloads.
 
 ## WAV preview handoff
 
-`scratch/preview-staging-v2` contains 243 recovered WAV candidates. The target is a complete 243-profile preview set in the main application repository, not a partial publication. They are
-marked `REVIEW_REQUIRED`; they must not be published automatically. Each sample
-needs owner approval, a final repository revision, device/method metadata and
-an `APPROVED` entry in `docs/voices/sample-links.json`. The remaining 18
-all 243 profiles now have a local candidate; none is approved automatically.
+`scratch/preview-staging-v2` is historical staging evidence. The current main
+application repository contains the complete 243-profile preview set: every entry
+is `APPROVED` in `docs/voices/sample-links.json`, with repository revision,
+device/method provenance, size and SHA-256. No partial preview set is used.
 
-The missing historical candidates are:
+The following names are retained only as historical staging identifiers; they
+are no longer missing from the published manifest:
 
 ```text
 eloquence-chs-6.1
@@ -105,24 +105,23 @@ siri-yelena-source-1125
 
 The model repository and WAV preview repository are separate. The application must
 accept `modelRepository` for ZIP packages and `previewRepository` for
-`docs/voices/sample-links.json` and raw WAV files. The current build script does
-not yet expose this separation; add only this small configuration change before
-building the preview-enabled candidate.
+`docs/voices/sample-links.json` and raw WAV files. The separation is implemented: `modelRepository` supplies ZIP packages and
+`previewRepository` supplies `sample-links.json` and raw WAV files.
 
 ## Release gates still external
 
-- GitHub repository and release assets;
-- complete approved WAV manifest (243/243);
-- preview-enabled APK and physical ARM64 Android acceptance;
+- physical ARM64 Android acceptance;
+- production signing and public APK publication;
 - production keystore/signing decision.
 
-Until the real manifest and device acceptance are complete, the local APK is a
-technical artifact only, not a device candidate or public release.
+The real manifests are complete and the APK is a device candidate. Until physical
+ARM64 acceptance is complete, it remains a technical prerelease rather than a
+public release.
 
 The clean allowlisted source export was also checked with `./build --check-only`;
 catalog and public-tree checks pass without copying private runtime inputs.
 
 The latest locally verified technical artifact is
-`dist/LocalVoices-0.90.0-prerelease-arm64.apk` (33,928,401 bytes,
-SHA-256 `3b8020794101a06796dd11b223f88abfaa1c41fd51b67ab0aa9e36b0ed68f281`).
-It embeds the synthetic manifest and must not be used as the device candidate.
+`dist/LocalVoices-0.90.0-prerelease-arm64.apk` (33,948,099 bytes,
+SHA-256 `c9b3d390fb01232b7ad0e582dde25db717339687dfbce59257c58fe101499aad`).
+It is the preview-enabled technical candidate; it uses the real model and preview manifests and is signed with a test key.

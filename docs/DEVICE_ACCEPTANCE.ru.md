@@ -1,33 +1,39 @@
 # ARM64 device acceptance — current evidence
 
-> **Актуализация 2026-12-18:** APK-кандидат теперь может собираться с реальным manifest `model-pack-1.0.0`; synthetic manifest больше не является блокером. Physical ARM64 acceptance по-прежнему не выполнена.
+> Актуализация 2026-12-19: preview-enabled APK собран с реальными model и
+> preview manifest. Полная физическая ARM64-приёмка всё ещё не заявляется.
 
+## Completed offline and AVD gates
 
-## Completed offline gates
+- APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
+- SHA-256: `c9b3d390fb01232b7ad0e582dde25db717339687dfbce59257c58fe101499aad`
+- version: `0.90.0-prerelease` / versionCode `272`; package
+  `org.ttsresearch.localvoices`
+- online model manifest: Release `model-pack-1.0.0`, 28 research ZIP +
+  `maui-common`, 29/29 assets reachable
+- preview manifest: `READY`, 243/243 WAV, repository
+  `nbox/Apple-TTS-Voices-for-Android`
+- 299 unit tests, APK v2 signature, arm64-only, no models/WAV in APK, 16 KiB
+  zip alignment
+- AVD smoke acceptance completed on `LocalVoices_API35_ARM64` (Android 15/API
+  35, arm64-v8a, 4 KiB pages): install, launch, GitHub WAV preview with
+  spinner/playback, Samantha download/SHA/install/native synthesis/delete/reinstall,
+  Paya/Maui common path, Milena install, controls and mixed RU+Latin synthesis.
+- The same APK installed and launched on `LocalVoices_API35_ARM64_16K`
+  (arm64-v8a, page size 16384) without fatal/linker errors; GitHub preview was
+  also exercised there.
 
-- online release gate: 299 unit tests, lint and release assembly passed;
-- APK v2 signature and 16-KiB alignment passed;
-- APK contains only `arm64-v8a`, 243 catalogue profiles and 28 remote research
-  package entries;
-- no model assets or embedded OpenEVV bridge;
-- 28 staged research ZIPs and the separate `maui-common` ZIP match the exact
-  catalogue/runtime payload hashes.
-- build-report APK audit confirms arm64-only native libraries, remote manifest
-  presence and no model extensions. Current APK SHA-256 is recorded in
-  `dist/build-report.json`; its manifest is still synthetic and therefore not
-  a device candidate.
+Evidence: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`
+(and the recorded AVD screenshot).
 
 ## Not yet accepted
 
-Physical-device acceptance is still open. No Android device is currently visible
-to ADB (`adb devices -l` returned an empty list).
+A physical ARM64 Android device is not connected. Therefore the following remain
+open: complete 243-profile runtime matrix, interruption-based resume on device,
+full Siri/Eloquence/OpenEVV/remaining-backend synthesis matrix, and physical
+manual mixed-text/listening acceptance. AVD results do not replace the physical
+device gate.
 
-The registered private diagnostic AVD also cannot currently be resumed: its
-registration points to the Android 37 / Google APIs / 16-KiB ARM64 system-image
-directory, but that exact installed image directory is absent. The fail-closed
-launcher preserved the state and did not start a VM or modify the registration.
-
-To close this stage, either connect an ARM64 Android phone with USB debugging or
-restore the exact registered Android 37 / 16-KiB image. Then record, for at least
-one profile per backend and quality class: install, download, resume, SHA check,
-native synthesis, playback, cold restart, delete, reinstall and RU+EN fallback.
+To close this stage, connect an ARM64 Android phone with USB debugging and record
+PASS/FAIL rows for download, resume, SHA, install, synthesis, preview, playback,
+cold restart, delete, reinstall, controls and mixed RU+EN/fallback.

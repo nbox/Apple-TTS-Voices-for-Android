@@ -1,6 +1,6 @@
 # Baseline-приёмка Local Voices
 
-> **Актуализация 2026-12-18:** online-доставка 243 профилей подготовлена: 215 официальных Apple CDN + 28 research Release assets; все 29 Release assets прошли reachability probe. Целевой кандидат включает WAV preview из основного репозитория после подготовки полного manifest.
+> **Актуализация 2026-12-18:** online-доставка 243 профилей подготовлена: 215 официальных Apple CDN + 28 research Release assets; все 29 Release assets прошли reachability probe. Целевой кандидат включает WAV preview из основного репозитория; полный READY manifest опубликован и проверен.
 
 
 ## Эталон
@@ -43,7 +43,7 @@ Latin-региона остаётся явной настройкой польз
 - E2E-проверка на физическом ARM64-устройстве отсутствует.
 - Для research backend реализован общий online-контур: manifest, HTTPS Range,
   SHA-256, безопасная распаковка и атомарная активация. Реальные GitHub Release URL опубликованы и проверены; physical acceptance ещё не выполнена.
-- WAV manifest ещё не опубликован; 243 локальных кандидата требуют review и ручного одобрения.
+- WAV manifest опубликован в основном репозитории: READY, 243/243 APPROVED; удалённые URL и Content-Length проверены.
 
 ## Правило завершения baseline-этапа
 

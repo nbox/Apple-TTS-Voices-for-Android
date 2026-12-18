@@ -47,7 +47,7 @@ APK 0.80.3 и на новой сборке.
   подготовки текста.
 
 **Готово**, когда валидатор принимает реальный `READY` manifest и каждая запись
-имеет успешно проверенный архив. Это выполнено для model manifest; отдельный WAV manifest и раздельные repository settings ещё не закрыты.
+имеет успешно проверенный архив. Это выполнено для model manifest и WAV preview manifest; раздельные repository settings подключены в preview-enabled APK.
 
 ### 3. Slim APK
 
@@ -59,9 +59,10 @@ APK 0.80.3 и на новой сборке.
 - application ID, versionCode, release key утверждены владельцем.
 
 **Готово**, когда clean release APK проходит APK inspection, signature и 16 KiB
-alignment. Проверочный online APK уже собран с package ID
-`org.ttsresearch.localvoices`, version `0.90.0-prerelease`: 32 MB, 28 research
-packages в manifest, model assets и embedded OpenEVV bridge отсутствуют. Это
+alignment. Preview-enabled online APK уже собран с package ID
+`org.ttsresearch.localvoices`, version `0.90.0-prerelease`: 33,948,099 байт,
+28 research packages + Maui common в реальном manifest, model/WAV assets и
+embedded OpenEVV bridge отсутствуют. Это
 debug-проверка packaging path, не финальный подписанный релиз. Дополнительно
 собран release-вариант под локальным test-key: 32 MB, APK v2 signature и
 16-KiB zip alignment подтверждены. Публичный release key ещё не настроен.
@@ -102,12 +103,11 @@ manifest/validator/stager (включая проверку фактическо�
 исправлена проверка GitHub Release URI (валидные пути с начальным `/` теперь принимаются), добавлен
 регрессионный тест; 299 unit-тестов и lint проходят; online APK собран с
 публичным application ID без модельных bytes и без embedded OpenEVV bridge.
-После восстановления и ребейза инвентарь содержит точные WAV-кандидаты для
-243/243 профилей; все они остаются REVIEW_REQUIRED до ручного одобрения.
+Опубликованный preview manifest содержит 243/243 APPROVED записей; локальный
+инвентарь и публичная revision согласованы валидаторами.
 
-**Осталось:** разделение model/preview repository в коде и build-gate, полный
-WAV manifest 243/243, preview-enabled APK, физическая ARM64 приёмка, выбор
-application ID/подписи/versionCode и финальная release-сборка. До закрытия этих пунктов нельзя объявлять проект
+**Осталось:** физическая ARM64-приёмка и закрытие device acceptance-журнала.
+После неё — production signing и публичная release-сборка; это отдельный этап. До закрытия этих пунктов нельзя объявлять проект
 релизным.
 
 ### Правило mixed-text UX

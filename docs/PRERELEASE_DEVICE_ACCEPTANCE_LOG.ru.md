@@ -5,7 +5,7 @@
 ## Кандидат
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `13c3aa5fef41e641ab23b1510312e71ac2e6b140705964245a5911086fe02cf5`
+- SHA-256: `c9b3d390fb01232b7ad0e582dde25db717339687dfbce59257c58fe101499aad`
 - versionName: `0.90.0-prerelease`
 - versionCode: `272`
 - package: `org.ttsresearch.localvoices`
@@ -29,6 +29,18 @@
 | Manifest assets inside APK | PASS |
 | Signature / 16 KiB alignment | PASS |
 | Physical ARM64 device | PENDING |
+
+## Уже выполнено на AVD (не заменяет физический телефон)
+
+- `LocalVoices_API35_ARM64`, Android 15/API 35, arm64-v8a, 4096-byte pages: WAV
+  preview, spinner/playback, Samantha download/install/native synthesis/delete/reinstall,
+  Paya + Maui common, Milena install, controls и mixed RU+Latin.
+- `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install и
+  запуск APK, Compose UI и GitHub WAV preview без fatal/linker error.
+- Подробный JSON-журнал: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`.
+
+Открыто: физическое ARM64-устройство, полный backend/profile matrix и
+interruption-based resume.
 
 ## Строки ручной проверки
 
