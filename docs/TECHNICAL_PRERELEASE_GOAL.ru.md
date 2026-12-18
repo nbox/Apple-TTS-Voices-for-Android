@@ -39,7 +39,7 @@ production release после этой проверки — production signing �
 
 1. Реализовать и проверить разделение `modelRepository` и `previewRepository`.
 2. ~~Подготовить и проверить полный WAV manifest `243/243`~~ — выполнено;
-   перед device acceptance повторно проверить удалённую revision.
+   удалённая revision повторно проверена при сборке кандидата.
 3. Собрать preview-enabled APK с реальным model manifest и отдельным
    `PREVIEW_REPOSITORY`:
    `REMOTE_MANIFEST=/path/to/Apple-tts-voices-Android-models/manifest.json PREVIEW_REPOSITORY=https://github.com/<owner>/<app-repository> ./build --online --device-candidate --preview-samples`
@@ -48,7 +48,12 @@ production release после этой проверки — production signing �
 6. Проверить download/install/synthesis/delete/reinstall для профилей всех backend.
 7. Проверить resume, cold restart, параметры, WAV preview и mixed RU+EN/fallback.
 8. Сохранить журнал `PASS/FAIL` с APK SHA, устройством и profile ID.
-9. Исправить только обнаруженные дефекты и повторить acceptance.
+9. Исправить только обнаруженные дефекты и повторить acceptance. В ходе AVD-
+   проверки исправлена ошибка сопоставления transport-версий remote research
+   пакетов: теперь `tara-1029`, `eci-enu-6.1` и аналогичные tokens передаются
+   в loader без преобразования в UI-формат. После исправления Paya Enhanced
+   успешно скачан с Apple CDN, проверен SHA/payload и синтезирован; Maui common
+   обнаружен через реальный manifest.
 
 ## Не делать в рамках этой цели
 

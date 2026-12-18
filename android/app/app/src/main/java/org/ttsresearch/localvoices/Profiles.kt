@@ -977,6 +977,14 @@ object Profiles {
         ?.replace('-', '.')
         ?: profile.id.substringAfterLast('-')
 
+    /** Exact version token used by the remote package manifest.  Manifest
+     * versions are transport identifiers (for example `tara-1029` or
+     * `eci-enu-6.1`), whereas packageVersion() is the dotted human-facing
+     * value used by the UI and WAV metadata. */
+    fun manifestPackageVersion(profile: Profile): String = profile.packageKey
+        .takeIf { it.isNotBlank() }
+        ?: profile.id.substringAfterLast('-')
+
     fun versionQualifier(profile: Profile): String =
         if(all.count { it.locale==profile.locale && it.name==profile.name && it.quality==profile.quality }>1)
             ", версия ${packageVersion(profile)}" else ""

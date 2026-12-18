@@ -67,11 +67,10 @@ PREVIEW_REPOSITORY=https://github.com/<owner>/<main-app-repository> \
 ./build --online --device-candidate --preview-samples
 ```
 
-Текущий build-gate ещё требует небольшой реализации параметра
-`PREVIEW_REPOSITORY`; до неё `--preview-samples` остаётся проверкой только после
-появления `sample-links.json` в основном checkout. Gate требует настоящий model
-manifest, полный approved WAV manifest и доступность 29 model assets; production
-signing не требуется.
+`PREVIEW_REPOSITORY` задаёт отдельный репозиторий WAV preview; значение
+передаётся в build и встраивается только как конфигурация источника. Gate
+требует настоящий model manifest, полный approved WAV manifest и доступность 29
+model assets; production signing не требуется.
 
 The `READY` manifest contains 28 research voice packages plus one
 `shared_packages` entry named `maui-common`. That shared archive is downloaded,

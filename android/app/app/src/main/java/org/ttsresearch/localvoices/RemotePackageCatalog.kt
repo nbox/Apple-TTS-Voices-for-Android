@@ -70,7 +70,11 @@ object RemotePackageCatalog {
             require(seen.add(id)) { "Дубликат remote profile: $id" }
             val profile=Profiles.all.singleOrNull { it.id==id } ?: error("Неизвестный remote profile: $id")
             require(profile.backend==Backend.SIRI_RESEARCH || profile.backend==Backend.ELOQUENCE_RESEARCH)
-            require(id in required && row.getString("version")==Profiles.packageVersion(profile))
+            // The manifest carries the exact transport token.  Do not use the
+            // dotted UI version here: research identifiers intentionally keep
+            // hyphens (tara-1029, eci-enu-6.1), and Maui/Siri installs depend
+            // on this catalog parsing successfully to discover maui-common.
+            require(id in required && row.getString("version")==Profiles.manifestPackageVersion(profile))
             val url=row.getString("archive_url");require(releaseUrl(url,repository)) { "Небезопасный remote URL: $id" }
             val bytes=row.getLong("archive_bytes");require(bytes in 1..(2L*1024*1024*1024))
             val hash=row.getString("archive_sha256");require(sha.matches(hash))
@@ -105,7 +109,13 @@ object RemotePackageCatalog {
         }
         require(payload.keys==MauiCommonSpecs.files.keys)
         Parsed(result,RemoteSharedPackage("maui-common",sharedUrl,sharedBytes,sharedSha,revision,payload))
-      } catch(_:Exception) { Parsed(emptyList(),null) }
+      } catch(error:Exception) {
+        // Keep malformed manifests fail-closed; retain a private diagnostic
+        // cause so device acceptance can distinguish a rejected manifest from
+        // a transport failure without exposing it in the UI.
+        android.util.Log.e("LocalVoices", "remote manifest rejected", error)
+        Parsed(emptyList(),null)
+      }
     }
     @Volatile private var cached: Parsed?=null
     @Synchronized private fun parsed(context:Context): Parsed = cached ?: read(context).also { cached=it }
