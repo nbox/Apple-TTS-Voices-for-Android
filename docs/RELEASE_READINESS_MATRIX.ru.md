@@ -13,7 +13,7 @@
 | Research online packages | `RemotePackageCatalog.kt`, manifest validator | Реальный release проверен: В manifest входят 28 research-профилей + Maui common; официальные Vocalizer/Maui используют pinned Apple CDN metadata |
 | Maui common для Maui/Siri | `MauiCommonSpecs`, `VoiceStore`, `VoiceDownloads` | Реализовано и проверено hash-тестами |
 | Slim ARM64 APK без model assets | `dist/build-report.json` | Подтверждено локально |
-| WAV preview | `VoiceSamples.kt`, `VoiceSampleRules`, `validate_sample_manifest.py` | 243/243 локальных кандидата REVIEW_REQUIRED; READY manifest ещё не готов |
+| WAV preview | `VoiceSamples.kt`, `VoiceSampleRules`, `validate_sample_manifest.py` | READY manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android` (revision `d5f5d43dd2ff3c8430751f5e2a0bb66d78ecf820`); 243 URL HEAD/Content-Length совпали; device acceptance ещё не выполнена |
 | Production signing | Gradle signing configuration | Не настроено; есть только test-key |
 | Физическая ARM64-приёмка | `DEVICE_ACCEPTANCE.ru.md`, ADB | Не выполнена: устройство/AVD недоступны |
 | Публичная публикация | `GITHUB_RELEASE_HANDOFF.md` | Не выполнена |
@@ -38,3 +38,12 @@
 размеру и SHA-256 (`scratch/official-download-probe-2026-12-17.json`). Для
 `milena-compact-1.0.5` подтверждена двухчастная HTTP Range-загрузка, сборка
 полного архива и совпадение SHA-256 (`scratch/official-resume-probe-2026-12-17.json`).
+
+## Preview publication evidence (2026-12-18)
+
+- Репозиторий: `nbox/Apple-TTS-Voices-for-Android`.
+- READY manifest: 243/243 записей, pinned sample revision `16b5e49ccb82584861a7f7292b364c1083fb5165`; последующий HEAD `d5f5d43dd2ff3c8430751f5e2a0bb66d78ecf820` добавил provenance-поля.
+- HEAD-проверка: 243/243 HTTP 200 и совпадающий Content-Length.
+- Публичное дерево прошло `tools/check_public_tree.py`; host paths, keys и recovery evidence не публиковались.
+- APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`, SHA-256 `12eac80c059d7c52befbe9798268bb0c2659f22e5a75e6fc2ffadf5f124882b0`; arm64-only, model/WAV assets отсутствуют, manifest assets присутствуют, 299 unit tests, 16 KiB alignment.
+- Физическое устройство не подключено; device acceptance не заявляется.

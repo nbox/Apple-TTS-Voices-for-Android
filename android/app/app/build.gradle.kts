@@ -183,7 +183,10 @@ android {
         kotlin.srcDir(if(siriResearch) "src/siriResearch/java" else "src/siriUnavailable/java")
     }
     stagePreviewManifest?.let { stage ->
-        sourceSets["main"].assets.srcDir(stagedPreviewManifest)
+        // The Android SourceSet API rejects Provider instances on recent AGP;
+        // wire the generated directory as a concrete path and retain the task
+        // dependency so the manifest is staged before asset merging.
+        sourceSets["main"].assets.srcDir(stagedPreviewManifest.get().asFile)
         tasks.matching { it.name=="mergeDebugAssets" || it.name=="mergeReleaseAssets" || it.name.contains("lint",ignoreCase=true) }.configureEach { dependsOn(stage) }
     }
     // Local K1 diagnostic only. Never include voice DATs in the distributable build.
