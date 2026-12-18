@@ -193,7 +193,7 @@ private val actionShape=RoundedCornerShape(10.dp)
                             Box(Modifier.weight(1f).fillMaxHeight()) {
                                 Column(Modifier.widthIn(max=1040.dp*fontScale).fillMaxWidth().verticalScroll(pageScroll).padding(bottom=24.dp)) {
                                     if(voiceList) BackLink("Назад к настройкам языка") { voiceList=false }
-                                    LanguagePage(activeLocale,voiceList,state,download,playback,busy,manager,downloads,preview,BuildConfig.PREVIEW_SAMPLES && update.repository.isNotEmpty(),
+                                    LanguagePage(activeLocale,voiceList,state,download,playback,busy,manager,downloads,preview,BuildConfig.PREVIEW_SAMPLES && (update.repository.ifBlank { BuildConfig.PREVIEW_REPOSITORY }).isNotEmpty(),
                                         { voiceList=it },{ locale=it },{ deleteCandidate=it })
                                 }
                             }
@@ -205,7 +205,7 @@ private val actionShape=RoundedCornerShape(10.dp)
                                 BackLink(if(voiceList) "Назад к настройкам языка" else "Назад к списку языков") {
                                     if(voiceList) voiceList=false else locale=""
                                 }
-                                LanguagePage(locale,voiceList,state,download,playback,busy,manager,downloads,preview,BuildConfig.PREVIEW_SAMPLES && update.repository.isNotEmpty(),
+                                LanguagePage(locale,voiceList,state,download,playback,busy,manager,downloads,preview,BuildConfig.PREVIEW_SAMPLES && (update.repository.ifBlank { BuildConfig.PREVIEW_REPOSITORY }).isNotEmpty(),
                                     { voiceList=it },{ locale=it },{ deleteCandidate=it })
                             }
                             Spacer(Modifier.height(24.dp))
@@ -569,7 +569,7 @@ private val actionShape=RoundedCornerShape(10.dp)
 }
 @Composable private fun AppSettingsDialog(update: AppUpdateState,onDismiss: ()->Unit,
                                         onSave: (String)->Unit,onCheck: (String)->Unit,onShare: ()->Unit) {
-    var repository by rememberSaveable(update.repository) { mutableStateOf(update.repository) }
+    var repository by rememberSaveable(update.repository) { mutableStateOf(update.repository.ifBlank { BuildConfig.PREVIEW_REPOSITORY }) }
     val repositoryValid=repository.isBlank() || GitHubReleaseRules.repository(repository)!=null
     val valid=repositoryValid
     AlertDialog(onDismissRequest=onDismiss,containerColor=MaterialTheme.colorScheme.surface,title={ Text("Настройки") },
