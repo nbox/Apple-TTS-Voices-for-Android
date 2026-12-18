@@ -16,6 +16,9 @@ production release после этой проверки — production signing �
 Полный порядок подготовки WAV зафиксирован в
 [WAV_PREVIEW_RELEASE_PLAN.ru.md](WAV_PREVIEW_RELEASE_PLAN.ru.md).
 
+Текущий preview manifest уже опубликован и проверен: `READY`, 243/243,
+`https://github.com/nbox/Apple-TTS-Voices-for-Android`.
+
 ## Обязательные свойства APK
 
 - slim ARM64 APK без голосовых моделей внутри;
@@ -35,7 +38,8 @@ production release после этой проверки — production signing �
 ## Порядок работы
 
 1. Реализовать и проверить разделение `modelRepository` и `previewRepository`.
-2. Подготовить и проверить полный WAV manifest `243/243` в основном репозитории.
+2. ~~Подготовить и проверить полный WAV manifest `243/243`~~ — выполнено;
+   перед device acceptance повторно проверить удалённую revision.
 3. Собрать preview-enabled APK с реальным model manifest и отдельным
    `PREVIEW_REPOSITORY`:
    `REMOTE_MANIFEST=/path/to/Apple-tts-voices-Android-models/manifest.json PREVIEW_REPOSITORY=https://github.com/<owner>/<app-repository> ./build --online --device-candidate --preview-samples`
@@ -55,7 +59,7 @@ production release после этой проверки — production signing �
 
 ## Критерий завершения
 
-Цель закрыта, когда полный WAV manifest опубликован, preview-enabled APK
-установлен на физическом ARM64-устройстве, обязательные сценарии пройдены и
-сохранён журнал результатов. После этого остаются только production signing и
-public release APK.
+Цель закрыта, когда preview-enabled APK установлен на физическом ARM64-
+устройстве, обязательные сценарии пройдены и сохранён журнал результатов.
+WAV manifest и APK уже подготовлены; device acceptance остаётся открытым.
+После него остаются только production signing и public release APK.

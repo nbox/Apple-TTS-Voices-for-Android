@@ -91,10 +91,16 @@ python3 tools/audit_delivery_coverage.py \
 The audit expects 215 pinned Apple CDN entries and 28 research Release entries;
 it does not replace device acceptance.
 
-The target prerelease enables the WAV preview button only when a reviewed
-`docs/voices/sample-links.json` must contain the complete 243-profile set. The
-243 locally recovered candidates remain `REVIEW_REQUIRED` until manually
-approved, and the main-repository preview manifest is not yet published.
+The target prerelease enables the WAV preview button only with the reviewed
+`docs/voices/sample-links.json`. The current main-repository manifest is
+`READY`, covers all 243 catalogue profiles, and uses the immutable revision
+`16b5e49ccb82584861a7f7292b364c1083fb5165`.
+
+The app keeps `modelRepository` (ZIP model release) separate from
+`previewRepository` (WAV repository). The latter is configurable in Settings,
+defaults to the published repository in a fresh prerelease install, and is
+used by the sample downloader. GitHub CDN redirects are followed before the
+size, SHA-256 and RIFF/WAVE checks.
 
 Without `--online`, `./build` retains the historical bundled research mode for
 recovery work and must not be used as the slim prerelease command.
