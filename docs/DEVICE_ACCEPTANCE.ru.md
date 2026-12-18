@@ -28,8 +28,8 @@ Evidence: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`
 
 ## Not yet accepted
 
-A physical ARM64 Android device is not connected. Therefore the following remain
-open: complete 243-profile runtime matrix, interruption-based resume on device,
+A physical ARM64 Android device is not connected; owner acceptance will be
+performed separately. Therefore the following remain open for owner verification: complete 243-profile runtime matrix, interruption-based resume on device,
 full Siri/Eloquence/OpenEVV/remaining-backend synthesis matrix, and physical
 manual mixed-text/listening acceptance. AVD results do not replace the physical
 device gate.

@@ -39,8 +39,8 @@
   запуск APK, Compose UI и GitHub WAV preview без fatal/linker error.
 - Подробный JSON-журнал: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`.
 
-Открыто: физическое ARM64-устройство, полный backend/profile matrix и
-interruption-based resume.
+Передано владельцу: физическое ARM64-устройство и итоговая ручная проверка.
+На AVD остаются непроверенными полный backend/profile matrix и interruption-based resume.
 
 ## Строки ручной проверки
 

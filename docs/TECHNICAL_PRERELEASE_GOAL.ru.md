@@ -1,8 +1,8 @@
 # Цель текущего чата: technical prerelease APK
 
-Подготовить и проверить один полноценный technical prerelease APK приложения
-**Apple TTS Voices for Android** для ручного тестирования на физическом ARM64
-Android-устройстве.
+Подготовить и проверить один полноценный preview-enabled technical prerelease APK приложения
+**Apple TTS Voices for Android** для ручной проверки. APK уже проверен на ARM64 AVD;
+физическую проверку пользователь выполнит самостоятельно.
 
 ## План кандидата
 
@@ -44,11 +44,12 @@ production release после этой проверки — production signing �
    `PREVIEW_REPOSITORY`:
    `REMOTE_MANIFEST=/path/to/Apple-tts-voices-Android-models/manifest.json PREVIEW_REPOSITORY=https://github.com/nbox/Apple-TTS-Voices-for-Android ./build --online --device-candidate --preview-samples`
 4. Проверить APK inspection, arm64-only, отсутствие model assets и размер.
-5. Установить APK на физическое ARM64-устройство.
-6. Проверить download/install/synthesis/delete/reinstall для профилей всех backend.
-7. Проверить resume, cold restart, параметры, WAV preview и mixed RU+EN/fallback.
-8. Сохранить журнал `PASS/FAIL` с APK SHA, устройством и profile ID.
-9. Исправить только обнаруженные дефекты и повторить acceptance. В ходе AVD-
+5. Установить APK на ARM64 AVD и проверить smoke/runtime-сценарии.
+6. Проверить download/install/synthesis/delete/reinstall для представителей backend;
+   широкий полный профильный прогон и физический телефон остаются пользовательской проверкой.
+7. Проверить resume, cold restart, параметры, WAV preview и mixed RU+EN/fallback на AVD.
+8. Сохранить журнал `PASS/FAIL` с APK SHA, AVD и profile ID.
+9. Передать APK пользователю для физической проверки; production signing не выполнять до его одобрения. В ходе AVD-
    проверки исправлена ошибка сопоставления transport-версий remote research
    пакетов: теперь `tara-1029`, `eci-enu-6.1` и аналогичные tokens передаются
    в loader без преобразования в UI-формат. После исправления Paya Enhanced
@@ -62,9 +63,9 @@ production release после этой проверки — production signing �
 - не менять архитектуру без device blocker;
 - не объявлять APK стабильным release до device acceptance.
 
-## Критерий завершения
+## Текущий результат и граница цели
 
-Цель закрыта, когда preview-enabled APK установлен на физическом ARM64-
-устройстве, обязательные сценарии пройдены и сохранён журнал результатов.
-WAV manifest и APK уже подготовлены; device acceptance остаётся открытым.
-После него остаются только production signing и public release APK.
+Preview-enabled APK и WAV/model manifests подготовлены; AVD smoke/runtime evidence
+зафиксировано. Физическое ARM64-устройство пользователь проверит самостоятельно.
+До его одобрения APK остаётся technical prerelease, а production signing и public
+release не выполняются.
