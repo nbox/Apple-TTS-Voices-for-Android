@@ -1,19 +1,19 @@
 # Матрица готовности к первому prerelease
 
-> **Актуализация 2026-12-18:** real model manifest и Release `model-pack-1.0.0` опубликованы; 29/29 assets доступны. Synthetic-manifest блокер снят. READY WAV manifest 243/243 опубликован в отдельном previewRepository; APK собран. Остался физический ARM64 device acceptance.
+> **Актуализация 2026-12-19:** real model manifest и Release `model-pack-1.0.0` опубликованы; 29/29 assets доступны. Synthetic-manifest блокер снят. READY WAV manifest 243/243 опубликован в отдельном previewRepository; APK собран. Остался физический ARM64 device acceptance.
 
 
 | Требование | Авторитетное свидетельство | Статус |
 |---|---|---|
 | Список языков и поиск | `VoiceScreens.kt`, `BASELINE_ACCEPTANCE.ru.md` | Готово в коде; физический UI-прогон не выполнен |
 | Экран языка и параметры | `VoiceScreens.kt`, `LanguageSettingsStore` | Готово в коде; физический UI-прогон не выполнен |
-| Скачивание, resume, SHA, установка и удаление | `VoiceDownloads.kt`, `VoiceStore.kt`, unit-тесты, CDN probe reports | Код и transport-путь проверены; 215 official CDN HEAD + 8 полных ZIP + один реальный Range resume; research GitHub download и device install не подтверждены |
+| Скачивание, resume, SHA, установка и удаление | `VoiceDownloads.kt`, `VoiceStore.kt`, unit-тесты, CDN probe reports | Код и transport-путь проверены; 215 official CDN HEAD + 8 полных ZIP + один реальный Range resume; Siri Simone и Eloquence Reed скачаны, установлены и синтезированы на ARM64 AVD; resume и полный physical matrix остаются открытыми |
 | Список моделей, группы, размер, версия, Experimental | `VoiceScreens.kt`, каталог 243 профилей | Готово в коде |
 | Mixed RU+EN, fallback и skip неподдерживаемых фрагментов | `NativeBackend.kt`, `ScriptRouterTest.kt` | Маршрутизация есть; skip-UX и физический прогон ещё не приняты |
 | Research online packages | `RemotePackageCatalog.kt`, manifest validator | Реальный release проверен: В manifest входят 28 research-профилей + Maui common; официальные Vocalizer/Maui используют pinned Apple CDN metadata |
 | Maui common для Maui/Siri | `MauiCommonSpecs`, `VoiceStore`, `VoiceDownloads` | Реализовано; Maui common и Siri Simone 1276 проверены на ARM64 AVD после canonical-path fix |
 | Slim ARM64 APK без model assets | `dist/build-report.json` | Подтверждено локально |
-| WAV preview | `VoiceSamples.kt`, `VoiceSampleRules`, `validate_sample_manifest.py` | READY manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android`; sample revision `16b5e49ccb82584861a7f7292b364c1083fb5165`; 243 URL HEAD/Content-Length совпали; device acceptance ещё не выполнена |
+| WAV preview | `VoiceSamples.kt`, `VoiceSampleRules`, `validate_sample_manifest.py` | READY manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android`; sample revision `16b5e49ccb82584861a7f7292b364c1083fb5165`; 243 URL HEAD/Content-Length совпали; WAV preview со spinner/playback проверен на 4 KiB и 16 KiB ARM64 AVD; physical acceptance ещё не выполнена |
 | Production signing | Gradle signing configuration | Не настроено; есть только test-key |
 | Физическая ARM64-приёмка | `DEVICE_ACCEPTANCE.ru.md`, ADB | Не выполнена: устройство/AVD недоступны |
 | Публичная публикация | `GITHUB_RELEASE_HANDOFF.md` | Не выполнена |

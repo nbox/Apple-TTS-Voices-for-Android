@@ -1,6 +1,6 @@
 # План доведения Local Voices до предрелизного состояния
 
-> **Снимок состояния на 2026-12-18.** Реальный model manifest опубликован отдельно в `nbox/Apple-tts-voices-Android-models`, тег `model-pack-1.0.0`; доступны 28 research-пакетов и `maui-common` (29 Release assets), probe прошёл. READY preview manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android`; 243/243 WAV URL прошли HEAD/Content-Length. До завершения остаётся физическая ARM64-приёмка.
+> **Снимок состояния на 2026-12-19.** Реальный model manifest опубликован отдельно в `nbox/Apple-tts-voices-Android-models`, тег `model-pack-1.0.0`; доступны 28 research-пакетов и `maui-common` (29 Release assets), probe прошёл. READY preview manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android`; 243/243 WAV URL прошли HEAD/Content-Length. До завершения остаётся физическая ARM64-приёмка.
 
 
 Эталон поведения — последний сохранившийся APK **0.80.3 Siri Numeric**.
