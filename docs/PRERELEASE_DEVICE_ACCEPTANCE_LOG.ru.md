@@ -37,6 +37,9 @@
   Paya + Maui common, Milena install, controls и mixed RU+Latin.
 - `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install и
   запуск APK, Compose UI и GitHub WAV preview без fatal/linker error.
+- Eloquence Reed (`eloquence-reed-enu-6.1`) скачан из remote package и успешно
+  выполнил native synthesis на ARM64 AVD; PCM 69 509 байт, evidence в
+  `experiments/preview-device-acceptance-20261218T1625Z/eloquence-reed-logcat.txt`.
 - Подробный JSON-журнал: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`.
 
 Передано владельцу: физическое ARM64-устройство и итоговая ручная проверка.
