@@ -24,8 +24,9 @@ WAV. Нельзя проверять WAV manifest как будто он нах�
 - утверждённого и опубликованного `sample-links.json` пока нет;
 - ни один WAV пока не считается production preview.
 
-Инвентаризация: `scratch/artifacts/historical-preview-inventory-repaired.json`.
-Staging-каталог: `scratch/preview-staging-v3/`.
+Локальные доказательства происхождения хранятся вне публичного checkout;
+публичный результат — `docs/voices/sample-links.json` в
+`nbox/Apple-TTS-Voices-for-Android`.
 
 ## Этапы
 
