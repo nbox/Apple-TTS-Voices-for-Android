@@ -75,8 +75,14 @@ class AppUpdates private constructor(context: Context) {
     private val listeners=mutableSetOf<(AppUpdateState)->Unit>()
     private var generation=0L
     private var automaticallyChecked=false
-    @Volatile var state=AppUpdateState(repository=GitHubReleaseRules.repository(
-        preferences.getString("github_repository","").orEmpty())?.url.orEmpty());private set
+    @Volatile var state=AppUpdateState(repository=run {
+        // Keep the published preview repository visible on a fresh install;
+        // an explicit empty value still disables network features.
+        val configured=if(preferences.contains("github_repository"))
+            preferences.getString("github_repository","").orEmpty()
+        else BuildConfig.PREVIEW_REPOSITORY
+        GitHubReleaseRules.repository(configured)?.url.orEmpty()
+    });private set
 
     @Synchronized fun observe(listener: (AppUpdateState)->Unit) { listeners.add(listener);listener(state) }
     @Synchronized fun remove(listener: (AppUpdateState)->Unit) { listeners.remove(listener) }

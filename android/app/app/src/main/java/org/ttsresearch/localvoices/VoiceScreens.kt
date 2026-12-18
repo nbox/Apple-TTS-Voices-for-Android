@@ -526,7 +526,7 @@ private val actionShape=RoundedCornerShape(10.dp)
                 }) {
                     Text(if(selected) "Выбран" else "Выбрать")
                 } else DownloadButton(profile,download,busy,downloads,Modifier.weight(1f))
-                if(playback.busy && playback.profileId==profile.id) IconAction(Glyph.Stop,"${playback.stopAction} ${Profiles.actionName(profile)}",onClick={ preview.stop() })
+                if(playback.busy && playback.profileId==profile.id) LoadingAction("${playback.stopAction} ${Profiles.actionName(profile)}",onClick={ preview.stop() })
                 else IconAction(Glyph.Play,if(installed) "Прослушать ${Profiles.actionName(profile)}"
                     else "Прослушать предзаписанный образец ${Profiles.actionName(profile)} без установки",
                     enabled=!busy && (installed || (sampleConfigured && VoiceSampleRules.eligible(profile))),
@@ -613,7 +613,9 @@ private val actionShape=RoundedCornerShape(10.dp)
             onClick={ if(stopping) preview.stop() else if(installed) preview.start(profile) else preview.sample(profile) },shape=actionShape,
             modifier=modifier.heightIn(min=48.dp).semantics { contentDescription=if(stopping) "${playback.stopAction} ${Profiles.actionName(profile)}"
                 else if(installed) "Прослушать ${Profiles.actionName(profile)}" else "Прослушать предзаписанный образец ${Profiles.actionName(profile)} без установки" }) {
-            AppGlyph(if(stopping) Glyph.Stop else Glyph.Play);Spacer(Modifier.width(8.dp));Text(if(stopping) if(playback.exporting) playback.stopAction else "Остановить"
+            if(stopping) CircularProgressIndicator(Modifier.size(20.dp),strokeWidth=2.dp)
+            else AppGlyph(Glyph.Play)
+            Spacer(Modifier.width(8.dp));Text(if(stopping) if(playback.exporting) playback.stopAction else "Остановить"
                 else if(installed) "Прослушать" else "Образец голоса")
         }
     }
@@ -696,7 +698,7 @@ private val actionShape=RoundedCornerShape(10.dp)
 
 @Composable private fun ProfileOperationStatus(profile: Profile,download: DownloadState,playback: PreviewState) {
     val downloading=download.profileId==profile.id && (download.busy || download.phase.startsWith("Ошибка"))
-    val playing=playback.profileId==profile.id && (playback.busy || playback.phase.startsWith("Ошибка"))
+    val playing=playback.profileId==profile.id && playback.phase.startsWith("Ошибка")
     if(!downloading && !playing) return
     val error=(downloading && download.phase.startsWith("Ошибка")) || (playing && playback.phase.startsWith("Ошибка"))
     Surface(Modifier.fillMaxWidth().padding(top=12.dp),shape=panelShape,
@@ -725,6 +727,11 @@ private val actionShape=RoundedCornerShape(10.dp)
 /** Small code-native icons: no bitmap assets or additional icon dependency.
  * The parent action provides the full accessible name; decorative glyphs are silent. */
 private enum class Glyph { Back,Next,Check,Play,Stop,Download,Delete,Share,Settings,Search,Close,Minus,Plus,Reset,Retry }
+@Composable private fun LoadingAction(label: String,onClick: ()->Unit) {
+    IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics { contentDescription=label }) {
+        CircularProgressIndicator(Modifier.size(22.dp),strokeWidth=2.dp)
+    }
+}
 @Composable private fun IconAction(glyph: Glyph,label: String,enabled: Boolean=true,onClick: ()->Unit,tint: Color=MaterialTheme.colorScheme.primary) {
     IconButton(onClick=onClick,enabled=enabled,modifier=Modifier.size(48.dp).semantics { contentDescription=label }) {
         AppGlyph(glyph,tint=if(enabled) tint else MaterialTheme.colorScheme.onSurface.copy(alpha=.38f))

@@ -46,12 +46,18 @@ class VoicePreview private constructor(private val context: Context) {
         // Installed voices always use the existing local synthesis and user
         // settings, even if a caller has an older installation snapshot.
         if(VoiceStore(context).installed(profile)) { begin(profile,null);return }
-        val repository=BuildConfig.PREVIEW_REPOSITORY
+        val preferences=context.getSharedPreferences("app-settings",Context.MODE_PRIVATE)
+        val configured=if(preferences.contains("github_repository"))
+            preferences.getString("github_repository","").orEmpty()
+        else BuildConfig.PREVIEW_REPOSITORY
+        val repository=GitHubReleaseRules.repository(configured)?.url.orEmpty()
         if(GitHubReleaseRules.repository(repository)==null || !VoiceSampleRules.eligible(profile)) return
         val run=Run(profile,System.currentTimeMillis());run.prerecorded=true;run.failure=Failure.SAMPLE;current=run
         run.report.put("own_native_backend",false).put("network_used_for_sample",true)
             .put("method","PRE_RECORDED_SAMPLE")
-        emit(PreviewState(profile.id,"Загрузка предзаписанного образца GitHub",true))
+        // Network preparation is represented by the action spinner. Do not
+        // duplicate it with a persistent technical status sentence.
+        emit(PreviewState(profile.id,"",true))
         worker.execute {
             try {
                 val directory=audioDirectory(context.filesDir.canonicalFile,false,run.at)
@@ -149,8 +155,7 @@ class VoicePreview private constructor(private val context: Context) {
                 if(active(run)) {
                     if(run.canceled.get()) finish(run,"STOPPED") else {
                         run.report.put("media_duration_ms",p.duration).put("playback_started_at",System.currentTimeMillis())
-                        emit(PreviewState(run.profile.id,if(run.prerecorded) "Предзаписанный образец ${run.profile.name} · настройки не применяются"
-                            else "Воспроизводится ${run.profile.name}",true));p.start()
+                        emit(PreviewState(run.profile.id,"",true));p.start()
                     }
                 }
             }

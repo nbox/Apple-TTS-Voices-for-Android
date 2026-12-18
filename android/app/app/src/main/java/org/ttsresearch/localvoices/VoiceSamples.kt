@@ -77,7 +77,9 @@ internal object VoiceSamples {
         val connection=URL(url).openConnection() as HttpsURLConnection
         try {
             connection.connectTimeout=8000;connection.readTimeout=8000
-            connection.instanceFollowRedirects=false
+            // GitHub raw/content endpoints may redirect between CDN hosts.
+            // Refusing a 3xx made a valid published WAV look unavailable.
+            connection.instanceFollowRedirects=true
             connection.setRequestProperty("User-Agent","Local-Voices/${BuildConfig.VERSION_NAME}")
             if(connection.responseCode==404) throw NotPublished()
             require(connection.responseCode==200 && connection.contentLengthLong<=maxBytes)
