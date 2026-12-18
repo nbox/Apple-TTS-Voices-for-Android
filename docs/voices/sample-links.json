@@ -17,7 +17,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -37,7 +37,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -57,7 +57,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -77,7 +77,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -97,7 +97,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -117,7 +117,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -137,7 +137,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -157,7 +157,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -177,7 +177,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -197,7 +197,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -217,7 +217,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -237,7 +237,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -257,7 +257,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -277,7 +277,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -297,7 +297,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -317,7 +317,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -337,7 +337,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -357,7 +357,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "ELOQUENCE_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -377,7 +377,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "ELOQUENCE_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -397,7 +397,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "ELOQUENCE_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -417,7 +417,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "ELOQUENCE_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -437,7 +437,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "ELOQUENCE_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -457,7 +457,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -477,7 +477,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -497,7 +497,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -517,7 +517,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -537,7 +537,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -557,7 +557,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -577,7 +577,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -597,7 +597,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -617,7 +617,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -637,7 +637,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -657,7 +657,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -677,7 +677,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -697,7 +697,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -717,7 +717,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -737,7 +737,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -757,7 +757,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -777,7 +777,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -797,7 +797,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -817,7 +817,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -837,7 +837,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -857,7 +857,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -877,7 +877,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -897,7 +897,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -917,7 +917,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -937,7 +937,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -957,7 +957,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -977,7 +977,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -997,7 +997,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1017,7 +1017,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1037,7 +1037,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1057,7 +1057,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1077,7 +1077,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1097,7 +1097,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1117,7 +1117,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1137,7 +1137,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1157,7 +1157,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1177,7 +1177,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1197,7 +1197,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1217,7 +1217,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1237,7 +1237,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1257,7 +1257,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1277,7 +1277,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1297,7 +1297,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1317,7 +1317,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1337,7 +1337,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1357,7 +1357,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1377,7 +1377,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1397,7 +1397,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1417,7 +1417,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1437,7 +1437,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1457,7 +1457,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1477,7 +1477,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1497,7 +1497,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1517,7 +1517,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1537,7 +1537,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1557,7 +1557,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1577,7 +1577,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1597,7 +1597,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1617,7 +1617,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1637,7 +1637,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1657,7 +1657,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1677,7 +1677,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1697,7 +1697,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1717,7 +1717,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1737,7 +1737,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1757,7 +1757,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1777,7 +1777,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1797,7 +1797,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1817,7 +1817,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1837,7 +1837,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1857,7 +1857,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1877,7 +1877,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1897,7 +1897,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1917,7 +1917,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1937,7 +1937,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1957,7 +1957,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1977,7 +1977,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -1997,7 +1997,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2017,7 +2017,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2037,7 +2037,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2057,7 +2057,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2077,7 +2077,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2097,7 +2097,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2117,7 +2117,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2137,7 +2137,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2157,7 +2157,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2177,7 +2177,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2197,7 +2197,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2217,7 +2217,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2237,7 +2237,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2257,7 +2257,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2277,7 +2277,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2297,7 +2297,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2317,7 +2317,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2337,7 +2337,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2357,7 +2357,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2377,7 +2377,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2397,7 +2397,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2417,7 +2417,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2437,7 +2437,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2457,7 +2457,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2477,7 +2477,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2497,7 +2497,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2517,7 +2517,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2537,7 +2537,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2557,7 +2557,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2577,7 +2577,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2597,7 +2597,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2617,7 +2617,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2637,7 +2637,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2657,7 +2657,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2677,7 +2677,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2697,7 +2697,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2717,7 +2717,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2737,7 +2737,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2757,7 +2757,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2777,7 +2777,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2797,7 +2797,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2817,7 +2817,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2837,7 +2837,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2857,7 +2857,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2877,7 +2877,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2897,7 +2897,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2917,7 +2917,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2937,7 +2937,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2957,7 +2957,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2977,7 +2977,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -2997,7 +2997,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3017,7 +3017,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3037,7 +3037,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3057,7 +3057,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3077,7 +3077,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3097,7 +3097,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3117,7 +3117,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3137,7 +3137,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3157,7 +3157,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3177,7 +3177,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3197,7 +3197,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3217,7 +3217,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3237,7 +3237,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3257,7 +3257,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3277,7 +3277,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3297,7 +3297,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3317,7 +3317,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3337,7 +3337,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3357,7 +3357,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3377,7 +3377,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3397,7 +3397,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3417,7 +3417,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3437,7 +3437,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3457,7 +3457,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3477,7 +3477,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3497,7 +3497,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3517,7 +3517,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3537,7 +3537,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3557,7 +3557,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3577,7 +3577,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3597,7 +3597,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3617,7 +3617,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3637,7 +3637,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3657,7 +3657,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3677,7 +3677,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3697,7 +3697,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3717,7 +3717,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3737,7 +3737,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3757,7 +3757,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3777,7 +3777,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3797,7 +3797,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3817,7 +3817,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3837,7 +3837,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3857,7 +3857,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3877,7 +3877,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3897,7 +3897,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.73-research-yuri-vop201",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3917,7 +3917,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3937,7 +3937,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3957,7 +3957,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3977,7 +3977,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -3997,7 +3997,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "MAUI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4017,7 +4017,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4037,7 +4037,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4057,7 +4057,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4077,7 +4077,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4097,7 +4097,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4117,7 +4117,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4137,7 +4137,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4157,7 +4157,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4177,7 +4177,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4197,7 +4197,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4217,7 +4217,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "OPENEVV",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4237,7 +4237,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "OPENEVV",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4257,7 +4257,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4277,7 +4277,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4297,7 +4297,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4317,7 +4317,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4337,7 +4337,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4357,7 +4357,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.72-research-siri-maui-aaron",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4377,7 +4377,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4397,7 +4397,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4417,7 +4417,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4437,7 +4437,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4457,7 +4457,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4477,7 +4477,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4497,7 +4497,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4517,7 +4517,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4537,7 +4537,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4557,7 +4557,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4577,7 +4577,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4597,7 +4597,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4617,7 +4617,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4637,7 +4637,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4657,7 +4657,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4677,7 +4677,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4697,7 +4697,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4717,7 +4717,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.74-research-xander1045",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4737,7 +4737,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4757,7 +4757,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "SIRI_RESEARCH",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4777,7 +4777,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4797,7 +4797,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4817,7 +4817,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4837,7 +4837,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
@@ -4857,7 +4857,7 @@
       "method": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
       "backend": "VOCALIZER",
       "apk_version": "0.88.71-research-siri-maui-final",
-      "device": "TTS_LocalVoices_Recovery_API37_16K",
+      "device": "Android ARM64 API 37 / 16 KiB page-size test device",
       "provenance": {
         "source_type": "ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE",
         "evidence": "Owner-approved Android system TTS synthesis with exact profile routing and complete playback",
