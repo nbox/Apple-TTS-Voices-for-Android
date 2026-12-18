@@ -40,6 +40,12 @@
 - Eloquence Reed (`eloquence-reed-enu-6.1`) скачан из remote package и успешно
   выполнил native synthesis на ARM64 AVD; PCM 69 509 байт, evidence в
   `experiments/preview-device-acceptance-20261218T1625Z/eloquence-reed-logcat.txt`.
+- На актуальном APK Siri Simone 1276 (`siri-simone-neural-1276`) скачана из
+  GitHub Release, Maui common активирован после исправления canonical-path
+  проверки, native synthesis выполнен; evidence в
+  `experiments/preview-device-acceptance-20261218T1625Z/siri-simone-fixed-logcat.txt`.
+- Актуальный APK повторно установлен и запущен на чистом 16 KiB ARM64 AVD;
+  page size 16384, без app fatal/linker error; evidence: `latest-16k-launch.png`.
 - Подробный JSON-журнал: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`.
 
 Передано владельцу: физическое ARM64-устройство и итоговая ручная проверка.
