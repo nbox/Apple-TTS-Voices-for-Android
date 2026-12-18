@@ -1,6 +1,6 @@
 # Матрица готовности к первому prerelease
 
-> **Актуализация 2026-12-18:** real model manifest и Release `model-pack-1.0.0` опубликованы; 29/29 assets доступны, coverage 243/243. Synthetic-manifest блокер снят. Для preview-enabled prerelease нужно разделить model/preview repository и подготовить полный WAV manifest 243/243.
+> **Актуализация 2026-12-18:** real model manifest и Release `model-pack-1.0.0` опубликованы; 29/29 assets доступны. Synthetic-manifest блокер снят. READY WAV manifest 243/243 опубликован в отдельном previewRepository; APK собран. Остался физический ARM64 device acceptance.
 
 
 | Требование | Авторитетное свидетельство | Статус |
@@ -13,7 +13,7 @@
 | Research online packages | `RemotePackageCatalog.kt`, manifest validator | Реальный release проверен: В manifest входят 28 research-профилей + Maui common; официальные Vocalizer/Maui используют pinned Apple CDN metadata |
 | Maui common для Maui/Siri | `MauiCommonSpecs`, `VoiceStore`, `VoiceDownloads` | Реализовано и проверено hash-тестами |
 | Slim ARM64 APK без model assets | `dist/build-report.json` | Подтверждено локально |
-| WAV preview | `VoiceSamples.kt`, `VoiceSampleRules`, `validate_sample_manifest.py` | READY manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android` (revision `d5f5d43dd2ff3c8430751f5e2a0bb66d78ecf820`); 243 URL HEAD/Content-Length совпали; device acceptance ещё не выполнена |
+| WAV preview | `VoiceSamples.kt`, `VoiceSampleRules`, `validate_sample_manifest.py` | READY manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android`; sample revision `16b5e49ccb82584861a7f7292b364c1083fb5165`; 243 URL HEAD/Content-Length совпали; device acceptance ещё не выполнена |
 | Production signing | Gradle signing configuration | Не настроено; есть только test-key |
 | Физическая ARM64-приёмка | `DEVICE_ACCEPTANCE.ru.md`, ADB | Не выполнена: устройство/AVD недоступны |
 | Публичная публикация | `GITHUB_RELEASE_HANDOFF.md` | Не выполнена |
