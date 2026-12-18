@@ -22,11 +22,12 @@ internal object VoiceSampleRules {
      * an APPROVED publication status; untested/blocked profiles stay hidden. */
     fun eligible(profile: Profile)=profile.compatibility==Compatibility.VERIFIED ||
         profile.compatibility==Compatibility.EXPERIMENTAL
+    private fun canonicalVersion(value: String)=value.trim().replace('-', '.')
     fun approved(profile: Profile,repo: GitHubRepository,revision: String,sample: PublishedVoiceSample): Boolean {
         val path=sample.path
         return eligible(profile) && revision.matches(Regex("[0-9a-f]{40}")) &&
             sample.profileId==profile.id && sample.locale==profile.locale &&
-            sample.quality.equals(profile.quality,true) && sample.dataVersion==Profiles.packageVersion(profile) &&
+            sample.quality.equals(profile.quality,true) && canonicalVersion(sample.dataVersion)==canonicalVersion(Profiles.packageVersion(profile)) &&
             sample.publication=="APPROVED" && sample.method=="ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE" &&
             sample.backend.isNotBlank() && sample.apkVersion.isNotBlank() && sample.device.isNotBlank() &&
             sample.sha256.matches(Regex("[0-9a-f]{64}")) && sample.bytes in 44..MAX_AUDIO_BYTES &&
@@ -58,7 +59,10 @@ internal object VoiceSamples {
             json.optString("data_version"),json.optString("path"),json.optString("url"),json.optString("sha256"),
             json.optLong("size_bytes"),json.optString("publication_status"),json.optString("method"),
             json.optString("backend"),json.optString("apk_version"),json.optString("device"))
-        if(!VoiceSampleRules.approved(profile,repo,revision,sample)) throw NotPublished()
+        if(!VoiceSampleRules.approved(profile,repo,revision,sample)) {
+            android.util.Log.w("LocalVoicesPreview", "sample rejected id=${profile.id} locale=${sample.locale} quality=${sample.quality} data=${sample.dataVersion} expectedData=${Profiles.packageVersion(profile)} publication=${sample.publication} method=${sample.method} backend=${sample.backend} apk=${sample.apkVersion.isNotBlank()} device=${sample.device.isNotBlank()} revision=$revision url=${sample.url}")
+            throw NotPublished()
+        }
         PackChecks.plain(wav)
         check(!wav.exists())
         wav.outputStream().use { file ->
@@ -74,6 +78,7 @@ internal object VoiceSamples {
     }
     private fun readHttps(url: String,maxBytes: Long,canceled: ()->Boolean,consume: (ByteArray,Int)->Unit) {
         if(canceled()) throw InterruptedIOException("Sample canceled")
+        android.util.Log.i("LocalVoicesPreview", "GET $url")
         val connection=URL(url).openConnection() as HttpsURLConnection
         try {
             connection.connectTimeout=8000;connection.readTimeout=8000
@@ -81,8 +86,10 @@ internal object VoiceSamples {
             // Refusing a 3xx made a valid published WAV look unavailable.
             connection.instanceFollowRedirects=true
             connection.setRequestProperty("User-Agent","Local-Voices/${BuildConfig.VERSION_NAME}")
-            if(connection.responseCode==404) throw NotPublished()
-            require(connection.responseCode==200 && connection.contentLengthLong<=maxBytes)
+            val response=connection.responseCode
+            android.util.Log.i("LocalVoicesPreview", "HTTP $response length=${connection.contentLengthLong} url=$url")
+            if(response==404) throw NotPublished()
+            require(response==200 && connection.contentLengthLong<=maxBytes)
             var total=0L
             connection.inputStream.use { input ->
                 val buffer=ByteArray(8192)
@@ -94,6 +101,7 @@ internal object VoiceSamples {
                 }
             }
             require(total>0)
+            android.util.Log.i("LocalVoicesPreview", "read $total bytes url=$url")
         } finally { connection.disconnect() }
     }
 }
