@@ -47,7 +47,12 @@ class VoiceStore(private val context: Context) {
     }
     fun mauiCommonReady(): Boolean {
         if (!BuildConfig.REMOTE_RESEARCH_MODELS) return true
-        val dir=File(context.filesDir,"maui-runtime")
+        // Use the same canonical directory used by installMauiCommon().  On
+        // Android the app-private files root can be exposed through an alias
+        // (/data/user/0 vs /data/data); mixing lexical and canonical paths
+        // made a successfully activated common package appear invalid after
+        // installation on a clean device.
+        val dir=File(context.filesDir,"maui-runtime").canonicalFile
         return MauiCommonSpecs.files.values.all { spec ->
             val file=File(dir,spec.name)
             try { PackChecks.plain(file); file.isFile && file.length()==spec.bytes && sha256(file)==spec.sha256 }

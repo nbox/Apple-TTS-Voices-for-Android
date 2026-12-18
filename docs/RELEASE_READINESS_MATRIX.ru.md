@@ -45,5 +45,5 @@
 - READY manifest: 243/243 записей, pinned sample revision `16b5e49ccb82584861a7f7292b364c1083fb5165`; последующий HEAD `d5f5d43dd2ff3c8430751f5e2a0bb66d78ecf820` добавил provenance-поля.
 - HEAD-проверка: 243/243 HTTP 200 и совпадающий Content-Length.
 - Публичное дерево прошло `tools/check_public_tree.py`; host paths, keys и recovery evidence не публиковались.
-- APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`, SHA-256 `c9b3d390fb01232b7ad0e582dde25db717339687dfbce59257c58fe101499aad`; arm64-only, model/WAV assets отсутствуют, manifest assets присутствуют, 299 unit tests, 16 KiB alignment.
+- APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`, SHA-256 `1ce874f31fd260c44c847c288056c1ad54f0b11108773cc57a0c594136b56072`; arm64-only, model/WAV assets отсутствуют, manifest assets присутствуют, 299 unit tests, 16 KiB alignment.
 - Физическое устройство не подключено; device acceptance не заявляется.

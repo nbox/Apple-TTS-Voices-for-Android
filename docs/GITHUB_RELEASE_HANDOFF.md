@@ -122,6 +122,6 @@ The clean allowlisted source export was also checked with `./build --check-only`
 catalog and public-tree checks pass without copying private runtime inputs.
 
 The latest locally verified technical artifact is
-`dist/LocalVoices-0.90.0-prerelease-arm64.apk` (33,948,099 bytes,
-SHA-256 `c9b3d390fb01232b7ad0e582dde25db717339687dfbce59257c58fe101499aad`).
+`dist/LocalVoices-0.90.0-prerelease-arm64.apk` (33,948,091 bytes,
+SHA-256 `1ce874f31fd260c44c847c288056c1ad54f0b11108773cc57a0c594136b56072`).
 It is the preview-enabled technical candidate; it uses the real model and preview manifests and is signed with a test key.

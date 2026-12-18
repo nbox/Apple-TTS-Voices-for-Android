@@ -5,7 +5,7 @@
 ## Кандидат
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `c9b3d390fb01232b7ad0e582dde25db717339687dfbce59257c58fe101499aad`
+- SHA-256: `1ce874f31fd260c44c847c288056c1ad54f0b11108773cc57a0c594136b56072`
 - versionName: `0.90.0-prerelease`
 - versionCode: `272`
 - package: `org.ttsresearch.localvoices`
