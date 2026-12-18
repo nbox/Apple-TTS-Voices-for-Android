@@ -59,10 +59,7 @@ internal object VoiceSamples {
             json.optString("data_version"),json.optString("path"),json.optString("url"),json.optString("sha256"),
             json.optLong("size_bytes"),json.optString("publication_status"),json.optString("method"),
             json.optString("backend"),json.optString("apk_version"),json.optString("device"))
-        if(!VoiceSampleRules.approved(profile,repo,revision,sample)) {
-            android.util.Log.w("LocalVoicesPreview", "sample rejected id=${profile.id} locale=${sample.locale} quality=${sample.quality} data=${sample.dataVersion} expectedData=${Profiles.packageVersion(profile)} publication=${sample.publication} method=${sample.method} backend=${sample.backend} apk=${sample.apkVersion.isNotBlank()} device=${sample.device.isNotBlank()} revision=$revision url=${sample.url}")
-            throw NotPublished()
-        }
+        if(!VoiceSampleRules.approved(profile,repo,revision,sample)) throw NotPublished()
         PackChecks.plain(wav)
         check(!wav.exists())
         wav.outputStream().use { file ->
@@ -78,7 +75,6 @@ internal object VoiceSamples {
     }
     private fun readHttps(url: String,maxBytes: Long,canceled: ()->Boolean,consume: (ByteArray,Int)->Unit) {
         if(canceled()) throw InterruptedIOException("Sample canceled")
-        android.util.Log.i("LocalVoicesPreview", "GET $url")
         val connection=URL(url).openConnection() as HttpsURLConnection
         try {
             connection.connectTimeout=8000;connection.readTimeout=8000
@@ -87,7 +83,6 @@ internal object VoiceSamples {
             connection.instanceFollowRedirects=true
             connection.setRequestProperty("User-Agent","Local-Voices/${BuildConfig.VERSION_NAME}")
             val response=connection.responseCode
-            android.util.Log.i("LocalVoicesPreview", "HTTP $response length=${connection.contentLengthLong} url=$url")
             if(response==404) throw NotPublished()
             require(response==200 && connection.contentLengthLong<=maxBytes)
             var total=0L
@@ -101,7 +96,6 @@ internal object VoiceSamples {
                 }
             }
             require(total>0)
-            android.util.Log.i("LocalVoicesPreview", "read $total bytes url=$url")
         } finally { connection.disconnect() }
     }
 }
