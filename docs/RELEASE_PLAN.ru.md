@@ -21,8 +21,7 @@
 - экран локали: default voice, скорость, высота, громкость;
 - скачивание/отмена/установка/удаление;
 - пользовательский текст, сброс стандартного текста и воспроизведение;
-- список моделей с группировкой, размером, версией и статусом; WAV-preview
-  подключается в preview-enabled prerelease после утверждения полного WAV manifest;
+- список моделей с группировкой, размером, версией и статусом; WAV-preview подключён в preview-enabled prerelease через отдельный previewRepository;
 - Experimental отображается отдельной плашкой;
 - RU+EN работает, неизвестная локаль не приводит к падению.
 
@@ -80,20 +79,14 @@ Latin-фрагмент без установленного DE.
 
 ### 5. Полный WAV preview и preview-enabled prerelease
 
-- получить WAV для всех 243 профилей;
-- загрузить WAV в основной репозиторий приложения;
-- создать утверждённый `docs/voices/sample-links.json`;
-- подключить `previewRepository` отдельно от model repository;
-- собрать локальный preview-enabled prerelease и проверить preview до установки;
-- после ручного одобрения перейти к production signing и stable release.
+- полный WAV-набор 243/243 уже опубликован и утверждён;
+- `docs/voices/sample-links.json` и отдельный `previewRepository` подключены;
+- preview-enabled prerelease уже собран;
+- следующий этап — ручная device acceptance, затем production signing и stable release.
 
-Исторические WAV уже инвентаризированы локальным инструментом
-`tools/inventory_historical_previews.py`: найдены точные записи для 243 из 243 профилей.
-Это только provenance-инвентарь, а не разрешение на публикацию; каждый файл ещё
-нужно сопоставить с текущей версией профиля, скопировать в публичное дерево и
-пропустить через `validate_sample_manifest.py`.
-Инструмент `tools/stage_historical_previews.py` уже умеет безопасно подготовить
-копии этих WAV в отдельном staging-каталоге для ручной проверки владельцем.
+Исторический staging сохранён только как provenance-доказательство; публичным
+источником preview является утверждённый `sample-links.json` revision
+`16b5e49ccb82584861a7f7292b364c1083fb5165`.
 
 ## Текущий статус
 
