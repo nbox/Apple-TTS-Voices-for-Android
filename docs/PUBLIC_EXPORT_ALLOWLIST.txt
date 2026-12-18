@@ -1,0 +1,56 @@
+# Files and directories intended for the first GitHub source import.
+# This is an allowlist, not a command to recursively copy the working tree.
+
+README.md
+LICENSE
+CONTRIBUTING.md
+build
+build.ps1
+tools/check_build_inputs.py
+tools/check_public_tree.py
+tools/create_build_report.py
+tools/validate_catalog.py
+tools/validate_sample_manifest.py
+tools/prepare_public_export.py
+tools/validate_remote_package_manifest.py
+tools/stage_remote_packages.py
+tools/create_remote_manifest.py
+tools/probe_remote_release.py
+tools/validate_release_inputs.py
+tools/validate_device_candidate.py
+tools/audit_delivery_coverage.py
+tools/inventory_historical_previews.py
+tools/stage_historical_previews.py
+.circleci/config.yml
+docs/DEVELOPMENT.md
+docs/PUBLICATION_CHECKLIST.md
+docs/RELEASE_PLAN.ru.md
+docs/BASELINE_ACCEPTANCE.ru.md
+docs/DEVICE_ACCEPTANCE.ru.md
+docs/DEVICE_ACCEPTANCE_RUNBOOK.ru.md
+docs/GITHUB_RELEASE_HANDOFF.md
+docs/CHAT_CONTINUATION_PROMPT.ru.md
+docs/TECHNICAL_PRERELEASE_GOAL.ru.md
+docs/WAV_PREVIEW_RELEASE_PLAN.ru.md
+docs/RELEASE_READINESS_MATRIX.ru.md
+docs/voices/catalog.json
+docs/voices/index.md
+docs/voices/sample-links.schema.json
+docs/voices/sample-links.example.json
+docs/voices/remote-packages.example.json
+docs/branding/apple-tts-voices-for-android.svg
+android/app/build.gradle.kts
+android/app/settings.gradle.kts
+android/app/gradle.properties
+android/app/app/build.gradle.kts
+android/app/gradlew
+android/app/gradlew.bat
+android/app/gradle/wrapper/gradle-wrapper.jar
+android/app/gradle/wrapper/gradle-wrapper.properties
+android/app/app/src/
+
+# Exclude local-only lab utilities unless separately reviewed for portability:
+# tools/preflight.py, tools/device_guard.py, tools/adb_transport.py,
+# tools/runtime_preflight.py, tools/prepare_owned_avd.py,
+# tools/resume_owned_avd.py, tools/backend_trial.py and kotlin_*_trial.py.
+# Exclude all .private, .recovery, scratch, experiments and backup material.

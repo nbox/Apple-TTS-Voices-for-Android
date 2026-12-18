@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local Voices published preview manifest",
+  "type": "object",
+  "required": ["schema_version", "status", "repository", "revision", "samples"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["NOT_CONFIGURED", "READY"]},
+    "repository": {"type": "string"},
+    "revision": {"type": "string"},
+    "samples": {"type": "array", "maxItems": 256}
+  }
+}

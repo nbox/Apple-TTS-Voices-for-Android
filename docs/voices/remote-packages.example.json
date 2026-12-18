@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "NOT_CONFIGURED",
+  "repository": "https://github.com/OWNER/REPOSITORY",
+  "revision": "0000000000000000000000000000000000000000",
+  "packages": [],
+  "note": "Populate one immutable GitHub Release asset per Siri, Eloquence and OpenEVV profile after package assembly and SHA-256 verification. Each ZIP stores payloads at AssetData/Contents/<file>."
+}

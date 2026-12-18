@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "NOT_CONFIGURED",
+  "repository": "https://github.com/OWNER/REPOSITORY",
+  "revision": "0000000000000000000000000000000000000000",
+  "samples": [],
+  "note": "Template only. Fill after the repository address, approved WAV set and the immutable commit SHA are known."
+}

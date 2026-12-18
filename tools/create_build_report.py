@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Create a portable, non-secret build report and copy one verified APK to dist/."""
+from __future__ import annotations
+import argparse, hashlib, json, re, shutil, subprocess, zipfile
+from pathlib import Path
+
+def run(cmd):
+ return subprocess.run(cmd,check=True,text=True,capture_output=True).stdout
+
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--apk',type=Path,required=True);ap.add_argument('--dist',type=Path,default=Path('dist'));ap.add_argument('--aapt',default='aapt');ap.add_argument('--apksigner',default='apksigner');ap.add_argument('--zipalign',default='zipalign');ap.add_argument('--unit-tests',type=int,default=0);args=ap.parse_args()
+ apk=args.apk.resolve(); assert apk.is_file(), apk
+ cert=run([args.apksigner,'verify','--verbose','--print-certs',str(apk)])
+ # Build-tools 36 includes the scheme name in parentheses; older versions do
+ # not. Accept either spelling while still requiring a verified v1 or v2
+ # signature rather than merely trusting the command exit status.
+ assert re.search(r'Verified using v[12] scheme(?: \([^\n]+\))?: true', cert), cert
+ align=run([args.zipalign,'-c','-P','16','4',str(apk)])
+ badging=run([args.aapt,'dump','badging',str(apk)])
+ package=re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'",badging); assert package
+ native=re.search(r"native-code: (.*)",badging)
+ signer=re.search(r"Signer #1 certificate SHA-256 digest: ([0-9a-f]+)",cert)
+ digest=hashlib.sha256(apk.read_bytes()).hexdigest()
+ with zipfile.ZipFile(apk) as archive:
+  names=archive.namelist()
+  native_abis=sorted({name.split('/')[1] for name in names if name.startswith('lib/') and name.count('/')>=2})
+  model_assets=[name for name in names if (
+      name.lower().endswith(('.onnx','.dat','.hdr','.weights','.zip')) or
+      (name.lower().endswith('.bin') and name != 'DebugProbesKt.bin') or
+      'localvoices_openevv' in name.lower())]
+  assert native_abis == ['arm64-v8a'], native_abis
+  assert not model_assets, model_assets
+  assert 'assets/remote-packages.json' in names, 'remote package manifest missing'
+  preview_manifest_present='assets/sample-links.json' in names
+  try:
+   manifest=json.loads(archive.read('assets/remote-packages.json'))
+   repository=str(manifest.get('repository',''))
+   revision=str(manifest.get('revision',''))
+   rows=list(manifest.get('packages',[]))+list(manifest.get('shared_packages',[]))
+   device_candidate_ready=(
+       manifest.get('status')=='READY' and
+       repository.startswith('https://github.com/') and
+       '/example/' not in repository.lower() and
+       len(revision)==40 and len(set(revision))>1 and
+       len(rows)==29
+   )
+  except (KeyError, ValueError, json.JSONDecodeError):
+   device_candidate_ready=False
+ args.dist.mkdir(parents=True,exist_ok=True);name=f"LocalVoices-{package.group(3)}-arm64.apk";dest=args.dist/name
+ if apk != dest.resolve(): shutil.copy2(apk,dest)
+ (args.dist/(name+'.sha256')).write_text(f"{digest}  {name}\n")
+ report={"artifact":str(dest.relative_to(Path.cwd()) if dest.is_relative_to(Path.cwd()) else dest),"bytes":dest.stat().st_size,"sha256":digest,"package":package.group(1),"version_code":int(package.group(2)),"version_name":package.group(3),"abi":native.group(1).strip() if native else None,"signer_sha256":signer.group(1) if signer else None,"zipalign_16k":True,"signature_verified":True,"unit_tests":args.unit_tests,"apk_asset_audit":{"arm64_only":True,"model_assets_absent":True,"remote_manifest_present":True,"preview_manifest_present":preview_manifest_present,"device_candidate_inputs_real":device_candidate_ready}}
+ (args.dist/'build-report.json').write_text(json.dumps(report,indent=2)+"\n")
+ print(json.dumps(report,indent=2))
+if __name__=='__main__': main()

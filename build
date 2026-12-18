@@ -1,0 +1,107 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$ROOT"
+CHECK_ONLY=false
+PUBLIC=false
+ONLINE=false
+PREVIEW_SAMPLES=false
+PREVIEW_REPOSITORY=${PREVIEW_REPOSITORY:-}
+PUBLISHABLE=false
+DEVICE_CANDIDATE=false
+for arg in "$@"; do case "$arg" in --check-only) CHECK_ONLY=true;; --public) PUBLIC=true;; --online) ONLINE=true;; --preview-samples) PREVIEW_SAMPLES=true;; --publishable) PUBLISHABLE=true;; --device-candidate) DEVICE_CANDIDATE=true;; --help|-h) echo "Usage: ./build [--check-only] [--online] [--device-candidate] [--preview-samples] [--publishable] [--public]"; exit 0;; *) echo "Unknown option: $arg" >&2; exit 2;; esac; done
+if [ "$PUBLIC" = true ]; then
+  echo "Public release configuration is not selected yet: applicationId, signing channel and approved runtime bundle are required." >&2
+  exit 3
+fi
+PYTHON=${PYTHON:-python3}
+"$PYTHON" tools/check_public_tree.py --root "$ROOT" 2>/dev/null || {
+  # The working copy intentionally contains ignored local material; public CI runs this on a clean export.
+  if [ "$CHECK_ONLY" = true ] && [ ! -d "$ROOT/.private" ]; then
+    echo "Public-tree check failed: use the allowlisted clean export for public CI." >&2
+    exit 4
+  fi
+  if [ "$CHECK_ONLY" = true ]; then echo "Working copy contains local-only recovery material; continuing source checks." >&2; fi
+}
+if [ "$CHECK_ONLY" = true ] && [ ! -d "${LOCAL_VOICES_RESEARCH_ROOT:-$ROOT/.private}" ]; then
+  echo "Research runtime bundle not supplied; source-only checks continue. A full APK build requires LOCAL_VOICES_RESEARCH_ROOT." >&2
+elif [ "$CHECK_ONLY" = true ]; then
+  "$PYTHON" tools/check_build_inputs.py --root "${LOCAL_VOICES_RESEARCH_ROOT:-$ROOT/.private}" --json "${BUILD_INPUT_REPORT:-${TMPDIR:-/tmp}/local-voices-build-inputs.json}"
+else
+  "$PYTHON" tools/check_build_inputs.py --root "${LOCAL_VOICES_RESEARCH_ROOT:-$ROOT/.private}" --json "${BUILD_INPUT_REPORT:-$ROOT/dist/build-inputs.json}"
+fi
+"$PYTHON" tools/validate_catalog.py docs/voices/catalog.json
+if [ -f docs/voices/sample-links.json ]; then "$PYTHON" tools/validate_sample_manifest.py docs/voices/sample-links.json --root "$ROOT"; else "$PYTHON" tools/validate_sample_manifest.py docs/voices/sample-links.example.json --root "$ROOT" --allow-not-configured; fi
+if [ "$PREVIEW_SAMPLES" = true ] && [ ! -f docs/voices/sample-links.json ]; then
+  echo "--preview-samples requires reviewed docs/voices/sample-links.json" >&2
+  exit 7
+fi
+if [ "$PREVIEW_SAMPLES" = true ]; then
+  if [ -z "$PREVIEW_REPOSITORY" ]; then
+    echo "--preview-samples requires PREVIEW_REPOSITORY=https://github.com/owner/repository" >&2
+    exit 7
+  fi
+  "$PYTHON" tools/validate_sample_manifest.py docs/voices/sample-links.json --root "$ROOT" --repository "$PREVIEW_REPOSITORY"
+fi
+REMOTE_MANIFEST=${REMOTE_MANIFEST:-}
+if [ "$ONLINE" = true ]; then
+  if [ -z "$REMOTE_MANIFEST" ] || [ ! -f "$REMOTE_MANIFEST" ]; then
+    echo "Online build requires REMOTE_MANIFEST=/path/to/approved/remote-packages.json" >&2
+    exit 6
+  fi
+  "$PYTHON" tools/validate_remote_package_manifest.py "$REMOTE_MANIFEST" --catalog docs/voices/catalog.json
+elif [ -f docs/voices/remote-packages.json ]; then
+  "$PYTHON" tools/validate_remote_package_manifest.py docs/voices/remote-packages.json --catalog docs/voices/catalog.json
+else
+  "$PYTHON" tools/validate_remote_package_manifest.py docs/voices/remote-packages.example.json --catalog docs/voices/catalog.json
+fi
+if [ "$PUBLISHABLE" = true ]; then
+  if [ "$ONLINE" != true ] || [ "$PREVIEW_SAMPLES" != true ]; then
+    echo "--publishable requires --online --preview-samples" >&2; exit 8
+  fi
+  test -f docs/voices/sample-links.json || { echo "publishable build requires reviewed docs/voices/sample-links.json" >&2; exit 8; }
+  "$PYTHON" tools/validate_release_inputs.py "$REMOTE_MANIFEST" --samples docs/voices/sample-links.json --preview-repository "$PREVIEW_REPOSITORY"
+  "$PYTHON" tools/probe_remote_release.py "$REMOTE_MANIFEST"
+  for variable in LOCAL_VOICES_KEYSTORE LOCAL_VOICES_STORE_PASSWORD LOCAL_VOICES_KEY_ALIAS LOCAL_VOICES_KEY_PASSWORD; do
+    eval "value=\${$variable:-}"
+    test -n "$value" || { echo "publishable build requires $variable" >&2; exit 8; }
+  done
+fi
+if [ "$DEVICE_CANDIDATE" = true ]; then
+  if [ "$ONLINE" != true ]; then
+    echo "--device-candidate requires --online" >&2; exit 9
+  fi
+  "$PYTHON" tools/validate_device_candidate.py "$REMOTE_MANIFEST"
+  "$PYTHON" tools/probe_remote_release.py "$REMOTE_MANIFEST"
+fi
+if [ "$CHECK_ONLY" = true ]; then echo "Local Voices checks passed; no APK was built."; exit 0; fi
+SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
+if [ -z "$SDK" ]; then SDK="$HOME/Library/Android/sdk"; fi
+AAPT=${AAPT:-$SDK/build-tools/36.0.0/aapt}; APKSIGNER=${APKSIGNER:-$SDK/build-tools/36.0.0/apksigner}; ZIPALIGN=${ZIPALIGN:-$SDK/build-tools/36.0.0/zipalign}
+for tool in "$AAPT" "$APKSIGNER" "$ZIPALIGN"; do test -x "$tool" || { echo "Missing Android build tool: $tool" >&2; exit 5; }; done
+RESEARCH_ROOT=${LOCAL_VOICES_RESEARCH_ROOT:-$ROOT/.private}
+export LOCAL_VOICES_RESEARCH_ROOT="$RESEARCH_ROOT"
+GRADLE_USER_HOME=${GRADLE_USER_HOME:-$HOME/.gradle}; export GRADLE_USER_HOME
+if [ "$ONLINE" = true ]; then
+  ./android/app/gradlew --no-daemon -p android/app -PresearchRoot="$RESEARCH_ROOT" \
+    -PsiriResearch=true -PmauiResearch=true -PeloquenceResearch=true -PopenEvvResearch=true \
+    -PremoteModels=true -PbundledModels=false -PonlineResearch=true -PpreviewSamples="$PREVIEW_SAMPLES" -PremoteManifest="$REMOTE_MANIFEST" -PpreviewRepository="$PREVIEW_REPOSITORY" \
+    :app:testDebugUnitTest :app:lint :app:assembleRelease
+else
+  ./android/app/gradlew --no-daemon -p android/app -PresearchRoot="$RESEARCH_ROOT" \
+    -PsiriResearch=true -PmauiResearch=true -PeloquenceResearch=true -PopenEvvResearch=true -PpreviewSamples="$PREVIEW_SAMPLES" \
+    :app:testDebugUnitTest :app:lint :app:assembleRelease
+fi
+APK=android/app/app/build/outputs/apk/release/app-release.apk
+if [ -z "${UNIT_TESTS+x}" ]; then
+  UNIT_TESTS=$($PYTHON - <<'PY'
+import glob, xml.etree.ElementTree as ET
+total=0
+for path in glob.glob('android/app/app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+    try: total += int(ET.parse(path).getroot().attrib.get('tests','0'))
+    except (OSError, ValueError, ET.ParseError): pass
+print(total)
+PY
+)
+fi
+"$PYTHON" tools/create_build_report.py --apk "$APK" --dist dist --aapt "$AAPT" --apksigner "$APKSIGNER" --zipalign "$ZIPALIGN" --unit-tests "${UNIT_TESTS:-0}"
