@@ -69,33 +69,23 @@ internal object GitHubReleaseRules {
 }
 
 class AppUpdates private constructor(context: Context) {
-    private val preferences=context.getSharedPreferences("app-settings",Context.MODE_PRIVATE)
     private val main=Handler(Looper.getMainLooper())
     private val worker=Executors.newSingleThreadExecutor()
     private val listeners=mutableSetOf<(AppUpdateState)->Unit>()
     private var generation=0L
     private var automaticallyChecked=false
-    @Volatile var state=AppUpdateState(repository=run {
-        // Keep the published preview repository visible on a fresh install;
-        // an explicit empty value still disables network features.
-        val configured=if(preferences.contains("github_repository"))
-            preferences.getString("github_repository","").orEmpty()
-        else BuildConfig.PREVIEW_REPOSITORY
-        GitHubReleaseRules.repository(configured)?.url.orEmpty()
-    });private set
+    // The repository is a build-time trust anchor, not a user preference.
+    // A user-editable URL could redirect preview and update checks to an
+    // arbitrary repository while the APK still presents it as trusted.
+    @Volatile var state=AppUpdateState(
+        repository=GitHubReleaseRules.repository(BuildConfig.PREVIEW_REPOSITORY)?.url.orEmpty()
+    );private set
 
     @Synchronized fun observe(listener: (AppUpdateState)->Unit) { listeners.add(listener);listener(state) }
     @Synchronized fun remove(listener: (AppUpdateState)->Unit) { listeners.remove(listener) }
     private fun emit(next: AppUpdateState) {
         state=next
         main.post { synchronized(this) { listeners.toList() }.forEach { it(state) } }
-    }
-    @Synchronized fun configure(text: String) {
-        val normalized=if(text.isBlank()) "" else requireNotNull(GitHubReleaseRules.repository(text)).url
-        if(normalized==state.repository) return
-        generation++;automaticallyChecked=false
-        preferences.edit().putString("github_repository",normalized).apply()
-        emit(AppUpdateState(repository=normalized))
     }
     @Synchronized fun dismiss() { emit(state.copy(available=null)) }
     @Synchronized fun check(automatic: Boolean=false) {

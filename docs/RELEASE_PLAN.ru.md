@@ -59,7 +59,7 @@ APK 0.80.3 и на новой сборке.
 
 **Готово**, когда clean release APK проходит APK inspection, signature и 16 KiB
 alignment. Preview-enabled online APK уже собран с package ID
-`org.ttsresearch.localvoices`, version `0.90.0-prerelease`: 33,948,091 байт,
+`org.ttsresearch.localvoices`, version `0.90.0-prerelease`: 33,946,659 байт,
 28 research packages + Maui common в реальном manifest, model/WAV assets и
 embedded OpenEVV bridge отсутствуют. Это
 debug-проверка packaging path, не финальный подписанный релиз. Дополнительно

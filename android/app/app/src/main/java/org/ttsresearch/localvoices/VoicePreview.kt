@@ -46,11 +46,9 @@ class VoicePreview private constructor(private val context: Context) {
         // Installed voices always use the existing local synthesis and user
         // settings, even if a caller has an older installation snapshot.
         if(VoiceStore(context).installed(profile)) { begin(profile,null);return }
-        val preferences=context.getSharedPreferences("app-settings",Context.MODE_PRIVATE)
-        val configured=if(preferences.contains("github_repository"))
-            preferences.getString("github_repository","").orEmpty()
-        else BuildConfig.PREVIEW_REPOSITORY
-        val repository=GitHubReleaseRules.repository(configured)?.url.orEmpty()
+        // Preview is pinned to the repository selected at build time.  Do not
+        // read a user-editable repository preference.
+        val repository=GitHubReleaseRules.repository(BuildConfig.PREVIEW_REPOSITORY)?.url.orEmpty()
         if(GitHubReleaseRules.repository(repository)==null || !VoiceSampleRules.eligible(profile)) return
         val run=Run(profile,System.currentTimeMillis());run.prerecorded=true;run.failure=Failure.SAMPLE;current=run
         run.report.put("own_native_backend",false).put("network_used_for_sample",true)

@@ -6,13 +6,16 @@
 ## Completed offline and AVD gates
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `1ce874f31fd260c44c847c288056c1ad54f0b11108773cc57a0c594136b56072`
+- SHA-256: `57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97`
 - version: `0.90.0-prerelease` / versionCode `272`; package
   `org.ttsresearch.localvoices`
 - online model manifest: Release `model-pack-1.0.0`, 28 research ZIP +
   `maui-common`, 29/29 assets reachable
 - preview manifest: `READY`, 243/243 WAV, repository
   `nbox/Apple-TTS-Voices-for-Android`
+- В prerelease источник preview и проверки обновлений зафиксирован через
+  `BuildConfig.PREVIEW_REPOSITORY`; пользовательское редактирование URL из
+  настроек отключено. Это обязательное поведение prerelease/release.
 - 299 unit tests, APK v2 signature, arm64-only, no models/WAV in APK, 16 KiB
   zip alignment
 - AVD smoke acceptance completed on `LocalVoices_API35_ARM64` (Android 15/API

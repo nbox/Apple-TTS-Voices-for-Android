@@ -226,9 +226,7 @@ private val actionShape=RoundedCornerShape(10.dp)
                 dismissButton={ if(decision.allowed) TextButton(onClick={ deleteCandidate=null }) { Text("Отмена") } })
         }
         if(appSettings) {
-            AppSettingsDialog(update,{ appSettings=false },{ repository ->
-                updates.configure(repository);updates.check(automatic=true);appSettings=false
-            },{ repository -> updates.configure(repository);updates.check() },onShare)
+            AppSettingsDialog(update,{ appSettings=false },{ updates.check(automatic=true) },onShare)
         }
     }
 }
@@ -568,27 +566,19 @@ private val actionShape=RoundedCornerShape(10.dp)
     }
 }
 @Composable private fun AppSettingsDialog(update: AppUpdateState,onDismiss: ()->Unit,
-                                        onSave: (String)->Unit,onCheck: (String)->Unit,onShare: ()->Unit) {
-    var repository by rememberSaveable(update.repository) { mutableStateOf(update.repository.ifBlank { BuildConfig.PREVIEW_REPOSITORY }) }
-    val repositoryValid=repository.isBlank() || GitHubReleaseRules.repository(repository)!=null
-    val valid=repositoryValid
+                                        onCheck: ()->Unit,onShare: ()->Unit) {
     AlertDialog(onDismissRequest=onDismiss,containerColor=MaterialTheme.colorScheme.surface,title={ Text("Настройки") },
         text={ Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             Text("Приложение и обновления",style=MaterialTheme.typography.titleMedium,modifier=Modifier.semantics { heading() })
             Text("Версия ${BuildConfig.VERSION_NAME}",style=MaterialTheme.typography.bodySmall)
             Text("Неофициальный проект для Android; не связан с Apple.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedTextField(value=repository,onValueChange={ repository=it },label={ Text("GitHub-репозиторий") },
-                placeholder={ Text("https://github.com/owner/repository") },singleLine=true,isError=!repositoryValid,
-                supportingText={ Text(when {
-                    !repositoryValid -> "Укажите HTTPS-адрес github.com/владелец/репозиторий."
-                    repository.isBlank() -> "Пока адрес не задан, проверка отключена."
-                    repository.trim()==update.repository -> "Сохранённый адрес проекта."
-                    else -> "Сохраните адрес или нажмите «Проверить обновления»."
-                }) },
-                modifier=Modifier.fillMaxWidth())
-            Text("Этот адрес используется для обновлений и готовых образцов голосов до установки. Пустое поле — без сетевых запросов. Проверяется стабильный релиз; APK не устанавливается автоматически. Образец загружается только по нажатию. Текст прослушивания и настройки не отправляются.",
+            Text("Источник образцов и обновлений",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(if(update.repository.isBlank()) "В этой сборке источник не настроен." else update.repository,
+                style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier=Modifier.semantics { contentDescription="Зафиксированный GitHub-репозиторий ${update.repository}" })
+            Text("Репозиторий зафиксирован сборкой и не редактируется пользователем. Проверяется стабильный релиз; APK не устанавливается автоматически. Образец загружается только по нажатию. Текст прослушивания и настройки не отправляются.",
                 style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(enabled=repository.isNotBlank() && repositoryValid && !update.checking,onClick={ onCheck(repository) },
+            TextButton(enabled=update.repository.isNotBlank() && !update.checking,onClick=onCheck,
                 modifier=Modifier.heightIn(min=48.dp)) { Text(if(update.checking) "Проверка…" else "Проверить обновления") }
             if(update.message.isNotEmpty()) Text(update.message,style=MaterialTheme.typography.bodyMedium,
                 modifier=Modifier.semantics { liveRegion=LiveRegionMode.Polite })
@@ -601,8 +591,8 @@ private val actionShape=RoundedCornerShape(10.dp)
             Text("Если дополнительный голос установлен и выбран, используется он. Если его нет или письменность неоднозначна, чтение пробует основной голос. При отказе обоих голосов произносится предупреждение о неподдерживаемом фрагменте. Это не перевод и не гарантированное произношение иностранного языка.",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
             TextButton(onClick=onShare,modifier=Modifier.heightIn(min=48.dp)) { Text("Поделиться диагностикой") }
             Text("Без текста чтения и голосовых файлов.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-        } },confirmButton={ TextButton(enabled=valid,onClick={ onSave(repository) },modifier=Modifier.heightIn(min=48.dp)) { Text("Сохранить") } },
-        dismissButton={ TextButton(onClick=onDismiss,modifier=Modifier.heightIn(min=48.dp)) { Text("Закрыть") } })
+        } },confirmButton={ TextButton(onClick=onDismiss,modifier=Modifier.heightIn(min=48.dp)) { Text("Закрыть") } },
+        dismissButton={})
 }
 
 @Composable private fun SettingsActions(profile: Profile,installed: Boolean,playback: PreviewState,busy: Boolean,textValid: Boolean,preview: VoicePreview,
