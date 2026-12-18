@@ -44,6 +44,9 @@
   GitHub Release, Maui common активирован после исправления canonical-path
   проверки, native synthesis выполнен; evidence в
   `experiments/preview-device-acceptance-20261218T1625Z/siri-simone-fixed-logcat.txt`.
+- На актуальном APK OpenEVV English (`openevv-enu-source-d3bd41d`) скачан из
+  GitHub Release и выполнил native synthesis на ARM64 AVD; PCM 31 977 samples,
+  evidence в `experiments/preview-device-acceptance-20261218T1625Z/openevv-english-logcat.txt`.
 - Актуальный APK повторно установлен и запущен на чистом 16 KiB ARM64 AVD;
   page size 16384, без app fatal/linker error; evidence: `latest-16k-launch.png`.
 - Подробный JSON-журнал: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`.
