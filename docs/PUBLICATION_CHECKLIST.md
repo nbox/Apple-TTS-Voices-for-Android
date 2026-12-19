@@ -70,8 +70,8 @@ manifests. It is not a public release because it uses a test key and physical
 ARM64 acceptance is still open.
 
 Latest local technical artifact: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`,
-33,947,339 bytes, SHA-256
-`282f8ed0cd3513696165bd8f890c3f15a17b88d0ad062b9b5c6b20f90729f795`.
+33,946,659 bytes, SHA-256
+`57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97`.
 It is the preview-enabled technical candidate, not a production release.
 
 The slim build now also delivers the shared Maui runtime (`maui-common`) as a

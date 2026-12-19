@@ -527,7 +527,7 @@ private val actionShape=RoundedCornerShape(10.dp)
                     Text(if(selected) "Выбран" else "Выбрать")
                 } else DownloadButton(profile,download,busy,downloads,Modifier.weight(1f))
                 if(playback.busy && playback.profileId==profile.id) {
-                    if(playback.playing) IconAction(Glyph.Pause,if(playback.paused) "Продолжить прослушивание ${Profiles.actionName(profile)}" else "Поставить на паузу ${Profiles.actionName(profile)}",onClick={ preview.togglePause() })
+                    if(playback.playing) IconAction(if(playback.paused) Glyph.Play else Glyph.Pause,if(playback.paused) "Продолжить прослушивание ${Profiles.actionName(profile)}" else "Поставить на паузу ${Profiles.actionName(profile)}",onClick={ preview.togglePause() })
                     else LoadingAction("Отменить подготовку ${Profiles.actionName(profile)}",onClick={ preview.stop() })
                 }
                 else IconAction(Glyph.Play,if(installed) "Прослушать ${Profiles.actionName(profile)}"
@@ -604,10 +604,16 @@ private val actionShape=RoundedCornerShape(10.dp)
                                        sampleConfigured: Boolean,onReset: ()->Unit,onDelete: ()->Unit) {
     val listen: @Composable (Modifier)->Unit={ modifier ->
         val stopping=playback.busy && playback.profileId==profile.id
+        val listenDescription=when {
+            !stopping && installed -> "Прослушать ${Profiles.actionName(profile)}"
+            !stopping -> "Прослушать предзаписанный образец ${Profiles.actionName(profile)} без установки"
+            playback.playing && playback.paused -> "Продолжить прослушивание ${Profiles.actionName(profile)}"
+            playback.playing -> "Поставить на паузу ${Profiles.actionName(profile)}"
+            else -> "Отменить подготовку ${Profiles.actionName(profile)}"
+        }
         FilledTonalButton(enabled=stopping || (!busy && if(installed) textValid else sampleConfigured && VoiceSampleRules.eligible(profile)),
-            onClick={ if(stopping) preview.stop() else if(installed) preview.start(profile) else preview.sample(profile) },shape=actionShape,
-            modifier=modifier.heightIn(min=48.dp).semantics { contentDescription=if(stopping) "${playback.stopAction} ${Profiles.actionName(profile)}"
-                else if(installed) "Прослушать ${Profiles.actionName(profile)}" else "Прослушать предзаписанный образец ${Profiles.actionName(profile)} без установки" }) {
+            onClick={ if(stopping) { if(playback.playing) preview.togglePause() else preview.stop() } else if(installed) preview.start(profile) else preview.sample(profile) },shape=actionShape,
+            modifier=modifier.heightIn(min=48.dp).semantics { contentDescription=listenDescription }) {
             if(stopping && playback.playing) AppGlyph(if(playback.paused) Glyph.Play else Glyph.Pause)
             else if(stopping) CircularProgressIndicator(Modifier.size(20.dp),strokeWidth=2.dp)
             else AppGlyph(Glyph.Play)
