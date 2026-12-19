@@ -37,6 +37,13 @@
   Paya + Maui common, Milena install, controls и mixed RU+Latin.
 - `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install и
   запуск APK, Compose UI и GitHub WAV preview без fatal/linker error.
+- Полная техническая проверка WAV: все 243 опубликованных файла скачаны по
+  pinned URL, размер и SHA-256 совпали с manifest; все 243 декодируются как
+  mono PCM S16LE 22050 Hz RIFF/WAVE без ошибок.
+- На актуальном APK проверено переключение preview: во время воспроизведения
+  первого образца второй образец запускается из своей строки, первый player
+  заменяется, интерфейс не блокируется. Для активного образца отображается
+  pause, а не постоянный текст загрузки; после завершения возвращается play.
 - Eloquence Reed (`eloquence-reed-enu-6.1`) скачан из remote package и успешно
   выполнил native synthesis на ARM64 AVD; PCM 69 509 байт, evidence в
   `experiments/preview-device-acceptance-20261218T1625Z/eloquence-reed-logcat.txt`.
