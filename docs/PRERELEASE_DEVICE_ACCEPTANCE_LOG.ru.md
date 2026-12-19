@@ -5,14 +5,14 @@
 ## Кандидат
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`
+- SHA-256: `8f6735aa645d110076cb29bc1bc7e436e64565f6b736d8fed1b9053bec8fb20d`
 - versionName: `0.90.0-prerelease`
 - versionCode: `272`
 - package: `org.ttsresearch.localvoices`
 - ABI: `arm64-v8a`
 - modelRepository: `nbox/Apple-tts-voices-Android-models`, Release `model-pack-1.0.0`
 - previewRepository: `nbox/Apple-TTS-Voices-for-Android`
-- preview sample revision: `16b5e49ccb82584861a7f7292b364c1083fb5165`
+- preview sample revision: `1bff829f99341735547d0e131390cec215c92100`
 
 ## Предварительные проверки
 
@@ -39,7 +39,7 @@
   `57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97` на
   `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install,
   Compose UI и GitHub WAV preview без fatal/linker error. Для текущего APK
-  SHA-256 `acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`
+  SHA-256 `8f6735aa645d110076cb29bc1bc7e436e64565f6b736d8fed1b9053bec8fb20d`
   также установлен и запущен на том же 16 KiB AVD: page size 16384, MainActivity
   и GitHub WAV preview дошли до pause-state, затем вернулись к Play после
   завершения, без app fatal/linker error.
@@ -72,7 +72,7 @@
   установлен, выбран и выполнил native synthesis/playback (native 11025 Hz →
   service 22050 Hz); UI вернулся к «Прослушать», fatal/linker ошибок нет.
 - Второй профиль OpenEVV (`openevv-frfr-source-d3bd41d`) в этом прогоне не
-  запускался; единственное runtime evidence для OpenEVV — English-профиль,
+  запускался; его WAV URL/размер/SHA проверены, но отдельное runtime evidence для него не получено; runtime evidence для OpenEVV — English-профиль,
   поэтому French не считается проверенным.
 - Сводка фактического backend coverage сохранена в
   `experiments/preview-device-acceptance-20261218T1625Z/backend-coverage-audit.json`.

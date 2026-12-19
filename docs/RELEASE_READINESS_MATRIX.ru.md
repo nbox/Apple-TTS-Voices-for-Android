@@ -13,7 +13,7 @@
 | Research online packages | `RemotePackageCatalog.kt`, manifest validator, `backend-coverage-audit.json` | Реальный release проверен: в manifest входят 28 research-профилей + Maui common; официальные Vocalizer/Maui используют pinned Apple CDN metadata; Maui Karen 3.0.0, Siri Simone 1276 и Eloquence Reed дополнительно скачаны, установлены и синтезированы на текущем 16 KiB ARM64 AVD; backend-аудит намеренно подтверждает только representative-профили |
 | Maui common для Maui/Siri | `MauiCommonSpecs`, `VoiceStore`, `VoiceDownloads` | Реализовано; Maui Karen 3.0.0 и Siri Simone 1276 скачаны, установлены и синтезированы на текущем 16 KiB ARM64 AVD после canonical-path fix |
 | Slim ARM64 APK без model assets | `dist/build-report.json` | Подтверждено локально |
-| WAV preview | `VoiceSamples.kt`, `VoiceSampleRules`, `validate_sample_manifest.py` | READY manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android`; sample revision `16b5e49ccb82584861a7f7292b364c1083fb5165`; 243 URL HEAD/Content-Length и полное скачивание с SHA-256 совпали; все 243 файла декодируются как mono PCM S16LE 22050 Hz; spinner/playback, pause/resume и переключение между двумя образцами проверены на текущем APK на 4 KiB AVD; текущий APK также установлен/запущен на 16 KiB ARM64 AVD, где preview дошёл до pause-state без fatal/linker error; physical acceptance ещё не выполнена |
+| WAV preview | `VoiceSamples.kt`, `VoiceSampleRules`, `validate_sample_manifest.py` | READY manifest 243/243 опубликован в `nbox/Apple-TTS-Voices-for-Android`; sample revision `1bff829f99341735547d0e131390cec215c92100`; 243 URL HEAD/Content-Length и полное скачивание с SHA-256 совпали; все 243 файла декодируются как mono PCM S16LE 22050 Hz; spinner/playback, pause/resume и переключение между двумя образцами проверены на текущем APK на 4 KiB AVD; текущий APK также установлен/запущен на 16 KiB ARM64 AVD, где preview дошёл до pause-state без fatal/linker error; physical acceptance ещё не выполнена |
 | Production signing | Gradle signing configuration | Не настроено; есть только test-key |
 | Физическая ARM64-приёмка | `DEVICE_ACCEPTANCE.ru.md`, ADB | Не выполнена: устройство/AVD недоступны |
 | Публичная публикация | `GITHUB_RELEASE_HANDOFF.md` | Не выполнена |
@@ -42,8 +42,8 @@
 ## Preview publication evidence (2026-12-18)
 
 - Репозиторий: `nbox/Apple-TTS-Voices-for-Android`.
-- READY manifest: 243/243 записей, pinned sample revision `16b5e49ccb82584861a7f7292b364c1083fb5165`; последующий HEAD `d5f5d43dd2ff3c8430751f5e2a0bb66d78ecf820` добавил provenance-поля.
+- READY manifest: 243/243 записей, pinned sample revision `1bff829f99341735547d0e131390cec215c92100`; последующий HEAD `d5f5d43dd2ff3c8430751f5e2a0bb66d78ecf820` добавил provenance-поля.
 - HEAD-проверка: 243/243 HTTP 200 и совпадающий Content-Length.
 - Публичное дерево прошло `tools/check_public_tree.py`; host paths, keys и recovery evidence не публиковались.
-- APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`, SHA-256 `acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`; arm64-only, model/WAV assets отсутствуют, manifest assets присутствуют, 300 unit tests, 16 KiB alignment.
+- APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`, SHA-256 `8f6735aa645d110076cb29bc1bc7e436e64565f6b736d8fed1b9053bec8fb20d`; arm64-only, model/WAV assets отсутствуют, manifest assets присутствуют, 300 unit tests, 16 KiB alignment.
 - Физическое устройство не подключено; device acceptance не заявляется.
