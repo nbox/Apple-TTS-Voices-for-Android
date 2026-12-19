@@ -71,6 +71,9 @@
 - На текущем APK в 16 KiB AVD Eloquence Reed скачан из remote GitHub Release,
   установлен, выбран и выполнил native synthesis/playback (native 11025 Hz →
   service 22050 Hz); UI вернулся к «Прослушать», fatal/linker ошибок нет.
+- Второй профиль OpenEVV (`openevv-frfr-source-d3bd41d`) в этом прогоне не
+  запускался; единственное runtime evidence для OpenEVV — English-профиль,
+  поэтому French не считается проверенным.
 - Сводка фактического backend coverage сохранена в
   `experiments/preview-device-acceptance-20261218T1625Z/backend-coverage-audit.json`.
   Она намеренно перечисляет только доказанные representative-профили и не
