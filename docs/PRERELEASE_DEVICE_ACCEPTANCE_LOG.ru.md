@@ -78,6 +78,8 @@
   экстраполирует их на остальные профили каталога.
 - Подробный JSON-журнал: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`.
 
+Полный результат playback-аудита: `docs/voices/full-avd-wav-playback-audit-combined.json` — 243/243 PASS.
+
 Передано владельцу: физическое ARM64-устройство и итоговая ручная проверка.
 На AVD остаются непроверенными полный backend/profile matrix и interruption-based resume.
 
