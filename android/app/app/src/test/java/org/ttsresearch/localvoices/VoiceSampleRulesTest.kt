@@ -33,6 +33,14 @@ class VoiceSampleRulesTest {
             backend=Backend.MAUI_RESEARCH)
         assertTrue(VoiceSampleRules.approved(experimental,repo,revision,sample()))
     }
+    @Test fun researchTransportVersionIsAcceptedForPublishedSample() {
+        val siri=profile.copy(id="siri-simone-neural-1276",packageKey="simone-1276",backend=Backend.SIRI_RESEARCH)
+        assertTrue(VoiceSampleRules.approved(siri,repo,revision,sample().copy(
+            profileId=siri.id,quality=siri.quality,dataVersion="simone-1276")))
+        val eloquence=profile.copy(id="eloquence-reed-enu-6.1",packageKey="eci-enu-6.1",backend=Backend.ELOQUENCE_RESEARCH)
+        assertTrue(VoiceSampleRules.approved(eloquence,repo,revision,sample().copy(
+            profileId=eloquence.id,quality=eloquence.quality,dataVersion="eci-enu-6.1")))
+    }
     @Test fun urlsAndPathsCannotEscapeTheConfiguredRepository() {
         for(wrong in listOf(sample().copy(url=sample().url.replace("raw.githubusercontent.com","example.org")),
             sample().copy(url=sample().url+"?token=secret"),sample().copy(path="docs/voices/../../private.wav"),

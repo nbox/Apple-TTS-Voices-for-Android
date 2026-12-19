@@ -23,11 +23,25 @@ internal object VoiceSampleRules {
     fun eligible(profile: Profile)=profile.compatibility==Compatibility.VERIFIED ||
         profile.compatibility==Compatibility.EXPERIMENTAL
     private fun canonicalVersion(value: String)=value.trim().replace('-', '.')
+    /** Published WAV metadata historically uses the human version for DAT/HDR
+     * profiles, but the research profiles use their transport token (for
+     * example `simone-1276` or `eci-enu-6.1`). Accept the exact package token
+     * as well as the UI version, without weakening profile/locale/quality
+     * matching. */
+    private fun dataVersionMatches(profile: Profile, value: String): Boolean {
+        val actual=canonicalVersion(value)
+        val expected=listOf(
+            Profiles.packageVersion(profile),
+            Profiles.manifestPackageVersion(profile),
+            Profiles.manifestPackageVersion(profile).substringAfterLast('/')
+        ).map(::canonicalVersion).toSet()
+        return actual in expected
+    }
     fun approved(profile: Profile,repo: GitHubRepository,revision: String,sample: PublishedVoiceSample): Boolean {
         val path=sample.path
         return eligible(profile) && revision.matches(Regex("[0-9a-f]{40}")) &&
             sample.profileId==profile.id && sample.locale==profile.locale &&
-            sample.quality.equals(profile.quality,true) && canonicalVersion(sample.dataVersion)==canonicalVersion(Profiles.packageVersion(profile)) &&
+            sample.quality.equals(profile.quality,true) && dataVersionMatches(profile,sample.dataVersion) &&
             sample.publication=="APPROVED" && sample.method=="ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE" &&
             sample.backend.isNotBlank() && sample.apkVersion.isNotBlank() && sample.device.isNotBlank() &&
             sample.sha256.matches(Regex("[0-9a-f]{64}")) && sample.bytes in 44..MAX_AUDIO_BYTES &&
