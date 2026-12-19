@@ -68,6 +68,9 @@
 - На текущем APK в 16 KiB AVD Siri Simone 1276 скачана из remote GitHub Release,
   установлена, выбрана и выполнила native synthesis/playback; после завершения
   UI вернулся к «Прослушать», fatal/linker ошибок нет.
+- На текущем APK в 16 KiB AVD Eloquence Reed скачан из remote GitHub Release,
+  установлен, выбран и выполнил native synthesis/playback (native 11025 Hz →
+  service 22050 Hz); UI вернулся к «Прослушать», fatal/linker ошибок нет.
 - Сводка фактического backend coverage сохранена в
   `experiments/preview-device-acceptance-20261218T1625Z/backend-coverage-audit.json`.
   Она намеренно перечисляет только доказанные representative-профили и не
