@@ -22,7 +22,7 @@ WAV. Нельзя проверять WAV manifest как будто он нах�
 - восстановлены и одобрены записи для **243/243 профилей**;
 - основной репозиторий опубликован: `https://github.com/nbox/Apple-TTS-Voices-for-Android`;
 - `docs/voices/sample-links.json` имеет статус `READY`, revision
-  `16b5e49ccb82584861a7f7292b364c1083fb5165` и 243 записи `APPROVED`;
+  `1bff829f99341735547d0e131390cec215c92100` и 243 записи `APPROVED`;
 - удалённая проверка manifest и WAV URL подтверждена.
 
 Локальные доказательства происхождения хранятся вне публичного checkout;

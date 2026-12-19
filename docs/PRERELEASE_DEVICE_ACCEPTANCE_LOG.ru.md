@@ -5,7 +5,7 @@
 ## Кандидат
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `8f6735aa645d110076cb29bc1bc7e436e64565f6b736d8fed1b9053bec8fb20d`
+- SHA-256: `cd2cf2e1a4d7f68af27b54907c559b5a47842ae82f86de30c0f096f601e79191`
 - versionName: `0.90.0-prerelease`
 - versionCode: `272`
 - package: `org.ttsresearch.localvoices`
@@ -39,7 +39,7 @@
   `57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97` на
   `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install,
   Compose UI и GitHub WAV preview без fatal/linker error. Для текущего APK
-  SHA-256 `8f6735aa645d110076cb29bc1bc7e436e64565f6b736d8fed1b9053bec8fb20d`
+  SHA-256 `cd2cf2e1a4d7f68af27b54907c559b5a47842ae82f86de30c0f096f601e79191`
   также установлен и запущен на том же 16 KiB AVD: page size 16384, MainActivity
   и GitHub WAV preview дошли до pause-state, затем вернулись к Play после
   завершения, без app fatal/linker error.
@@ -71,9 +71,7 @@
 - На текущем APK в 16 KiB AVD Eloquence Reed скачан из remote GitHub Release,
   установлен, выбран и выполнил native synthesis/playback (native 11025 Hz →
   service 22050 Hz); UI вернулся к «Прослушать», fatal/linker ошибок нет.
-- Второй профиль OpenEVV (`openevv-frfr-source-d3bd41d`) в этом прогоне не
-  запускался; его WAV URL/размер/SHA проверены, но отдельное runtime evidence для него не получено; runtime evidence для OpenEVV — English-профиль,
-  поэтому French не считается проверенным.
+- OpenEVV French (`openevv-frfr-source-d3bd41d`) также проверен в финальном APK: WAV скачан по pinned URL, SHA совпал, MediaPlayer завершил воспроизведение (5732 мс). Диагностика: `files/diagnostics/preview-last.json`.
 - Сводка фактического backend coverage сохранена в
   `experiments/preview-device-acceptance-20261218T1625Z/backend-coverage-audit.json`.
   Она намеренно перечисляет только доказанные representative-профили и не

@@ -93,7 +93,7 @@ it does not replace device acceptance.
 The target prerelease enables the WAV preview button only with the reviewed
 `docs/voices/sample-links.json`. The current main-repository manifest is
 `READY`, covers all 243 catalogue profiles, and uses the immutable revision
-`16b5e49ccb82584861a7f7292b364c1083fb5165`.
+`1bff829f99341735547d0e131390cec215c92100`.
 
 The app keeps `modelRepository` (ZIP model release) separate from
 `previewRepository` (WAV repository). The latter is configurable in Settings,

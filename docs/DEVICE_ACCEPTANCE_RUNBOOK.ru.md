@@ -5,14 +5,14 @@
 ## Входные данные
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`
+- SHA-256: `cd2cf2e1a4d7f68af27b54907c559b5a47842ae82f86de30c0f096f601e79191`
 - Android ARM64, USB debugging включён;
 - доступ к сети и минимум 2 ГБ свободного места;
 - полный `sample-links.json` со статусом READY и 243/243 APPROVED;
 - URL основного preview-репозитория отдельно от model manifest.
 
 Текущий previewRepository: `https://github.com/nbox/Apple-TTS-Voices-for-Android`.
-Published sample revision: `16b5e49ccb82584861a7f7292b364c1083fb5165`.
+Published sample revision: `1bff829f99341735547d0e131390cec215c92100`.
 APK inspection уже пройдена: arm64-only, модели и WAV не встроены, оба manifest
 встроены, 300 unit-тестов, подпись и 16 KiB alignment корректны.
 
