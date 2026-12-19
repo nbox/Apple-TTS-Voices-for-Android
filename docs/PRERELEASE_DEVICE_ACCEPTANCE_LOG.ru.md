@@ -23,7 +23,7 @@
 | WAV manifest | PASS — READY, 243/243 |
 | WAV URL/Content-Length | PASS — 243/243 |
 | WAV private-data audit | PASS — абсолютные host paths, ключи и credentials не обнаружены |
-| Unit tests | PASS — 300 |
+| Unit tests | PASS — 301 |
 | APK arm64-only | PASS |
 | Model/WAV assets inside APK | PASS — отсутствуют |
 | Manifest assets inside APK | PASS |
@@ -94,3 +94,12 @@ evidence=<path-or-screenshot>; notes=<short>
 
 До появления физического устройства этот файл не является подтверждением
 device acceptance и не разрешает production signing или public release APK.
+
+## Полный AVD playback audit (2026-12-19)
+
+- `full-avd-wav-playback-audit-combined.json`: **243/243 PASS** на ARM64 AVD
+  `emulator-5558` (Android 15/API 35, page size 16384).
+- 222 профиля прошли в первом последовательном запуске; 21 первоначальная
+  ошибка была подтверждена как timeout/DNS transport failure и все 21 успешно
+  прошли повторную загрузку, SHA-проверку и MediaPlayer playback.
+- Ошибок RIFF/WAVE, декодирования или формата не обнаружено.

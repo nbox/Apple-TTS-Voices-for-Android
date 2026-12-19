@@ -64,7 +64,7 @@ The model repository gate is reproducible with
 `REMOTE_MANIFEST=/path/to/approved/remote-packages.json ./build --online`.
 The target preview-enabled gate additionally requires separate model/preview
 repository configuration and a complete approved WAV manifest (243/243).
-The preview-enabled candidate completed all **300** unit tests, lint, release
+The preview-enabled candidate completed all **301** unit tests, lint, release
 assembly, signature verification and alignment against the real model and preview
 manifests. It is not a public release because it uses a test key and physical
 ARM64 acceptance is still open.

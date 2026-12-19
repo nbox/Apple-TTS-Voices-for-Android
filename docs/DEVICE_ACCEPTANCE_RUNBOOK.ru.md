@@ -14,7 +14,7 @@
 Текущий previewRepository: `https://github.com/nbox/Apple-TTS-Voices-for-Android`.
 Published sample revision: `1bff829f99341735547d0e131390cec215c92100`.
 APK inspection уже пройдена: arm64-only, модели и WAV не встроены, оба manifest
-встроены, 300 unit-тестов, подпись и 16 KiB alignment корректны.
+встроены, 301 unit-тестов, подпись и 16 KiB alignment корректны.
 
 Перед сборкой candidate запускается `./build --online --device-candidate --preview-samples` с реальным
 `REMOTE_MANIFEST` и preview repository. Gate отклоняет synthetic или неполный

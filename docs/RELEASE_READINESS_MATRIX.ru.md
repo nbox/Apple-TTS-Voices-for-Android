@@ -47,3 +47,11 @@
 - Публичное дерево прошло `tools/check_public_tree.py`; host paths, keys и recovery evidence не публиковались.
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`, SHA-256 `4c9476e84590fc6db5ceada75afab2626daf1664ddd9e595243a81f03859f9a4`; arm64-only, model/WAV assets отсутствуют, manifest assets присутствуют, 301 unit tests, 16 KiB alignment.
 - Физическое устройство не подключено; device acceptance не заявляется.
+
+## Полный AVD WAV playback audit
+
+Отдельный последовательный аудит `full-avd-wav-playback-audit-combined.json`
+подтвердил 243/243 уникальных профиля: каждый WAV скачан, проверен по SHA-256,
+декодирован Android MediaPlayer и воспроизведён до конца на ARM64 AVD 16 KiB.
+21 ошибки первой попытки были сетевыми timeout/DNS и успешно закрыты retry-запуском.
+Это не заменяет обязательную проверку на физическом ARM64-устройстве.
