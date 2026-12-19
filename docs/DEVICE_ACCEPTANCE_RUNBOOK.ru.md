@@ -5,7 +5,7 @@
 ## Входные данные
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `cd2cf2e1a4d7f68af27b54907c559b5a47842ae82f86de30c0f096f601e79191`
+- SHA-256: `4c9476e84590fc6db5ceada75afab2626daf1664ddd9e595243a81f03859f9a4`
 - Android ARM64, USB debugging включён;
 - доступ к сети и минимум 2 ГБ свободного места;
 - полный `sample-links.json` со статусом READY и 243/243 APPROVED;

@@ -5,7 +5,7 @@
 ## Кандидат
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `cd2cf2e1a4d7f68af27b54907c559b5a47842ae82f86de30c0f096f601e79191`
+- SHA-256: `4c9476e84590fc6db5ceada75afab2626daf1664ddd9e595243a81f03859f9a4`
 - versionName: `0.90.0-prerelease`
 - versionCode: `272`
 - package: `org.ttsresearch.localvoices`
@@ -39,7 +39,7 @@
   `57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97` на
   `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install,
   Compose UI и GitHub WAV preview без fatal/linker error. Для текущего APK
-  SHA-256 `cd2cf2e1a4d7f68af27b54907c559b5a47842ae82f86de30c0f096f601e79191`
+  SHA-256 `4c9476e84590fc6db5ceada75afab2626daf1664ddd9e595243a81f03859f9a4`
   также установлен и запущен на том же 16 KiB AVD: page size 16384, MainActivity
   и GitHub WAV preview дошли до pause-state, затем вернулись к Play после
   завершения, без app fatal/linker error.

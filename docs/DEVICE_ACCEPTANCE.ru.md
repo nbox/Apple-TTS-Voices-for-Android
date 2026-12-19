@@ -6,14 +6,14 @@
 ## Completed offline and AVD gates
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `cd2cf2e1a4d7f68af27b54907c559b5a47842ae82f86de30c0f096f601e79191`
+- SHA-256: `4c9476e84590fc6db5ceada75afab2626daf1664ddd9e595243a81f03859f9a4`
 - version: `0.90.0-prerelease` / versionCode `272`; package
   `org.ttsresearch.localvoices`
 - online model manifest: Release `model-pack-1.0.0`, 28 research ZIP +
   `maui-common`, 29/29 assets reachable
 - preview manifest: `READY`, 243/243 WAV, repository
   `nbox/Apple-TTS-Voices-for-Android`
-- 300 unit tests, APK v2 signature, arm64-only, no models/WAV in APK, 16 KiB
+- 301 unit tests, APK v2 signature, arm64-only, no models/WAV in APK, 16 KiB
   zip alignment
 - AVD smoke acceptance completed on `LocalVoices_API35_ARM64` (Android 15/API
   35, arm64-v8a, 4 KiB pages): install, launch, GitHub WAV preview with
