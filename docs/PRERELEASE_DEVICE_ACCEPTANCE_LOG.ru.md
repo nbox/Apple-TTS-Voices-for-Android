@@ -35,10 +35,7 @@
 - `LocalVoices_API35_ARM64`, Android 15/API 35, arm64-v8a, 4096-byte pages: WAV
   preview, spinner/playback, Samantha download/install/native synthesis/delete/reinstall,
   Paya + Maui common, Milena install, controls и mixed RU+Latin.
-- Ранее собранный preview-кандидат SHA-256
-  `57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97` на
-  `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install,
-  Compose UI и GitHub WAV preview без fatal/linker error. Для текущего APK
+- Текущий APK
   SHA-256 `2f7a890312136a357874dc8285da155522e9488876446c5b116d93eccbb09bee`
   также установлен и запущен на том же 16 KiB AVD: page size 16384, MainActivity
   и GitHub WAV preview дошли до pause-state, затем вернулись к Play после
