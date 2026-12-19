@@ -41,7 +41,8 @@
   Compose UI и GitHub WAV preview без fatal/linker error. Для текущего APK
   SHA-256 `acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`
   также установлен и запущен на том же 16 KiB AVD: page size 16384, MainActivity
-  и GitHub WAV preview дошли до pause-state без app fatal/linker error.
+  и GitHub WAV preview дошли до pause-state, затем вернулись к Play после
+  завершения, без app fatal/linker error.
 - Полная техническая проверка WAV: все 243 опубликованных файла скачаны по
   pinned URL, размер и SHA-256 совпали с manifest; все 243 декодируются как
   mono PCM S16LE 22050 Hz RIFF/WAVE без ошибок.
