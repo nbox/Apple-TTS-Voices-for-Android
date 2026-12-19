@@ -6,7 +6,7 @@
 ## Completed offline and AVD gates
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `4c9476e84590fc6db5ceada75afab2626daf1664ddd9e595243a81f03859f9a4`
+- SHA-256: `2f7a890312136a357874dc8285da155522e9488876446c5b116d93eccbb09bee`
 - version: `0.90.0-prerelease` / versionCode `272`; package
   `org.ttsresearch.localvoices`
 - online model manifest: Release `model-pack-1.0.0`, 28 research ZIP +

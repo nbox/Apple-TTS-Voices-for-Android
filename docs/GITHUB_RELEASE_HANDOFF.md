@@ -123,5 +123,5 @@ catalog and public-tree checks pass without copying private runtime inputs.
 
 The latest locally verified technical artifact is
 `dist/LocalVoices-0.90.0-prerelease-arm64.apk` (33,947,479 bytes,
-SHA-256 `4c9476e84590fc6db5ceada75afab2626daf1664ddd9e595243a81f03859f9a4`).
+SHA-256 `2f7a890312136a357874dc8285da155522e9488876446c5b116d93eccbb09bee`).
 It is the preview-enabled technical candidate; it uses the real model and preview manifests and is signed with a test key.
