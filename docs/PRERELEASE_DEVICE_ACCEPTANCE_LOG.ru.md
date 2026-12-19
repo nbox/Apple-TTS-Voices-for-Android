@@ -5,7 +5,7 @@
 ## Кандидат
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97`
+- SHA-256: `acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`
 - versionName: `0.90.0-prerelease`
 - versionCode: `272`
 - package: `org.ttsresearch.localvoices`
@@ -23,7 +23,7 @@
 | WAV manifest | PASS — READY, 243/243 |
 | WAV URL/Content-Length | PASS — 243/243 |
 | WAV private-data audit | PASS — абсолютные host paths, ключи и credentials не обнаружены |
-| Unit tests | PASS — 299 |
+| Unit tests | PASS — 300 |
 | APK arm64-only | PASS |
 | Model/WAV assets inside APK | PASS — отсутствуют |
 | Manifest assets inside APK | PASS |

@@ -64,14 +64,14 @@ The model repository gate is reproducible with
 `REMOTE_MANIFEST=/path/to/approved/remote-packages.json ./build --online`.
 The target preview-enabled gate additionally requires separate model/preview
 repository configuration and a complete approved WAV manifest (243/243).
-The preview-enabled candidate completed all **299** unit tests, lint, release
+The preview-enabled candidate completed all **300** unit tests, lint, release
 assembly, signature verification and alignment against the real model and preview
 manifests. It is not a public release because it uses a test key and physical
 ARM64 acceptance is still open.
 
 Latest local technical artifact: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`,
 33,946,659 bytes, SHA-256
-`57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97`.
+`acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`.
 It is the preview-enabled technical candidate, not a production release.
 
 The slim build now also delivers the shared Maui runtime (`maui-common`) as a

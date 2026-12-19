@@ -94,7 +94,7 @@ Latin-фрагмент без установленного DE.
 manifest/validator/stager (включая проверку фактического содержимого ZIP),
 общая Maui-доставка и slim packaging реализованы;
 исправлена проверка GitHub Release URI (валидные пути с начальным `/` теперь принимаются), добавлен
-регрессионный тест; 299 unit-тестов и lint проходят; online APK собран с
+регрессионный тест; 300 unit-тестов и lint проходят; online APK собран с
 публичным application ID без модельных bytes и без embedded OpenEVV bridge.
 Опубликованный preview manifest содержит 243/243 APPROVED записей; локальный
 инвентарь и публичная revision согласованы валидаторами.

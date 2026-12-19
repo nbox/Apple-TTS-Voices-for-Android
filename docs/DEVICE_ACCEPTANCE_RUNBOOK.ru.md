@@ -5,7 +5,7 @@
 ## Входные данные
 
 - APK: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`
-- SHA-256: `57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97`
+- SHA-256: `acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`
 - Android ARM64, USB debugging включён;
 - доступ к сети и минимум 2 ГБ свободного места;
 - полный `sample-links.json` со статусом READY и 243/243 APPROVED;
@@ -14,7 +14,7 @@
 Текущий previewRepository: `https://github.com/nbox/Apple-TTS-Voices-for-Android`.
 Published sample revision: `16b5e49ccb82584861a7f7292b364c1083fb5165`.
 APK inspection уже пройдена: arm64-only, модели и WAV не встроены, оба manifest
-встроены, 299 unit-тестов, подпись и 16 KiB alignment корректны.
+встроены, 300 unit-тестов, подпись и 16 KiB alignment корректны.
 
 Перед сборкой candidate запускается `./build --online --device-candidate --preview-samples` с реальным
 `REMOTE_MANIFEST` и preview repository. Gate отклоняет synthetic или неполный
