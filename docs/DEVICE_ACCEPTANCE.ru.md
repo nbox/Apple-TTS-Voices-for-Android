@@ -13,6 +13,9 @@
   `maui-common`, 29/29 assets reachable
 - preview manifest: `READY`, 243/243 WAV, repository
   `nbox/Apple-TTS-Voices-for-Android`
+- полный AVD playback audit: 243/243 уникальных WAV профилей скачаны,
+  SHA-проверены и воспроизведены до конца; 21 timeout/DNS первой попытки
+  закрыты повторным запуском
 - 301 unit tests, APK v2 signature, arm64-only, no models/WAV in APK, 16 KiB
   zip alignment
 - AVD smoke acceptance completed on `LocalVoices_API35_ARM64` (Android 15/API

@@ -96,10 +96,11 @@ The target prerelease enables the WAV preview button only with the reviewed
 `1bff829f99341735547d0e131390cec215c92100`.
 
 The app keeps `modelRepository` (ZIP model release) separate from
-`previewRepository` (WAV repository). The latter is configurable in Settings,
-defaults to the published repository in a fresh prerelease install, and is
-used by the sample downloader. GitHub CDN redirects are followed before the
-size, SHA-256 and RIFF/WAVE checks.
+`previewRepository` (WAV repository). `previewRepository` is a build-time trust
+anchor embedded in the APK; it is displayed in Settings but is not editable by
+the user. A fresh prerelease build pins it to the published repository and the
+sample downloader follows GitHub CDN redirects before the size, SHA-256 and
+RIFF/WAVE checks.
 
 Without `--online`, `./build` retains the historical bundled research mode for
 recovery work and must not be used as the slim prerelease command.
