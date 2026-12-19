@@ -70,7 +70,7 @@ manifests. It is not a public release because it uses a test key and physical
 ARM64 acceptance is still open.
 
 Latest local technical artifact: `dist/LocalVoices-0.90.0-prerelease-arm64.apk`,
-33,946,659 bytes, SHA-256
+33,947,411 bytes, SHA-256
 `cd2cf2e1a4d7f68af27b54907c559b5a47842ae82f86de30c0f096f601e79191`.
 It is the preview-enabled technical candidate, not a production release.
 
