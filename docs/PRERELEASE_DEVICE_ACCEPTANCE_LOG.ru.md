@@ -35,8 +35,12 @@
 - `LocalVoices_API35_ARM64`, Android 15/API 35, arm64-v8a, 4096-byte pages: WAV
   preview, spinner/playback, Samantha download/install/native synthesis/delete/reinstall,
   Paya + Maui common, Milena install, controls и mixed RU+Latin.
-- `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install и
-  запуск APK, Compose UI и GitHub WAV preview без fatal/linker error.
+- Ранее собранный preview-кандидат SHA-256
+  `57c5126719502b59f49d1a431b413cb914b7368f7887e732299d3fbd9a92ac97` на
+  `LocalVoices_API35_ARM64_16K`, arm64-v8a, 16384-byte pages: clean install,
+  Compose UI и GitHub WAV preview без fatal/linker error. Для текущего APK
+  SHA-256 `acd05bd78d1d56e80219c854d8485b58a2de7154882e239fc58999e0e28328cc`
+  16 KiB прогон отдельно не заявляется; текущий кандидат проверен на 4 KiB AVD.
 - Полная техническая проверка WAV: все 243 опубликованных файла скачаны по
   pinned URL, размер и SHA-256 совпали с manifest; все 243 декодируются как
   mono PCM S16LE 22050 Hz RIFF/WAVE без ошибок.
