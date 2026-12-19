@@ -11,7 +11,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONObject
 
-data class PreviewState(val profileId: String="",val phase: String="",val busy: Boolean=false,val exporting: Boolean=false) {
+data class PreviewState(val profileId: String="",val phase: String="",val busy: Boolean=false,val exporting: Boolean=false,
+                        val playing: Boolean=false,val paused: Boolean=false) {
     val stopAction: String get() = if(exporting) "Отменить экспорт" else "Остановить прослушивание"
 }
 
@@ -42,7 +43,7 @@ class VoicePreview private constructor(private val context: Context) {
         begin(profile,null)
     }
     @Synchronized fun sample(profile: Profile) {
-        if(current!=null) return
+        replaceCurrent()
         // Installed voices always use the existing local synthesis and user
         // settings, even if a caller has an older installation snapshot.
         if(VoiceStore(context).installed(profile)) { begin(profile,null);return }
@@ -82,7 +83,7 @@ class VoicePreview private constructor(private val context: Context) {
         begin(profile,onReady)
     }
     private fun begin(profile: Profile,onReady: ((File)->Unit)?) {
-        if(current!=null) return
+        replaceCurrent()
         val run=Run(profile,System.currentTimeMillis(),onReady);current=run
         emit(PreviewState(profile.id,if(onReady==null) "Подготовка прослушивания" else "Сохранение образца в WAV",true,exporting=onReady!=null))
         worker.execute {
@@ -153,7 +154,7 @@ class VoicePreview private constructor(private val context: Context) {
                 if(active(run)) {
                     if(run.canceled.get()) finish(run,"STOPPED") else {
                         run.report.put("media_duration_ms",p.duration).put("playback_started_at",System.currentTimeMillis())
-                        emit(PreviewState(run.profile.id,"",true));p.start()
+                        emit(PreviewState(run.profile.id,"",true,playing=true));p.start()
                     }
                 }
             }
@@ -181,6 +182,40 @@ class VoicePreview private constructor(private val context: Context) {
                 "STOPPED" -> if(run.export!=null) "Экспорт отменён" else "Прослушивание остановлено"
                 else -> failureMessage(run.export!=null,run.failure)
             },exporting=run.export!=null))
+        }
+    }
+    /** Stop the previous operation synchronously on the UI thread before a new
+     * preview starts. This makes switching rows deterministic and prevents a
+     * stale worker from taking over playback later. */
+    @Synchronized private fun replaceCurrent() {
+        val run=current ?: return
+        run.canceled.set(true)
+        // The public entry points are called from Compose's main thread. Clear
+        // the generation before creating the next one; stale worker callbacks
+        // then fail `active(run)` and cannot start a second player.
+        if(Looper.myLooper()==Looper.getMainLooper()) {
+            run.finished=true
+            run.player?.release();run.player=null
+            run.wav?.let { if(it.exists()) it.delete() }
+            current=null
+            emit(PreviewState())
+        } else main.post { replaceCurrent() }
+    }
+    @Synchronized fun togglePause() {
+        val run=current ?: return
+        val player=run.player ?: return
+        if(!active(run) || run.finished) return
+        try {
+            if(player.isPlaying) {
+                player.pause()
+                emit(PreviewState(run.profile.id,"",true,playing=true,paused=true))
+            } else {
+                player.start()
+                emit(PreviewState(run.profile.id,"",true,playing=true,paused=false))
+            }
+        } catch(t: IllegalStateException) {
+            run.report.put("error",t.toString()).put("error_stage",run.failure.name)
+            finish(run,"ERROR")
         }
     }
     fun stop() {

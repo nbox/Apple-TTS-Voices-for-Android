@@ -121,7 +121,9 @@ private val actionShape=RoundedCornerShape(10.dp)
         }
         previousRegions=state.preferredRegions
     }
-    val busy=download.busy || state.removing || playback.busy
+    // Audio preview is deliberately not part of the screen-wide busy lock:
+    // users must be able to start another sample while one is loading/playing.
+    val busy=download.busy || state.removing
     val colors=if(isSystemInDarkTheme()) darkColorScheme(
         primary=Color(0xff80b4ff),onPrimary=Color(0xff09213d),
         primaryContainer=Color(0xff203b5c),onPrimaryContainer=Color(0xffd9e9ff),
@@ -524,7 +526,10 @@ private val actionShape=RoundedCornerShape(10.dp)
                 }) {
                     Text(if(selected) "Выбран" else "Выбрать")
                 } else DownloadButton(profile,download,busy,downloads,Modifier.weight(1f))
-                if(playback.busy && playback.profileId==profile.id) LoadingAction("${playback.stopAction} ${Profiles.actionName(profile)}",onClick={ preview.stop() })
+                if(playback.busy && playback.profileId==profile.id) {
+                    if(playback.playing) IconAction(Glyph.Pause,if(playback.paused) "Продолжить прослушивание ${Profiles.actionName(profile)}" else "Поставить на паузу ${Profiles.actionName(profile)}",onClick={ preview.togglePause() })
+                    else LoadingAction("Отменить подготовку ${Profiles.actionName(profile)}",onClick={ preview.stop() })
+                }
                 else IconAction(Glyph.Play,if(installed) "Прослушать ${Profiles.actionName(profile)}"
                     else "Прослушать предзаписанный образец ${Profiles.actionName(profile)} без установки",
                     enabled=!busy && (installed || (sampleConfigured && VoiceSampleRules.eligible(profile))),
@@ -603,9 +608,15 @@ private val actionShape=RoundedCornerShape(10.dp)
             onClick={ if(stopping) preview.stop() else if(installed) preview.start(profile) else preview.sample(profile) },shape=actionShape,
             modifier=modifier.heightIn(min=48.dp).semantics { contentDescription=if(stopping) "${playback.stopAction} ${Profiles.actionName(profile)}"
                 else if(installed) "Прослушать ${Profiles.actionName(profile)}" else "Прослушать предзаписанный образец ${Profiles.actionName(profile)} без установки" }) {
-            if(stopping) CircularProgressIndicator(Modifier.size(20.dp),strokeWidth=2.dp)
+            if(stopping && playback.playing) AppGlyph(if(playback.paused) Glyph.Play else Glyph.Pause)
+            else if(stopping) CircularProgressIndicator(Modifier.size(20.dp),strokeWidth=2.dp)
             else AppGlyph(Glyph.Play)
-            Spacer(Modifier.width(8.dp));Text(if(stopping) if(playback.exporting) playback.stopAction else "Остановить"
+            Spacer(Modifier.width(8.dp));Text(if(stopping) when {
+                playback.exporting -> playback.stopAction
+                playback.playing && playback.paused -> "Продолжить"
+                playback.playing -> "Пауза"
+                else -> "Отменить"
+            }
                 else if(installed) "Прослушать" else "Образец голоса")
         }
     }
@@ -716,7 +727,7 @@ private val actionShape=RoundedCornerShape(10.dp)
 
 /** Small code-native icons: no bitmap assets or additional icon dependency.
  * The parent action provides the full accessible name; decorative glyphs are silent. */
-private enum class Glyph { Back,Next,Check,Play,Stop,Download,Delete,Share,Settings,Search,Close,Minus,Plus,Reset,Retry }
+private enum class Glyph { Back,Next,Check,Play,Pause,Stop,Download,Delete,Share,Settings,Search,Close,Minus,Plus,Reset,Retry }
 @Composable private fun LoadingAction(label: String,onClick: ()->Unit) {
     IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics { contentDescription=label }) {
         CircularProgressIndicator(Modifier.size(22.dp),strokeWidth=2.dp)
@@ -742,6 +753,7 @@ private enum class Glyph { Back,Next,Check,Play,Stop,Download,Delete,Share,Setti
             Glyph.Next -> path(9f to 5f,16f to 12f,9f to 19f)
             Glyph.Check -> path(5f to 12f,10f to 17f,19f to 7f)
             Glyph.Play -> path(8f to 5f,19f to 12f,8f to 19f,close=true,fill=true)
+            Glyph.Pause -> { drawRoundRect(tint,point(6f,5f),androidx.compose.ui.geometry.Size(4f*unit,14f*unit),androidx.compose.ui.geometry.CornerRadius(unit,unit)); drawRoundRect(tint,point(14f,5f),androidx.compose.ui.geometry.Size(4f*unit,14f*unit),androidx.compose.ui.geometry.CornerRadius(unit,unit)) }
             Glyph.Stop -> drawRoundRect(tint,point(6f,6f),androidx.compose.ui.geometry.Size(12f*unit,12f*unit),androidx.compose.ui.geometry.CornerRadius(unit,unit))
             Glyph.Download -> { line(12f,3f,12f,14f);path(7f to 10f,12f to 15f,17f to 10f);path(4f to 16f,4f to 20f,20f to 20f,20f to 16f) }
             Glyph.Delete -> { line(4f,6f,20f,6f);path(8f to 6f,8f to 3f,16f to 3f,16f to 6f);path(6f to 6f,7f to 21f,17f to 21f,18f to 6f);line(10f,10f,10f,17f);line(14f,10f,14f,17f) }
