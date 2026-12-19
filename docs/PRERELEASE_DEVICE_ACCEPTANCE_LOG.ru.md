@@ -62,6 +62,9 @@
   evidence в `experiments/preview-device-acceptance-20261218T1625Z/openevv-english-logcat.txt`.
 - Актуальный APK повторно установлен и запущен на чистом 16 KiB ARM64 AVD;
   page size 16384, без app fatal/linker error; evidence: `latest-16k-launch.png`.
+- На текущем APK в 16 KiB AVD экспериментальный Maui Karen 3.0.0 скачан из
+  реального GitHub Release, установлен (150.0 МБ), выбран и выполнил native
+  synthesis/playback; UI вернулся к «Прослушать», fatal/linker ошибок нет.
 - Подробный JSON-журнал: `experiments/preview-device-acceptance-20261218T1625Z/acceptance.json`.
 
 Передано владельцу: физическое ARM64-устройство и итоговая ручная проверка.
