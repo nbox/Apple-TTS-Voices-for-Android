@@ -11,6 +11,14 @@ class VoiceScreensTest {
         assertEquals("Отменить экспорт",listening.copy(exporting=true).stopAction)
         assertEquals("Отменить экспорт",listening.copy(phase="Отмена экспорта",exporting=true).stopAction)
     }
+    @Test fun previewStateDistinguishesPreparationPlaybackAndPause() {
+        val preparing=PreviewState("samantha-compact-1.0.2",busy=true)
+        val playing=preparing.copy(playing=true)
+        val paused=playing.copy(paused=true)
+        assertEquals(false,preparing.playing)
+        assertEquals(true,playing.playing);assertEquals(false,playing.paused)
+        assertEquals(true,paused.playing);assertEquals(true,paused.paused)
+    }
     @Test fun unknownLengthDoesNotShowZeroOfZero() {
         assertEquals("Ожидание данных",transferProgressLabel(0,0))
     }
@@ -37,21 +45,25 @@ class VoiceScreensTest {
     }
     @Test fun bundledDataRequirePreparationAndDoNotClaimANetworkDownload() {
         val p=Profiles.all.first().copy(backend=Backend.SIRI_RESEARCH,compatibility=Compatibility.EXPERIMENTAL)
-        if(BuildConfig.REMOTE_RESEARCH_MODELS) {
+        if(p.backend.usesRemoteData) {
             assertEquals("Нужна загрузка",voiceDataStatus(p,false))
             assertEquals("Установлен",voiceDataStatus(p,true))
             assertEquals("Скачать",downloadButtonLabel(p,DownloadState()))
-        } else {
+        } else if(p.backend.usesBundledData) {
             assertEquals("Нужна подготовка",voiceDataStatus(p,false))
             assertEquals("Подготовлен",voiceDataStatus(p,true))
             assertEquals("Подготовить голос",downloadButtonLabel(p,DownloadState()))
+        } else {
+            assertEquals("Нужна загрузка",voiceDataStatus(p,false))
+            assertEquals("Установлен",voiceDataStatus(p,true))
+            assertEquals("Скачать",downloadButtonLabel(p,DownloadState()))
         }
         val active=DownloadState(p.id,"Подготовка данных",busy=true)
-        assertEquals(if(BuildConfig.REMOTE_RESEARCH_MODELS) "Отменить загрузку" else "Отменить подготовку",downloadButtonLabel(p,active))
+        assertEquals(if(p.backend.usesBundledData) "Отменить подготовку" else "Отменить загрузку",downloadButtonLabel(p,active))
         assertEquals("Отмена…",downloadButtonLabel(p,active.requestingCancellation()))
         assertEquals(false,downloadButtonEnabled(p,active.requestingCancellation(),true))
-        assertEquals(if(BuildConfig.REMOTE_RESEARCH_MODELS) "Скачать" else "Подготовить голос",downloadButtonLabel(p,active.copy(profileId="other")))
-        assertEquals(if(BuildConfig.REMOTE_RESEARCH_MODELS) "Повторить" else "Повторить подготовку",downloadButtonLabel(p,active.copy(busy=false,phase="Ошибка: место")))
+        assertEquals(if(p.backend.usesBundledData) "Подготовить голос" else "Скачать",downloadButtonLabel(p,active.copy(profileId="other")))
+        assertEquals(if(p.backend.usesBundledData) "Повторить подготовку" else "Повторить",downloadButtonLabel(p,active.copy(busy=false,phase="Ошибка: место")))
         assertEquals("Недоступен",downloadButtonLabel(p,active.copy(busy=false,nativeRefusals=setOf(p.id))))
         val dat=p.copy(backend=Backend.VOCALIZER)
         assertEquals("Нужна загрузка",voiceDataStatus(dat,false))
@@ -74,15 +86,15 @@ class VoiceScreensTest {
     @Test fun removalExplainsPreparedDataWithoutClaimingToDeleteApkModels() {
         val dat=Profiles.all.first { it.compatibility==Compatibility.VERIFIED }
         val siri=dat.copy(backend=Backend.SIRI_RESEARCH)
-        assertEquals(if(BuildConfig.REMOTE_RESEARCH_MODELS) "Удалить голос" else "Удалить данные голоса",removalActionLabel(siri))
-        assertEquals(if(BuildConfig.REMOTE_RESEARCH_MODELS) "Удалить ${Profiles.actionName(siri)}" else "Удалить подготовленные данные ${Profiles.actionName(siri)}",removalContentDescription(siri))
+        assertEquals(if(siri.backend.usesBundledData) "Удалить данные голоса" else "Удалить голос",removalActionLabel(siri))
+        assertEquals(if(siri.backend.usesBundledData) "Удалить подготовленные данные ${Profiles.actionName(siri)}" else "Удалить ${Profiles.actionName(siri)}",removalContentDescription(siri))
         val text=removalDescription(siri,false)
-        assertEquals(!BuildConfig.REMOTE_RESEARCH_MODELS,text.contains("Исходные модели в APK сохранятся"))
-        assertEquals(!BuildConfig.REMOTE_RESEARCH_MODELS,text.contains("снова подготовить без сети"))
-        assertEquals(BuildConfig.REMOTE_RESEARCH_MODELS,text.contains("незавершённая загрузка"))
+        assertEquals(siri.backend.usesBundledData,text.contains("Исходные модели в APK сохранятся"))
+        assertEquals(siri.backend.usesBundledData,text.contains("снова подготовить без сети"))
+        assertEquals(!siri.backend.usesBundledData,text.contains("незавершённая загрузка"))
         assertEquals(false,text.contains("Будет выбран другой"))
         assertEquals(true,removalDescription(siri,true).contains("Будет выбран другой установленный голос этого языка"))
-        assertEquals(true,removalDescription(siri,true).contains(if(BuildConfig.REMOTE_RESEARCH_MODELS) "загрузить" else "подготовить или загрузить"))
+        assertEquals(true,removalDescription(siri,true).contains(if(siri.backend.usesBundledData) "подготовить или загрузить" else "загрузить"))
         // Existing DAT labels/semantics and its partial-download explanation stay exact.
         assertEquals("Удалить голос",removalActionLabel(dat))
         assertEquals("Удалить ${Profiles.actionName(dat)}",removalContentDescription(dat))
