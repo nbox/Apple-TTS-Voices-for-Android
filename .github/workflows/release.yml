@@ -1,0 +1,111 @@
+name: Build and publish signed APK
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  MODEL_REPOSITORY: nbox/Apple-TTS-Voices-for-Android-models
+  MODEL_TAG: model-pack-1.0.0
+  RUNTIME_REPOSITORY: nbox/Apple-TTS-Voices-for-Android-runtime
+  RUNTIME_TAG: runtime-1.0.0
+  PREVIEW_REPOSITORY: nbox/Apple-TTS-Voices-for-Android
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK components
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Download runtime release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/runtime-release" "$RUNNER_TEMP/runtime"
+          gh release download "$RUNTIME_TAG" \
+            --repo "$RUNTIME_REPOSITORY" \
+            --pattern 'runtime-bundle-*.tar.gz' \
+            --pattern 'runtime-manifest.json' \
+            --pattern 'release.json' \
+            --dir "$RUNNER_TEMP/runtime-release"
+
+      - name: Verify and unpack runtime
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path("${{ runner.temp }}/runtime-release")
+          release = json.loads((root / "release.json").read_text())
+          asset = root / release["asset_name"]
+          digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+          assert digest == release["asset_sha256"], (digest, release["asset_sha256"])
+          manifest = root / "runtime-manifest.json"
+          manifest_digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
+          assert manifest_digest == release["manifest_sha256"], (manifest_digest, release["manifest_sha256"])
+          metadata = json.loads(manifest.read_text())
+          assert metadata["release_tag"] == "${{ env.RUNTIME_TAG }}"
+          assert release["release_tag"] == "${{ env.RUNTIME_TAG }}"
+          print(f"runtime assets verified: {asset.name} {digest}; manifest {manifest_digest}")
+          PY
+          ASSET=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["asset_name"])' "$RUNNER_TEMP/runtime-release/release.json")
+          tar -xzf "$RUNNER_TEMP/runtime-release/$ASSET" -C "$RUNNER_TEMP/runtime"
+          python3 tools/check_build_inputs.py --root "$RUNNER_TEMP/runtime"
+
+      - name: Download model manifest
+        run: |
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/$MODEL_REPOSITORY/$MODEL_TAG/manifest.json" \
+            --output "$RUNNER_TEMP/remote-packages.json"
+          python3 tools/validate_remote_package_manifest.py \
+            "$RUNNER_TEMP/remote-packages.json" \
+            --catalog docs/voices/catalog.json
+
+      - name: Restore signing key
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          test -s "$RUNNER_TEMP/release.jks"
+
+      - name: Build, test and inspect APK
+        env:
+          LOCAL_VOICES_RESEARCH_ROOT: ${{ runner.temp }}/runtime
+          REMOTE_MANIFEST: ${{ runner.temp }}/remote-packages.json
+          PREVIEW_REPOSITORY: https://github.com/nbox/Apple-TTS-Voices-for-Android
+          LOCAL_VOICES_KEYSTORE: ${{ runner.temp }}/release.jks
+          LOCAL_VOICES_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          LOCAL_VOICES_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          LOCAL_VOICES_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./build --online --device-candidate --preview-samples --publishable
+
+      - name: Upload APK and reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$GITHUB_REF_NAME" \
+              --notes "Automated signed ARM64 release."
+          gh release upload "$GITHUB_REF_NAME" \
+            dist/LocalVoices-*-arm64.apk \
+            dist/LocalVoices-*-arm64.apk.sha256 \
+            dist/build-report.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber

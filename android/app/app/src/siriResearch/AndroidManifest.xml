@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- The research ONNX AAR must not initialize telemetry before an
+             exact selected backend is requested. -->
+        <provider android:name="ai.onnxruntime.TelemetryInitializer" tools:node="remove" />
+    </application>
+</manifest>

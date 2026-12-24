@@ -1,0 +1,55 @@
+version: 2.1
+
+# Source-only CI is safe to enable on a public checkout.  The research APK
+# release job is intentionally not wired to an external artifact store until
+# the owner approves the runtime bundle, application ID and signing Context.
+jobs:
+  source_checks:
+    docker:
+      - image: cimg/android:2025.10
+    steps:
+      - checkout
+      - run:
+          name: Validate exact catalogue
+          command: python3 tools/validate_catalog.py docs/voices/catalog.json
+      - run:
+          name: Validate unconfigured preview template
+          command: python3 tools/validate_sample_manifest.py docs/voices/sample-links.example.json --root . --allow-not-configured
+      - run:
+          name: Compile Python tools
+          command: python3 -m compileall -q tools
+      - run:
+          name: Source-only build checks
+          command: ./build --check-only
+
+  release_preflight:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Require explicit release configuration
+          command: |
+            test -n "${LOCAL_VOICES_RELEASE_APPROVED:-}" || {
+              echo 'Release is not configured: owner must approve runtime channel, application ID and signing Context.' >&2
+              exit 3
+            }
+            test "$LOCAL_VOICES_RELEASE_APPROVED" = "true"
+      - run:
+          name: Validate release tag
+          command: |
+            echo "Release tag: ${CIRCLE_TAG:-manual}"
+            test -z "${CIRCLE_TAG:-}" || echo "$CIRCLE_TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'
+
+workflows:
+  source:
+    jobs:
+      - source_checks
+  protected_release_gate:
+    jobs:
+      - release_preflight:
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v[0-9]+\.[0-9]+\.[0-9]+$/

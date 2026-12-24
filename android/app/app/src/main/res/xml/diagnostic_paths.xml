@@ -1,0 +1,6 @@
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only curated JSON and short synthesized WAV, never models/runtime/raw logs. -->
+    <cache-path name="diagnostic" path="diagnostic-share/" />
+    <cache-path name="audio" path="audio-share/" />
+    <files-path name="audio-files" path="audio-share/" />
+</paths>

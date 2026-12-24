@@ -1,0 +1,115 @@
+package org.ttsresearch.localvoices
+
+import android.content.Context
+import java.io.File
+import java.io.IOException
+import java.io.InterruptedIOException
+import java.net.URL
+import javax.net.ssl.HttpsURLConnection
+import org.json.JSONObject
+
+internal data class PublishedVoiceSample(val profileId: String,val locale: String,val quality: String,
+    val dataVersion: String,val path: String,val url: String,val sha256: String,val bytes: Long,
+    val publication: String,val method: String,val backend: String,val apkVersion: String,val device: String)
+
+/** Exact, publisher-approved audio only; a sample never activates a voice. */
+internal object VoiceSampleRules {
+    const val MAX_AUDIO_BYTES=8L*1024*1024
+    /** A published Android system WAV may preview a verified or experimental
+     * profile. The manifest still requires exact profile data, SHA, device and
+     * an APPROVED publication status; untested/blocked profiles stay hidden. */
+    fun eligible(profile: Profile)=profile.compatibility==Compatibility.VERIFIED ||
+        profile.compatibility==Compatibility.EXPERIMENTAL
+    private fun canonicalVersion(value: String)=value.trim().replace('-', '.')
+    /** Published WAV metadata historically uses the human version for DAT/HDR
+     * profiles, but the research profiles use their transport token (for
+     * example `simone-1276` or `eci-enu-6.1`). Accept the exact package token
+     * as well as the UI version, without weakening profile/locale/quality
+     * matching. */
+    private fun dataVersionMatches(profile: Profile, value: String): Boolean {
+        val actual=canonicalVersion(value)
+        val expected=listOf(
+            Profiles.packageVersion(profile),
+            Profiles.manifestPackageVersion(profile),
+            Profiles.manifestPackageVersion(profile).substringAfterLast('/')
+        ).map(::canonicalVersion).toSet()
+        return actual in expected
+    }
+    fun approved(profile: Profile,repo: GitHubRepository,revision: String,sample: PublishedVoiceSample): Boolean {
+        val path=sample.path
+        return eligible(profile) && revision.matches(Regex("[0-9a-f]{40}")) &&
+            sample.profileId==profile.id && sample.locale==profile.locale &&
+            sample.quality.equals(profile.quality,true) && dataVersionMatches(profile,sample.dataVersion) &&
+            sample.publication=="APPROVED" && sample.method=="ANDROID_SYSTEM_TTS_SYNTHESIZE_TO_FILE" &&
+            sample.backend.isNotBlank() && sample.apkVersion.isNotBlank() && sample.device.isNotBlank() &&
+            sample.sha256.matches(Regex("[0-9a-f]{64}")) && sample.bytes in 44..MAX_AUDIO_BYTES &&
+            path.length<=512 && path.startsWith("docs/voices/") && path.endsWith(".wav") &&
+            path.matches(Regex("[A-Za-z0-9._/-]+")) && path.split('/').none { it.isEmpty() || it=="." || it==".." } &&
+            sample.url=="https://raw.githubusercontent.com/${repo.owner}/${repo.name}/$revision/$path"
+    }
+}
+
+/** One short WAV on explicit user action; no bulk catalogue/audio sync. */
+internal object VoiceSamples {
+    class NotPublished: IOException()
+    fun fetch(context: Context,profile: Profile,repository: String,wav: File,canceled: ()->Boolean): PublishedVoiceSample {
+        val repo=GitHubReleaseRules.repository(repository) ?: throw NotPublished()
+        if(!BuildConfig.PREVIEW_SAMPLES || !VoiceSampleRules.eligible(profile)) throw NotPublished()
+        if(canceled()) throw InterruptedIOException("Sample canceled")
+        // A release pins this manifest. Only the exact, revision-pinned WAV
+        // is fetched from the network, never a mutable manifest from main.
+        val manifest=context.assets.open("sample-links.json").bufferedReader(Charsets.UTF_8)
+            .use { JSONObject(it.readText()) }
+        if(manifest.optInt("schema_version")!=1 || manifest.optString("status")!="READY" ||
+            GitHubReleaseRules.repository(manifest.optString("repository"))!=repo) throw NotPublished()
+        val revision=manifest.optString("revision")
+        val entries=manifest.optJSONArray("samples") ?: throw NotPublished()
+        require(entries.length()<=256)
+        val matches=(0 until entries.length()).map { entries.getJSONObject(it) }
+            .filter { it.optString("profile_id")==profile.id }
+        if(matches.size!=1) throw NotPublished()
+        val json=matches.single()
+        val sample=PublishedVoiceSample(json.optString("profile_id"),json.optString("locale"),json.optString("quality"),
+            json.optString("data_version"),json.optString("path"),json.optString("url"),json.optString("sha256"),
+            json.optLong("size_bytes"),json.optString("publication_status"),json.optString("method"),
+            json.optString("backend"),json.optString("apk_version"),json.optString("device"))
+        if(!VoiceSampleRules.approved(profile,repo,revision,sample)) throw NotPublished()
+        PackChecks.plain(wav)
+        check(!wav.exists())
+        wav.outputStream().use { file ->
+            readHttps(sample.url,sample.bytes,canceled) { bytes,count -> file.write(bytes,0,count) }
+            file.fd.sync()
+        }
+        if(canceled()) throw InterruptedIOException("Sample canceled")
+        require(wav.length()==sample.bytes && PackChecks.sha256(wav)==sample.sha256)
+        val header=ByteArray(12)
+        wav.inputStream().use { require(it.read(header)==header.size) }
+        require(String(header,0,4,Charsets.US_ASCII)=="RIFF" && String(header,8,4,Charsets.US_ASCII)=="WAVE")
+        return sample
+    }
+    private fun readHttps(url: String,maxBytes: Long,canceled: ()->Boolean,consume: (ByteArray,Int)->Unit) {
+        if(canceled()) throw InterruptedIOException("Sample canceled")
+        val connection=URL(url).openConnection() as HttpsURLConnection
+        try {
+            connection.connectTimeout=8000;connection.readTimeout=8000
+            // GitHub raw/content endpoints may redirect between CDN hosts.
+            // Refusing a 3xx made a valid published WAV look unavailable.
+            connection.instanceFollowRedirects=true
+            connection.setRequestProperty("User-Agent","Local-Voices/${BuildConfig.VERSION_NAME}")
+            val response=connection.responseCode
+            if(response==404) throw NotPublished()
+            require(response==200 && connection.contentLengthLong<=maxBytes)
+            var total=0L
+            connection.inputStream.use { input ->
+                val buffer=ByteArray(8192)
+                while(true) {
+                    if(canceled()) throw InterruptedIOException("Sample canceled")
+                    val count=input.read(buffer);if(count<0) break
+                    total+=count;require(total<=maxBytes)
+                    consume(buffer,count)
+                }
+            }
+            require(total>0)
+        } finally { connection.disconnect() }
+    }
+}

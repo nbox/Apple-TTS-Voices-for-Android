@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Adaptive-icon safe zone: keep the complete approved mark inside the
+         66dp central safe area of Android's 108dp viewport. A 64dp layer leaves
+         a small antialiasing margin for circular and squircle launcher masks. -->
+    <item android:gravity="center" android:width="64dp" android:height="64dp">
+        <bitmap android:src="@drawable/apple_android_icon" android:gravity="fill" />
+    </item>
+</layer-list>
