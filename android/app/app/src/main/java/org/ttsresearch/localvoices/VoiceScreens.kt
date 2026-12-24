@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -574,11 +575,29 @@ private val actionShape=RoundedCornerShape(10.dp)
         text={ Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             Text(uiText("Приложение и обновления"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.semantics { heading() })
             Text(uiText("Язык интерфейса"),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
-                UiLanguage.entries.forEach { option ->
-                    TextButton(onClick={ onLanguageChange(option) },modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) {
-                        Text(if(option==UiLanguage.SYSTEM) uiText("Системный язык") else option.nativeLabel,modifier=Modifier.fillMaxWidth())
-                        if(selectedLanguage==option) AppGlyph(Glyph.Check,tint=MaterialTheme.colorScheme.primary)
+            var languageMenuExpanded by remember { mutableStateOf(false) }
+            Box(Modifier.fillMaxWidth()) {
+                OutlinedButton(
+                    onClick={ languageMenuExpanded=!languageMenuExpanded },
+                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)
+                ) {
+                    Text(
+                        if(selectedLanguage==UiLanguage.SYSTEM) uiText("Системный язык") else selectedLanguage.nativeLabel,
+                        modifier=Modifier.weight(1f)
+                    )
+                    AppGlyph(Glyph.Next,tint=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.rotate(90f))
+                }
+                DropdownMenu(
+                    expanded=languageMenuExpanded,
+                    onDismissRequest={ languageMenuExpanded=false },
+                    modifier=Modifier.widthIn(min=240.dp, max=296.dp)
+                ) {
+                    UiLanguage.entries.forEach { option ->
+                        DropdownMenuItem(
+                            text={ Text(if(option==UiLanguage.SYSTEM) uiText("Системный язык") else option.nativeLabel) },
+                            onClick={ languageMenuExpanded=false;onLanguageChange(option) },
+                            trailingIcon={ if(selectedLanguage==option) AppGlyph(Glyph.Check,tint=MaterialTheme.colorScheme.primary) }
+                        )
                     }
                 }
             }

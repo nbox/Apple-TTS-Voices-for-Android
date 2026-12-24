@@ -20,6 +20,8 @@ jobs:
     environment: release
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -101,7 +103,7 @@ jobs:
           gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$GITHUB_REF_NAME" \
               --repo "$GITHUB_REPOSITORY" \
-              --title "$GITHUB_REF_NAME" \
+              --title "Apple TTS Voices for Android $GITHUB_REF_NAME" \
               --notes "Automated signed ARM64 release."
           gh release upload "$GITHUB_REF_NAME" \
             dist/LocalVoices-*-arm64.apk \

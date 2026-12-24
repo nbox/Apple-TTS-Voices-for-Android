@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -50,6 +51,22 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def validate_revision_available(root: Path, revision: str) -> None:
+    # A pinned raw URL must reference a commit that still exists in the checkout.
+    # CI fetches the complete history so history cleanup cannot silently leave
+    # a manifest pointing at an unreachable commit.
+    if not (root / ".git").exists():
+        return
+    result = subprocess.run(
+        ["git", "-C", str(root), "cat-file", "-e", f"{revision}^{{commit}}"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if result.returncode:
+        fail(f"preview revision is not available in the Git checkout: {revision}")
+
+
 def validate_wav(path: Path, expected_bytes: int) -> None:
     if not path.is_file():
         fail(f"sample file does not exist: {path}")
@@ -81,6 +98,7 @@ def validate(manifest_path: Path, root: Path, repository: str | None, allow_not_
     revision = data.get("revision")
     if not isinstance(revision, str) or not REVISION.fullmatch(revision):
         fail("revision must be a 40-character commit SHA")
+    validate_revision_available(root, revision)
     samples = data.get("samples")
     if not isinstance(samples, list) or not samples or len(samples) > 256:
         fail("samples must contain 1..256 entries")
