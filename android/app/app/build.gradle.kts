@@ -148,7 +148,7 @@ android {
     namespace = "org.ttsresearch.localvoices"
     compileSdk = 36
     defaultConfig {
-        applicationId = "org.ttsresearch.localvoices"
+        applicationId = "org.nbox.applettsvoicesforandroid"
         applicationIdSuffix = researchSuffix.takeIf { it.isNotEmpty() }
         // Public-facing name selected for the repository/application. Research
         // builds retain an explicit experimental marker; stable-looking builds
