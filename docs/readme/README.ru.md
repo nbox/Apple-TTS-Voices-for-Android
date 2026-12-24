@@ -575,7 +575,7 @@ TLS, SHA-256, контроль размера, безопасная распак
 - **downloader** — exact mapping, HTTPS, SHA-256, staging и rollback;
 - **catalog** — `docs/voices/catalog.json` и `docs/voices/index.md`;
 - **model repository** — `nbox/Apple-TTS-Voices-for-Android-models`, Release
-  `model-pack-1.0.0`, 28 пакетов и общий `maui-common`.
+  `model-pack-1.0.1`, 28 пакетов и общий `maui-common`.
 
 ## Сборка для разработчиков
 

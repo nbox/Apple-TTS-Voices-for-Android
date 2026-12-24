@@ -699,7 +699,7 @@ The downloader validates package sizes, SHA-256 checksums, and DAT/HDR files, an
 - **Kotlin and Jetpack Compose** for the user interface.
 - **Custom `TextToSpeechService`** for Android’s system TTS integration.
 - **Speech backends:** Vocalizer, Maui, Siri, Eloquence, and OpenEVV.
-- **Catalog and packages:** [Machine-readable catalog](docs/voices/catalog.json), [catalog index](docs/voices/index.md), and a separate [model repository](https://github.com/nbox/Apple-TTS-Voices-for-Android-models) (release `model-pack-1.0.0`, with 28 packages and the shared `maui-common` bundle). Voice packages and WAV samples use separate, pinned manifests.
+- **Catalog and packages:** [Machine-readable catalog](docs/voices/catalog.json), [catalog index](docs/voices/index.md), and a separate [model repository](https://github.com/nbox/Apple-TTS-Voices-for-Android-models) (release `model-pack-1.0.1`, with 28 packages and the shared `maui-common` bundle). Voice packages and WAV samples use separate, pinned manifests.
 - **Build runtime:** the ARM64 native build inputs are versioned in the separate [runtime repository](https://github.com/nbox/Apple-TTS-Voices-for-Android-runtime) and downloaded by CI as a checksum-pinned Release asset; they are not stored in this source repository.
 
 ## Build from source

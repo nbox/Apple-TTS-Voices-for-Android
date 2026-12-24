@@ -703,7 +703,7 @@
 - **音声エンジン用アダプター**：Vocalizer、Maui、Siri、Eloquence、OpenEVV
 - **ダウンロードとインストール**：プロファイルとパッケージの厳密な対応付け、HTTPS、SHA-256 検証、検証後の適用、ロールバック
 - **カタログ**：[音声カタログ JSON](../voices/catalog.json)と[音声一覧](../voices/index.md)
-- **モデルのリポジトリ**：`nbox/Apple-TTS-Voices-for-Android-models` の `model-pack-1.0.0` リリース。28 個の音声パッケージと共有の `maui-common` を含みます。
+- **モデルのリポジトリ**：`nbox/Apple-TTS-Voices-for-Android-models` の `model-pack-1.0.1` リリース。28 個の音声パッケージと共有の `maui-common` を含みます。
 
 ## 開発者向けビルド
 

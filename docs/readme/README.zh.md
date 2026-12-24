@@ -703,7 +703,7 @@
 - **引擎适配层**：Vocalizer、Maui、Siri、Eloquence 和 OpenEVV
 - **下载与安装**：精确匹配语音配置，通过 HTTPS 下载并校验 SHA-256，验证完成后再启用，失败时回退
 - **目录**：[机器可读目录](../voices/catalog.json)与[语音索引](../voices/index.md)
-- **模型仓库**：`nbox/Apple-TTS-Voices-for-Android-models`，`model-pack-1.0.0` 版本含 28 个语音包和共用的 `maui-common`
+- **模型仓库**：`nbox/Apple-TTS-Voices-for-Android-models`，`model-pack-1.0.1` 版本含 28 个语音包和共用的 `maui-common`
 
 ## 开发者构建指南
 

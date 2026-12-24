@@ -707,7 +707,7 @@ TLS, SHA-256, vérification de taille, extraction sûre, validation DAT/HDR, act
 - **adaptateurs backend** — Vocalizer, Maui, Siri, Eloquence et OpenEVV ;
 - **téléchargeur** — mapping exact, HTTPS, SHA-256, staging et rollback ;
 - **catalogue** — `docs/voices/catalog.json` et `docs/voices/index.md` ;
-- **dépôt de modèles** — `nbox/Apple-TTS-Voices-for-Android-models`, release `model-pack-1.0.0`, 28 paquets et `maui-common` partagé.
+- **dépôt de modèles** — `nbox/Apple-TTS-Voices-for-Android-models`, release `model-pack-1.0.1`, 28 paquets et `maui-common` partagé.
 
 ## Compilation pour les développeurs
 

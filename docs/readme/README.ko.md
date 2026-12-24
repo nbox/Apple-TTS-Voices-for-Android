@@ -703,7 +703,7 @@
 - **음성 엔진 어댑터**: Vocalizer, Maui, Siri, Eloquence, OpenEVV
 - **다운로드 및 설치**: 지정된 프로필에 맞는 패키지를 HTTPS로 내려받고 SHA-256을 검증한 다음 적용하며, 실패 시 롤백
 - **카탈로그**: [음성 카탈로그 JSON](../voices/catalog.json), [음성 목록](../voices/index.md)
-- **모델 저장소**: `nbox/Apple-TTS-Voices-for-Android-models`의 `model-pack-1.0.0` 릴리스, 음성 패키지 28개와 공용 `maui-common`
+- **모델 저장소**: `nbox/Apple-TTS-Voices-for-Android-models`의 `model-pack-1.0.1` 릴리스, 음성 패키지 28개와 공용 `maui-common`
 
 ## 개발자용 빌드
 

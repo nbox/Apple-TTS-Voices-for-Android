@@ -568,7 +568,7 @@ Der Downloader prüft TLS, Dateigrößen, SHA-256 sowie die DAT- und HDR-Dateien
 - **Eigener `TextToSpeechService`** für die Integration in Androids Sprachausgabe.
 - **Sprach-Engines:** Vocalizer, Maui, Siri, Eloquence und OpenEVV.
 - **Downloader:** Stimmen werden anhand ihrer exakten Paketdaten installiert; HTTPS, SHA-256, Vorbereitung vor der Aktivierung und Rücksetzung schützen die Installation.
-- **Katalog und Pakete:** [Maschinenlesbarer Katalog](../voices/catalog.json), [Katalogübersicht](../voices/index.md) und separates [Modell-Repository](https://github.com/nbox/Apple-TTS-Voices-for-Android-models) (Release `model-pack-1.0.0` mit 28 Paketen und gemeinsam genutztem `maui-common`). Modellpakete und WAV-Hörproben verwenden getrennte, versionsgebundene Manifeste.
+- **Katalog und Pakete:** [Maschinenlesbarer Katalog](../voices/catalog.json), [Katalogübersicht](../voices/index.md) und separates [Modell-Repository](https://github.com/nbox/Apple-TTS-Voices-for-Android-models) (Release `model-pack-1.0.1` mit 28 Paketen und gemeinsam genutztem `maui-common`). Modellpakete und WAV-Hörproben verwenden getrennte, versionsgebundene Manifeste.
 
 ## App aus dem Quellcode bauen
 
