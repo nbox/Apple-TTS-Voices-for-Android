@@ -9,7 +9,7 @@ permissions:
 
 env:
   MODEL_REPOSITORY: nbox/Apple-TTS-Voices-for-Android-models
-  MODEL_TAG: model-pack-1.0.0
+  MODEL_TAG: model-pack-1.0.1
   RUNTIME_REPOSITORY: nbox/Apple-TTS-Voices-for-Android-runtime
   RUNTIME_TAG: runtime-1.0.0
   PREVIEW_REPOSITORY: nbox/Apple-TTS-Voices-for-Android

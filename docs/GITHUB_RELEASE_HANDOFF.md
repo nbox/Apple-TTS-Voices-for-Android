@@ -7,7 +7,7 @@
 
 - application repository: `nbox/Apple-TTS-Voices-for-Android`;
 - model repository: `nbox/Apple-TTS-Voices-for-Android-models`;
-- model Release: `model-pack-1.0.0`;
+- model Release: `model-pack-1.0.1`;
 - runtime repository: `nbox/Apple-TTS-Voices-for-Android-runtime`;
 - runtime Release: `runtime-1.0.0`;
 - model manifest: 28 research-пакетов и общий `maui-common`;
