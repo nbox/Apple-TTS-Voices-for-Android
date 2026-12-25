@@ -1,6 +1,6 @@
 [English](../../README.md) · [Русский](README.ru.md) · [中文](README.zh.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 <details>
-<summary><strong>Other TTS languages</strong> (37)</summary>
+<summary><strong>ఇతర TTS భాషలు</strong> (37)</summary>
 
 [العربية](README.ar.md) · [Български](README.bg.md) · [भोजपुरी](README.bho.md) · [বাংলা](README.bn.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Ελληνικά](README.el.md) · [Euskara](README.eu.md) · [فارسی](README.fa.md) · [Suomi](README.fi.md) · [Galego](README.gl.md) · [ગુજરાતી](README.gu.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Bahasa Indonesia](README.id.md) · [ಕನ್ನಡ](README.kn.md) · [मराठी](README.mr.md) · [Bahasa Melayu](README.ms.md) · [Norsk bokmål](README.nb.md) · [Nederlands](README.nl.md) · [ଓଡ଼ିଆ](README.or.md) · [ਪੰਜਾਬੀ](README.pa.md) · [Polski](README.pl.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Svenska](README.sv.md) · [தமிழ்](README.ta.md) · [తెలుగు](README.te.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [吴语](README.wuu.md)
 
@@ -22,9 +22,9 @@ Apple వాయిస్ ప్రొఫైళ్లను Android‌కు త�
 
 - 243 వాయిస్ ప్రొఫైళ్లు, 67 లోకల్స్, 47 భాషా కోడ్‌లు.
 - భాష, ప్రాంతం, పేరు, నాణ్యత, వెర్షన్ ద్వారా శోధన.
-- మోడల్ ముందు WAV వినండి.
+- వాయిస్ ప్యాకేజీని డౌన్‌లోడ్ చేయడానికి ముందు WAV వినండి.
 - TLS, పరిమాణం, SHA-256 తనిఖీతో డౌన్‌లోడ్.
-- స్థానిక TextToSpeechService; వేగం, pitch, volume.
+- స్థానిక TextToSpeechService; వేగం, స్వరం మరియు ధ్వని స్థాయి.
 
 ## TTS భాషలు మరియు ప్రాంతాలు
 
@@ -34,6 +34,6 @@ Apple వాయిస్ ప్రొఫైళ్లను Android‌కు త�
 
 బిల్డ్, నిర్మాణం మరియు మోడల్ జోడింపు సమాచారం [ఇంగ్లీష్ README](../../README.md), [DEVELOPMENT](../DEVELOPMENT.md)లో ఉంది.
 
-## Screenshots
+## స్క్రీన్‌షాట్‌లు
 
 <p align="center"><img src="../screenshots/01-language-list.png" width="190" alt="Apple TTS Voices for Android — తెలుగు స్వరాలు" /></p>
