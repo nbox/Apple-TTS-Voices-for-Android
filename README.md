@@ -1,4 +1,11 @@
 **English** · [Русский](docs/readme/README.ru.md) · [中文](docs/readme/README.zh.md) · [Español](docs/readme/README.es.md) · [Français](docs/readme/README.fr.md) · [Italiano](docs/readme/README.it.md) · [Deutsch](docs/readme/README.de.md) · [Português](docs/readme/README.pt.md) · [한국어](docs/readme/README.ko.md) · [日本語](docs/readme/README.ja.md)
+<details>
+<summary><strong>Other TTS languages</strong> (37)</summary>
+
+[العربية](docs/readme/README.ar.md) · [Български](docs/readme/README.bg.md) · [भोजपुरी](docs/readme/README.bho.md) · [বাংলা](docs/readme/README.bn.md) · [Català](docs/readme/README.ca.md) · [Čeština](docs/readme/README.cs.md) · [Dansk](docs/readme/README.da.md) · [Ελληνικά](docs/readme/README.el.md) · [Euskara](docs/readme/README.eu.md) · [فارسی](docs/readme/README.fa.md) · [Suomi](docs/readme/README.fi.md) · [Galego](docs/readme/README.gl.md) · [ગુજરાતી](docs/readme/README.gu.md) · [עברית](docs/readme/README.he.md) · [हिन्दी](docs/readme/README.hi.md) · [Hrvatski](docs/readme/README.hr.md) · [Magyar](docs/readme/README.hu.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [ಕನ್ನಡ](docs/readme/README.kn.md) · [मराठी](docs/readme/README.mr.md) · [Bahasa Melayu](docs/readme/README.ms.md) · [Norsk bokmål](docs/readme/README.nb.md) · [Nederlands](docs/readme/README.nl.md) · [ଓଡ଼ିଆ](docs/readme/README.or.md) · [ਪੰਜਾਬੀ](docs/readme/README.pa.md) · [Polski](docs/readme/README.pl.md) · [Română](docs/readme/README.ro.md) · [Slovenčina](docs/readme/README.sk.md) · [Slovenščina](docs/readme/README.sl.md) · [Svenska](docs/readme/README.sv.md) · [தமிழ்](docs/readme/README.ta.md) · [తెలుగు](docs/readme/README.te.md) · [ไทย](docs/readme/README.th.md) · [Türkçe](docs/readme/README.tr.md) · [Українська](docs/readme/README.uk.md) · [Tiếng Việt](docs/readme/README.vi.md) · [吴语](docs/readme/README.wuu.md)
+
+</details>
+
 
 # Apple TTS Voices for Android
 
@@ -39,7 +46,7 @@ The interface language does not change voice names or the language that a voice 
 
 ## Languages and regions
 
-The catalog lists **243 voice profiles**, **67 locales**, and **47 language codes**. Expand a locale to see its TTS models, package versions, and profile IDs.
+The catalog lists **243 voice profiles**, **67 locales**, and **47 language codes**. Expand a locale to see its TTS models, package versions, and profile IDs. See the compact [supported-language overview](docs/voices/languages.md).
 
 <details>
 <summary><strong>ar-001</strong> — Arabic · World (8 models)</summary>

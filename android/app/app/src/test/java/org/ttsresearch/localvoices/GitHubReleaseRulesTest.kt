@@ -55,4 +55,20 @@ class GitHubReleaseRulesTest {
         assertNull(GitHubReleaseRules.update(repo,release.copy(page="javascript:alert(1)"),"0.74.0"))
         assertNull(GitHubReleaseRules.update(repo,release.copy(page="${repo.url}/releases/tag/../outside"),"0.74.0"))
     }
+    @Test fun latestReleasePageProvidesValidatedTagWithoutRestApiPayload() {
+        assertEquals("v0.75.0",GitHubReleaseRules.releaseTag(page,repo))
+        assertNull(GitHubReleaseRules.releaseTag("https://github.com/example/local-voices/releases/latest",repo))
+        assertNull(GitHubReleaseRules.releaseTag("https://github.com/other/local-voices/releases/tag/v0.75.0",repo))
+        assertNull(GitHubReleaseRules.releaseTag("https://github.com/example/local-voices/releases/tag/v0.75.0/extra",repo))
+    }
+
+    @Test fun latestReleasePageBuildsDirectApkLinkOnlyWhenHeadProbePassed() {
+        val direct="${repo.url}/releases/download/v0.75.0/LocalVoices-0.75.0-arm64.apk"
+        assertEquals(AppUpdate("v0.75.0",direct,true),
+            GitHubReleaseRules.updateFromLatestPage(repo,page,"0.74.0",true))
+        assertEquals(AppUpdate("v0.75.0",page,false),
+            GitHubReleaseRules.updateFromLatestPage(repo,page,"0.74.0",false))
+        assertNull(GitHubReleaseRules.updateFromLatestPage(repo,page,"0.75.0",true))
+    }
+
 }

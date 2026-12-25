@@ -1,10 +1,18 @@
 package org.ttsresearch.localvoices
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.widget.Toast
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -604,11 +612,29 @@ private val actionShape=RoundedCornerShape(10.dp)
             Text(uiText("Версия ${BuildConfig.VERSION_NAME}"),style=MaterialTheme.typography.bodySmall)
             Text(uiText("Неофициальный проект для Android; не связан с Apple."),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             Text(uiText("Источник образцов и обновлений"),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(if(update.repository.isBlank()) uiText("В этой сборке источник не настроен.") else update.repository,
-                style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier=Modifier.semantics { contentDescription=uiText("Зафиксированный GitHub-репозиторий ${update.repository}") })
-            Text(uiText("Репозиторий зафиксирован сборкой и не редактируется пользователем. Проверяется стабильный релиз; APK не устанавливается автоматически. Образец загружается только по нажатию. Текст прослушивания и настройки не отправляются."),
-                style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            val repositoryUrl=update.repository
+            if(repositoryUrl.isBlank()) {
+                Text(uiText("В этой сборке источник не настроен."),style=MaterialTheme.typography.bodyMedium,
+                    color=MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                val context=LocalContext.current
+                Text(
+                    repositoryUrl,
+                    style=MaterialTheme.typography.bodyMedium,
+                    color=MaterialTheme.colorScheme.primary,
+                    modifier=Modifier.fillMaxWidth().combinedClickable(
+                        onClick={
+                            context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(repositoryUrl)))
+                        },
+                        onLongClick={
+                            context.getSystemService(ClipboardManager::class.java)
+                                ?.setPrimaryClip(ClipData.newPlainText(repositoryUrl,repositoryUrl))
+                            if(Build.VERSION.SDK_INT<=Build.VERSION_CODES.S_V2)
+                                Toast.makeText(context,uiText("Ссылка скопирована"),Toast.LENGTH_SHORT).show()
+                        }
+                    ).semantics { contentDescription=uiText("Открыть ссылку на GitHub") }
+                )
+            }
             TextButton(enabled=update.repository.isNotBlank() && !update.checking,onClick=onCheck,
                 modifier=Modifier.heightIn(min=48.dp)) { Text(uiText(if(update.checking) "Проверка…" else "Проверить обновления")) }
             if(update.message.isNotEmpty()) Text(update.message,style=MaterialTheme.typography.bodyMedium,

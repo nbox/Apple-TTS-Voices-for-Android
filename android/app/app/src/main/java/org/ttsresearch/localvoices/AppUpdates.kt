@@ -3,17 +3,15 @@ package org.ttsresearch.localvoices
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.net.URI
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 import java.util.concurrent.Executors
-import org.json.JSONObject
 
 internal data class GitHubRepository(val owner: String,val name: String) {
     val url: String get() = "https://github.com/$owner/$name"
-    val latestUrl: String get() = "https://api.github.com/repos/$owner/$name/releases/latest"
+    val latestUrl: String get() = "https://github.com/$owner/$name/releases/latest"
 }
 internal data class ReleaseAsset(val name: String,val url: String)
 internal data class PublishedRelease(val tag: String,val page: String,val draft: Boolean=false,
@@ -55,6 +53,24 @@ internal object GitHubReleaseRules {
             uri.path.orEmpty().startsWith(prefix,true) && uri.path.length>prefix.length &&
             uri.path.split('/').none { it==".." || it=="." }
     } catch(_: Exception) { false }
+
+    fun releaseTag(page: String,repo: GitHubRepository): String? = try {
+        val uri=URI(page)
+        val prefix="/${repo.owner}/${repo.name}/releases/tag/"
+        if(uri.scheme!="https" || !uri.host.orEmpty().equals("github.com",true) ||
+            uri.userInfo!=null || uri.port!=-1 || uri.query!=null || uri.fragment!=null ||
+            !uri.path.orEmpty().startsWith(prefix,true)) null
+        else uri.path.removePrefix(prefix).takeIf { it.isNotBlank() && !it.contains('/') && it !in listOf(".","..") }
+    } catch(_: Exception) { null }
+
+    fun updateFromLatestPage(repo: GitHubRepository,page: String,current: String,apkAvailable: Boolean): AppUpdate? {
+        val tag=releaseTag(page,repo) ?: return null
+        if(!newer(tag,current)) return null
+        val numeric=version(tag)?.joinToString(".") ?: return AppUpdate(tag,page,false)
+        val name="LocalVoices-$numeric-arm64.apk"
+        val apk="${repo.url}/releases/download/$tag/$name"
+        return AppUpdate(tag,if(apkAvailable) apk else page,apkAvailable)
+    }
 
     fun update(repo: GitHubRepository,release: PublishedRelease,current: String): AppUpdate? {
         if(release.draft || release.prerelease || !newer(release.tag,current) ||
@@ -103,46 +119,34 @@ class AppUpdates private constructor(context: Context) {
             try {
                 connection=URL(repo.latestUrl).openConnection() as HttpsURLConnection
                 connection.connectTimeout=8000;connection.readTimeout=8000
-                connection.instanceFollowRedirects=false
-                connection.setRequestProperty("Accept","application/vnd.github+json")
-                connection.setRequestProperty("X-GitHub-Api-Version","2026-03-10")
+                connection.instanceFollowRedirects=true
                 connection.setRequestProperty("User-Agent","Local-Voices/${BuildConfig.VERSION_NAME}")
                 when(connection.responseCode) {
                     200 -> {
-                        val maxBytes=256*1024
-                        require(connection.contentLengthLong<=maxBytes)
-                        val bytes=connection.inputStream.use { input ->
-                            val output=ByteArrayOutputStream();val buffer=ByteArray(8192)
-                            while(true) {
-                                val count=input.read(buffer);if(count<0) break
-                                require(output.size()+count<=maxBytes);output.write(buffer,0,count)
+                        val page=connection.url.toString()
+                        val tag=GitHubReleaseRules.releaseTag(page,repo)
+                        val updateCandidate=tag?.let {
+                            val numeric=it.trimStart('v','V')
+                            if(!GitHubReleaseRules.supportedVersion(it)) null else {
+                                val apk="${repo.url}/releases/download/$it/LocalVoices-$numeric-arm64.apk"
+                                probeApk(apk)
                             }
-                            output.toByteArray()
                         }
-                        val json=JSONObject(String(bytes,Charsets.UTF_8))
-                        val assets=json.optJSONArray("assets")
-                        val release=PublishedRelease(json.getString("tag_name"),json.getString("html_url"),
-                            json.optBoolean("draft"),json.optBoolean("prerelease"),
-                            (0 until (assets?.length() ?: 0)).map { index ->
-                                val asset=assets!!.getJSONObject(index)
-                                ReleaseAsset(asset.optString("name"),asset.optString("browser_download_url"))
-                            })
-                        val update=GitHubReleaseRules.update(repo,release,BuildConfig.VERSION_NAME)
+                        val update=GitHubReleaseRules.updateFromLatestPage(repo,page,BuildConfig.VERSION_NAME,updateCandidate==true)
                         val message=when {
                             update!=null -> "Доступна новая версия ${update.tag}"
-                            !release.draft && !release.prerelease && GitHubReleaseRules.newer(release.tag,BuildConfig.VERSION_NAME) ->
-                                "Не удалось подтвердить ссылку на новый релиз. Проверьте репозиторий."
-                            !GitHubReleaseRules.supportedVersion(release.tag) ->
+                            tag==null || !GitHubReleaseRules.supportedVersion(tag) ->
                                 "Не удалось сравнить тег релиза. Нужен формат v0.74.1."
                             else -> "Более новой стабильной версии нет."
                         }
                         next=next.copy(message=message,available=update)
                     }
                     404 -> next=next.copy(message="Публичный репозиторий или стабильный релиз не найден.")
-                    403,429 -> next=next.copy(message="GitHub временно ограничил запросы. Попробуйте позже.")
+                    403,429 -> next=next.copy(message="Не удалось проверить обновления. Попробуйте позже.")
                     else -> next=next.copy(message="Не удалось проверить обновления. Попробуйте позже.")
                 }
-            } catch(_: IOException) {
+            }
+            catch(_: IOException) {
                 next=next.copy(message="Не удалось проверить обновления. Проверьте сеть и попробуйте позже.")
             } catch(_: Exception) {
                 next=next.copy(message="GitHub вернул неподходящие данные релиза. Проверьте репозиторий.")
@@ -150,6 +154,17 @@ class AppUpdates private constructor(context: Context) {
             main.post { synchronized(this) { if(generation==request) emit(next) } }
         }
     }
+    private fun probeApk(url: String): Boolean = try {
+        val connection=URL(url).openConnection() as HttpsURLConnection
+        try {
+            connection.connectTimeout=8000;connection.readTimeout=8000
+            connection.instanceFollowRedirects=true
+            connection.requestMethod="HEAD"
+            connection.setRequestProperty("User-Agent","Local-Voices/${BuildConfig.VERSION_NAME}")
+            connection.responseCode==200
+        } finally { connection.disconnect() }
+    } catch(_: Exception) { false }
+
     companion object {
         @Volatile private var shared: AppUpdates?=null
         fun get(context: Context): AppUpdates=shared ?: synchronized(this) {

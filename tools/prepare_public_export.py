@@ -9,22 +9,18 @@ from __future__ import annotations
 import argparse, shutil
 from pathlib import Path
 
-FILES = (
-    "docs/readme/README.ru.md",
-    "docs/readme/README.zh.md",
-    "docs/readme/README.es.md",
-    "docs/readme/README.fr.md",
-    "docs/readme/README.it.md",
-    "docs/readme/README.de.md",
-    "docs/readme/README.pt.md",
-    "docs/readme/README.ko.md",
-    "docs/readme/README.ja.md",
+FILES = tuple(f"docs/readme/README.{code}.md" for code in (
+    "ru", "zh", "es", "fr", "it", "de", "pt", "ko", "ja",
+    "ar", "bg", "bho", "bn", "ca", "cs", "da", "el", "eu", "fa", "fi", "gl", "gu", "he",
+    "hi", "hr", "hu", "id", "kn", "mr", "ms", "nb", "nl", "or", "pa", "pl", "ro", "sk",
+    "sl", "sv", "ta", "te", "th", "tr", "uk", "vi", "wuu"
+)) + (
     "README.md", ".gitignore", "LICENSE", "CONTRIBUTING.md", "build", "build.ps1",
     ".circleci/config.yml", ".github/workflows/ci.yml", ".github/workflows/release.yml",
     "docs/DEVELOPMENT.md", "docs/PUBLICATION_CHECKLIST.md",
     "docs/DEVICE_ACCEPTANCE.ru.md", "docs/DEVICE_ACCEPTANCE_RUNBOOK.ru.md", "docs/GITHUB_RELEASE_HANDOFF.md", "docs/ADDING_TTS_MODEL.ru.md", "docs/WAV_PREVIEW_RELEASE_PLAN.ru.md",
     "docs/PUBLIC_EXPORT_ALLOWLIST.txt", "docs/voices/catalog.json",
-    "docs/voices/index.md", "docs/voices/sample-links.schema.json",
+    "docs/voices/index.md", "docs/voices/languages.md", "docs/voices/sample-links.json", "docs/voices/sample-links.schema.json",
     "docs/voices/sample-links.example.json", "docs/voices/remote-packages.example.json",
     "docs/branding/apple-tts-voices-for-android.png",
     "android/app/build.gradle.kts", "android/app/settings.gradle.kts",
