@@ -17,7 +17,7 @@ FILES = tuple(f"docs/readme/README.{code}.md" for code in (
 )) + (
     "README.md", ".gitignore", "LICENSE", "CONTRIBUTING.md", "build", "build.ps1",
     ".circleci/config.yml", ".github/workflows/ci.yml", ".github/workflows/release.yml",
-    "docs/DEVELOPMENT.md", "docs/PUBLICATION_CHECKLIST.md",
+    "docs/DEVELOPMENT.md", "docs/PUBLICATION_CHECKLIST.md", "docs/TEXT_INPUT_ROBUSTNESS_PLAN.ru.md",
     "docs/DEVICE_ACCEPTANCE.ru.md", "docs/DEVICE_ACCEPTANCE_RUNBOOK.ru.md", "docs/GITHUB_RELEASE_HANDOFF.md", "docs/ADDING_TTS_MODEL.ru.md", "docs/WAV_PREVIEW_RELEASE_PLAN.ru.md",
     "docs/PUBLIC_EXPORT_ALLOWLIST.txt", "docs/voices/catalog.json",
     "docs/voices/index.md", "docs/voices/languages.md", "docs/voices/sample-links.json", "docs/voices/sample-links.schema.json",

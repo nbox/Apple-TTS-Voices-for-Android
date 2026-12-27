@@ -70,6 +70,7 @@ tools/audit_delivery_coverage.py
 .github/workflows/ci.yml
 .github/workflows/release.yml
 docs/DEVELOPMENT.md
+docs/TEXT_INPUT_ROBUSTNESS_PLAN.ru.md
 docs/PUBLICATION_CHECKLIST.md
 docs/DEVICE_ACCEPTANCE.ru.md
 docs/DEVICE_ACCEPTANCE_RUNBOOK.ru.md
