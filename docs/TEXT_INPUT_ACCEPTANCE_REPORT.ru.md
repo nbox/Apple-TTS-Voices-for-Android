@@ -13,6 +13,7 @@
 ## Aleksei: точный пользовательский сценарий
 
 - Профиль: siri-aleksei-source-1112, ru-RU, SIRI_RESEARCH.
+- VOP / operating point: siri-source-1112; profile version: aleksei-source-1112.
 - Payload: 285 Unicode code points, 522 UTF-8 bytes, SHA-256 477d7bcb41fc7f23100ea1ea309ccd48f9e66b6d7227d4df733da2e2a0522ec2.
 - UI-вставка через системный IME: полный текст отображён в поле, счётчик 285 / 2000.
 - Нажатие Listen: PCM 798648 bytes, 18.110 s, playback position 18110 ms, результат COMPLETED.
@@ -22,8 +23,8 @@
 
 - 43 записи из исходной матрицы имеют PASS по шести классам корпуса.
 - de-DE / anna-high-1.2.0: повторная установка с новым trial ID, полный install report и шесть классов — PASS.
-- gu-IN, or-IN, pa-IN: native/punctuation/mixed и короткие проверки дают ненулевой PCM. Длинный near-limit текст выдаёт audio callbacks, но не завершает callback done до защитного таймаута 180 секунд. Это не классифицировано как отказ модели: backend продолжает выдавать PCM, финальный WAV не закрывается.
-- Для Gu: 550 audio chunks, 4,469,976 PCM bytes за 171.1 s до timeout; аналогичный callback-timeout подтверждён для Oriya и Punjabi.
+- gu-IN, or-IN, pa-IN: native/punctuation/mixed и короткие проверки дают ненулевой PCM. Первоначальный done-timeout оказался ограничением внешнего диагностического клиента (timeout_ms=180000), а не production-пути.
+- Повторный внешний прогон с timeout_ms=600000 завершился штатно через системный TextToSpeechService: Gu — 6,525,918 PCM bytes / 201.4 s, Oriya — 7,250,480 bytes / 201.5 s, Punjabi — 6,809,456 bytes / 211.8 s; во всех трёх случаях callback done, failures=0.
 
 ## Региональные locale-варианты
 
@@ -61,7 +62,7 @@
 | fr-CA | maui-amelie-high-1.1.1 | MAUI_RESEARCH | PASS: regional native + punctuation/mixed |
 | fr-FR | thomas-compact-1.1.1 | VOCALIZER | PASS: 6 classes |
 | gl-ES | carmela-high-2.0.0 | VOCALIZER | PASS: 6 classes |
-| gu-IN | siri-tara-gu-neuralax-1029 | SIRI_RESEARCH | SHORT PASS; long callback timeout |
+| gu-IN | siri-tara-gu-neuralax-1029 | SIRI_RESEARCH | PASS: extended done (201–212 s) |
 | he-IL | carmit-high-2.0.1 | VOCALIZER | PASS: 6 classes |
 | hi-IN | lekha-high-1.1.3 | VOCALIZER | PASS: 6 classes |
 | hr-HR | maui-lana-high-2.0.0 | MAUI_RESEARCH | PASS: 6 classes |
@@ -76,8 +77,8 @@
 | nb-NO | henrik-high-2.0.1 | VOCALIZER | PASS: 6 classes |
 | nl-BE | ellen-high-2.0.2 | VOCALIZER | PASS: 6 classes |
 | nl-NL | xander-high-1.1.5 | VOCALIZER | PASS: regional native + punctuation/mixed |
-| or-IN | siri-tara-or-neuralax-1029 | SIRI_RESEARCH | SHORT PASS; long callback timeout |
-| pa-IN | siri-tara-pa-neuralax-1029 | SIRI_RESEARCH | SHORT PASS; long callback timeout |
+| or-IN | siri-tara-or-neuralax-1029 | SIRI_RESEARCH | PASS: extended done (201–212 s) |
+| pa-IN | siri-tara-pa-neuralax-1029 | SIRI_RESEARCH | PASS: extended done (201–212 s) |
 | pl-PL | ewa-high-2.0.0 | VOCALIZER | PASS: 6 classes |
 | pt-BR | luciana-high-2.1.0 | VOCALIZER | PASS: regional native + punctuation/mixed |
 | pt-PT | joaquim-high-2.0.0 | VOCALIZER | PASS: 6 classes |
@@ -102,7 +103,7 @@
 
 ## Границы 4095/4096 UTF-8 bytes
 
-Проверены представители всех пяти backend-семейств. Входные строки сформированы ровно на 4095 и 4096 UTF-8 bytes и оставались ниже Android character limit. В каждом случае exact profile совпал, callback error отсутствовал, PCM/WAV был ненулевым.
+Проверены представители всех пяти backend-семейств. Входные строки сформированы ровно на 4095 и 4096 UTF-8 bytes и оставались ниже Android character limit. В каждом случае exact profile совпал, callback error отсутствовал, PCM/WAV был ненулевым. Первичный parser error в локальном JSON был ошибкой диагностического скрипта (он передавал в struct.unpack половину буфера); все WAV повторно проверены через wave.open как корректные RIFF/WAVE с ненулевой энергией.
 
 | Backend / profile | 4095 | 4096 | WAV / энергия |
 |---|---:|---:|---|
@@ -114,7 +115,7 @@
 
 ## Выявленные причины и оставшиеся пункты
 
-1. Первоначальный timeout Gu/Oriya/Punjabi был ограничением диагностического ожидания. При near-limit payload подтверждён более точный факт: service продолжает выдавать PCM, но не завершает done за 180 секунд. Это требует отдельного решения по UX/таймауту, но не даёт основания менять native backend вслепую.
+1. Первоначальный timeout Gu/Oriya/Punjabi относился только к внешнему диагностическому клиенту с лимитом 180 секунд. Production VoiceService.onSynthesizeText не содержит такого ограничителя: после backend.synthesize он завершает callback через done() или error(). Расширенный ARM64-прогон подтвердил штатный done примерно за 201–212 секунд; UX-исправление и изменение native backend не требуются.
 2. Системный UI-ввод Aleksei закрыт физически; отображение текста и воспроизведение WAV завершены.
 3. Не выполнены bump версии, push, tag или GitHub Release.
 
