@@ -86,3 +86,11 @@
 - обновлены карточки профилей, отчёты и краткий статус.
 
 После этого отдельно принимается решение о bump версии, сборке APK, tag и GitHub Release. До завершения приёмки версию и публичный релиз не менять.
+
+## Результаты первичного прогона
+
+На ARM64 Android API 36 с 16 KiB страницами профиль `siri-aleksei-source-1112` прошёл через системный `TextToSpeechService` на точном русском тексте, трёх отдельных предложениях, коротком тексте и NFC-варианте. Точный payload — 285 code points и 522 UTF-8 bytes. Backend вернул 798648 байт PCM.
+
+В ходе punctuation/mixed проверки обнаружен отдельный дефект. URL и email вызывали `Yelena source annotation does not cover whole lexical words`, который доходил до Android как `utterance error -3`. Ошибка была input-dependent, но классифицировалась как fatal native failure. Добавлена адресная recoverable-политика только для этой ошибки при наличии URL/email punctuation markers. Повреждённые native-контракты без таких markers по-прежнему остаются fatal. Unit-тест и физический URL/email regression test проходят.
+
+Полный корпус всех 47 языков создан в локальном acceptance material, но физическая приёмка всех 47 языков и 67 locale-вариантов ещё не закрыта.

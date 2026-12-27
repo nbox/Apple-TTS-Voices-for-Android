@@ -136,6 +136,13 @@ object ForeignTextPolicy {
         Backend.ELOQUENCE_RESEARCH -> error is EloquenceBackend.TextRefused
         Backend.VOCALIZER -> false // Its native foreign call is handled separately.
     }
+    /** Some source-frontends emit a lexical annotation mismatch for URL/email
+     * punctuation. It is input-dependent only when these markers are present.
+     * A bare mismatch remains a fatal native-contract error. */
+    internal fun recoverableSourceAnnotation(error: Exception,text:String):Boolean =
+        error is IllegalStateException &&
+            error.message=="Yelena source annotation does not cover whole lexical words" &&
+            text.any { it in "@/\\&=+%" }
     /** 50 ms of PCM16 silence; integer sample rates must never yield odd bytes. */
     fun silentCompletionPcm(sampleRate: Int)=ByteArray((sampleRate/20)*2)
     fun profile(primary: Profile,secondary: Profile?,available: Set<String>): Profile {

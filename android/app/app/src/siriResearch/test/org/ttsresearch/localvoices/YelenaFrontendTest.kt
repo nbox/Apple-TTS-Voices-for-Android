@@ -88,6 +88,13 @@ class YelenaFrontendTest {
             catch(expected:IllegalStateException) { }
         }
     }
+    @Test fun malformedNativeNumberAnnotationIsARecoverableTextRefusal() {
+        val error=IllegalStateException("Yelena source annotation does not cover whole lexical words")
+        assertTrue(ForeignTextPolicy.recoverableSourceAnnotation(error,"email@example.com"))
+        assertTrue(ForeignTextPolicy.recoverableSourceAnnotation(error,"https://example.com/a"))
+        assertFalse(ForeignTextPolicy.recoverableSourceAnnotation(error,"plain Russian text"))
+        assertFalse(ForeignTextPolicy.recoverableSourceAnnotation(IllegalStateException("other"),"email@example.com"))
+    }
     @Test fun sourceNumberLengthAndFinalBreakMatchOriginalWithoutInventingEosMetadata() {
         // Original IDs are independent of this decoder; source c: has no extra
         // neural ':' token. Numeric expansion/stress comes from native data.
@@ -313,6 +320,12 @@ class YelenaFrontendTest {
         assertEquals(text,parts.joinToString(""))
         assertTrue(parts.all { it.codePointCount(0,it.length)<=80 && !it.last().isHighSurrogate() })
         assertTrue(parts.dropLast(1).all { it.last().isWhitespace() })
+    }
+    @Test fun exactReportedRussianPayloadKeepsItsUnicodeAndBoundedReassembly() {
+        val text="На самом деле я начинаю понимать художников, которые против, и которым важен сам творческий процесс. Мне вот нейронки сделали кучу проектов, которые я откладывал годами и наверняка никогда не сделал бы. И вроде получаешь удовольствие от их использования, но нет чувства удовлетворения."
+        assertEquals(285,text.codePointCount(0,text.length))
+        assertEquals(522,text.toByteArray(Charsets.UTF_8).size)
+        assertEquals(text,YelenaPhones.boundedInputs(text).joinToString(""))
     }
     @Test fun profileIsExplicitlyExperimentalAndContainsItsOwnFrontendFiles() {
         val profile=Yelena1125Profile.VALUE

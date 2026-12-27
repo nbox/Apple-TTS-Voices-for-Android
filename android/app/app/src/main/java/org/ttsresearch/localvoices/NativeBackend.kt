@@ -133,7 +133,8 @@ class NativeBackend private constructor(private val context: Context) {
                 } catch(e: Exception) {
                     // Only an actual native text refusal/no PCM is recoverable.
                     // Hash/asset/ABI/session/allocator/output failures stay fatal.
-                    if(!ForeignTextPolicy.recoverableResearchText(profile.backend,e)) throw e
+                    if(!ForeignTextPolicy.recoverableResearchText(profile.backend,e) &&
+                            !ForeignTextPolicy.recoverableSourceAnnotation(e,chunk)) throw e
                     Log.w("LocalVoices","foreign text refusal profile=${profile.id} backend=${profile.backend} kind=${e.javaClass.simpleName}")
                     return null
                 }
