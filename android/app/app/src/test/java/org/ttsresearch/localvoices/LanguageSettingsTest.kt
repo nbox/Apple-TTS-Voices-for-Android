@@ -149,6 +149,7 @@ class LanguageSettingsTest {
         val file=File(root,"settings");val store=LanguageSettingsStore(file)
         val aleksei=Profiles.all.single { it.id=="siri-aleksei-source-1112" }
         assertEquals(100,SettingRules.capabilities(aleksei).pitchRange.single())
+        assertEquals(50..400,SettingRules.capabilities(aleksei).rateRange)
         try { store.update("ru-RU",LanguageSettings(aleksei.id,325,105,80));fail("fixed pitch must be rejected") }
         catch(_: IllegalArgumentException) {}
     }
@@ -156,7 +157,8 @@ class LanguageSettingsTest {
     @Test fun profileEffectiveRejectsOutOfCapabilityInsteadOfClamping(): Unit {
         val profile=Profiles.all.single { it.id=="siri-aleksei-source-1112" }
         val settings=SettingRules.default(profile)
-        try { SettingRules.effective(profile,settings,150,100,80); fail("rate must be rejected") }
+        assertEquals(400,SettingRules.effective(profile,settings,400,100,80).rate)
+        try { SettingRules.effective(profile,settings,450,100,80); fail("rate must be rejected") }
         catch(_: IllegalArgumentException) {}
         try { SettingRules.effective(profile,settings,100,150,80); fail("pitch must be rejected") }
         catch(_: IllegalArgumentException) {}
@@ -171,7 +173,7 @@ class LanguageSettingsTest {
         file.outputStream().use { props.store(it,"legacy locale parameters") }
         assertTrue(File(root,"settings.profiles").delete())
         val migrated=LanguageSettingsStore(file).get("ru-RU")
-        assertEquals(LanguageSettings("siri-aleksei-source-1112"),migrated)
+        assertEquals(LanguageSettings("siri-aleksei-source-1112",325,100,80),migrated)
     }
     @Test fun batchReadIsFreshWithoutRewritingSettings(): Unit = temporary { root ->
         val file=File(root,"settings");val first=LanguageSettingsStore(file)

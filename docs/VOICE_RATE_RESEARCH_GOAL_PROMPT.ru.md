@@ -4,7 +4,7 @@
 `docs/VOICE_RATE_CAPABILITY_RESEARCH_PLAN.ru.md`.
 
 Рабочий репозиторий:
-`/Volumes/1TB/ProjectsFlash/TTS/Apple-TTS-Voices-for-Android`
+`<корень application repository>`
 
 Сначала прочитай:
 

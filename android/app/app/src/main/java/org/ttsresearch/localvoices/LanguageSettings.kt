@@ -57,8 +57,8 @@ object SettingRules {
         // Aleksei's current recovered graph has no pitch feature input and its
         // waveform-rate ABI is bounded; keep the UI on the proven neutral path.
         if(profile.id=="siri-aleksei-source-1112")
-            return VoiceParameterCapabilities(100..100,100..100,RateMode.WAVEFORM_DSP,398,
-                "Aleksei: текущий recovered pipeline подтверждён только при скорости и высоте 100%.")
+            return VoiceParameterCapabilities(50..400,100..100,RateMode.WAVEFORM_DSP,398,
+                "Aleksei: waveform rate подтверждён на ARM64 для 50–400%; изменение pitch не поддерживается.")
         val fixed=fixedPitch(profile)
         val frameLimit=when {
             profile.id in setOf("siri-simone-natural-5029","siri-aaron-natural-5030") -> 200

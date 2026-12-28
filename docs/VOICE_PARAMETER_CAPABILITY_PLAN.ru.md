@@ -17,10 +17,16 @@ TTS-графов, убрать перенос несовместимых пар�
 профилей и адресные границы capability-групп закрыты в текущей волне; подробные
 измерения находятся в [VOICE_PARAMETER_ACCEPTANCE_REPORT.ru.md](VOICE_PARAMETER_ACCEPTANCE_REPORT.ru.md),
 [`voice-parameter-baseline.json`](voice-parameter-baseline.json) и
-[`voice-parameter-boundary.json`](voice-parameter-boundary.json). До повторных
-unit/lint/release-проверок они были незавершены; теперь проверки проходят.
+[`voice-parameter-boundary.json`](voice-parameter-boundary.json). Unit/lint/release-проверки production-сборки после rate-изменения прошли.
 Финальная чистота дерева и локальная фиксация коммита остаются обязательными,
 а bump/push/release до отдельного решения пользователя по-прежнему запрещены.
+
+## Результат rate/capability волны
+
+- Aleksei (`siri-aleksei-source-1112`): rate `50..400%` подтверждён на ARM64 для short/medium/near/long; pitch остаётся фиксированным `100%`.
+- Все `243/243` exact profile ID прошли нейтральный baseline на изменённой сборке.
+- Capability не переносится между профилями без совпадения backend/VOP/DSP/text contract; 15 профилей имеют direct boundary evidence, остальные остаются `not-expanded`.
+- Временный debug harness удаляется до production-коммита.
 
 Следующая отдельная волна rate/capability-исследования зафиксирована в
 [VOICE_RATE_CAPABILITY_RESEARCH_PLAN.ru.md](VOICE_RATE_CAPABILITY_RESEARCH_PLAN.ru.md).
