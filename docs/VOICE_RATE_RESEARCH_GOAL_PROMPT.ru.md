@@ -22,6 +22,8 @@
 
 1. Сверь git status, commit, APK SHA и существующие baseline/boundary отчёты.
 2. Составь таблицу distinct backend/VOP/DSP capability-групп из 243 профилей.
+   Группа определяется ключом `backend + operating_point + DSP path +
+   text/frame contract`, а не только locale или именем голоса.
 3. Не меняй production capability map до завершения пилота.
 4. В debug-only исследовательском пути проверь Aleksei
    `siri-aleksei-source-1112` на rate `100/125/150/200/400` и, при
@@ -38,15 +40,20 @@
 10. Для каждого отличающегося graph/VOP выполни адресный boundary regression.
 11. Если ограничение подтверждено native/model path, оставь его и запиши точную
     причину. Если это app-only guard, сними только его.
-12. Добавь unit-тест до каждой production-правки, затем ARM64 regression.
-13. После изменений повтори baseline всех 243 профилей.
-14. Обнови acceptance report, capability plan и этот research plan.
-15. До завершения приёмки не выполняй bump, push, tag или GitHub Release.
+12. Для каждого из 243 профилей сформируй capability decision: `expanded`,
+    `fixed`, `blocked` или `not-expanded`. Если boundary evidence отсутствует,
+    диапазон не расширяй; это не отменяет baseline PASS.
+13. Добавь unit-тест до каждой production-правки, затем ARM64 regression.
+14. После изменений повтори baseline всех 243 профилей.
+15. Обнови acceptance report, capability plan и этот research plan.
+16. До завершения приёмки не выполняй bump, push, tag или GitHub Release.
 
 ## Критерий готовности
 
 - для Aleksei есть доказанный диапазон скорости либо документированный отказ;
 - для каждого capability-класса принято отдельное решение;
+- у каждого из 243 профилей есть capability decision и evidence/status в итоговой
+  таблице;
 - нет скрытого clamp/fallback;
 - pitch Aleksei не расширен без отдельного доказательства;
 - нейтральный baseline 243/243 не регрессировал;

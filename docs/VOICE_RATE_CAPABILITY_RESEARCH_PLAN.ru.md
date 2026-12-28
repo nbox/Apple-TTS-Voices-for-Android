@@ -45,6 +45,10 @@ backend-семейства и уникальные VOP/DSP-графы. Aleksei �
 
 Каждый профиль получает одну из категорий, определяемую фактами, а не именем:
 
+Capability-группа определяется составным ключом:
+`backend + operating_point + DSP path + text/frame contract`. Совпадение только
+locale, имени или общего backend недостаточно для переиспользования результата.
+
 ### A. Model-scale
 
 Параметр передаётся непосредственно в модель/backend. Сюда предварительно
@@ -142,6 +146,10 @@ release capability. На ARM64 проверить:
 
 - Для каждого отличающегося VOP/graph выполнить boundary regression.
 - Для каждого профиля, который отличается native path, проверить отдельно.
+- Для **каждого из 243 профилей** сформировать итоговый capability status:
+  `expanded`, `fixed`, `blocked` или `not-expanded`. Отсутствие boundary
+  evidence означает `not-expanded`, а не разрешение расширять диапазон по
+  аналогии; baseline PASS при этом сохраняется.
 - Не расширять capability соседним голосам автоматически.
 - Обновить UI только после измерения; неподдержанные значения должны давать
   типизированную причину.
@@ -166,6 +174,10 @@ Backend и native libraries не менять, пока device evidence не у�
   `TextToSpeechService`.
 - Обновить acceptance report и этот план.
 - Только после этого разрешать bump, push, tag или GitHub Release.
+
+Итоговый tracked deliverable — таблица по всем 243 профилям с колонками:
+`profile_id`, `locale`, `backend`, `operating_point`, `rate_range`,
+`pitch_range`, `rate_mode`, `text/frame_limit`, `evidence`, `status`.
 
 ## 6. Критерии результата
 
