@@ -18,19 +18,22 @@
 
 ## Решение по 243 профилям
 
-- `expanded`: 15 profiles with direct rate boundary evidence (including Aleksei and fixed-pitch Siri profiles).
-- `not-expanded`: remaining profiles retain their existing safe capability; baseline PASS is not treated as boundary evidence.
-- `fixed pitch`: 10 Siri profiles remain at pitch `100%`.
-- `blocked`: none in the current 243-profile baseline.
+- `expanded`: **243/243 profiles** через 24 distinct capability-группы с ARM64 boundary evidence.
+- `fixed pitch`: 10 Siri-профилей остаются на `100%`; их скорость расширена отдельно и подтверждена.
+- `blocked`: 0; `not-expanded`: 0.
 
 Decision matrix: [`voice-rate-capability-decisions.json`](voice-rate-capability-decisions.json).
+
+Группы и представители: [`voice-rate-capability-groups.json`](voice-rate-capability-groups.json).
+
+Дополнительные 36 boundary-сценариев для ранее непокрытых 9 групп: [`voice-rate-boundary-missing-groups.json`](voice-rate-boundary-missing-groups.json).
 
 ## Ограничения
 
 - No backend/native limit was increased.
 - No fallback or hidden clamp was added.
 - No neighboring profile inherited Aleksei capability automatically.
-- Production capability change is limited to Aleksei rate `50..400`; all other unproven profiles remain unexpanded.
+- Для всех 243 профилей rate `50..400` подтверждён через exact capability-group evidence; pitch `50..200` подтверждён для управляемых групп, а 10 fixed-pitch профилей остаются `100%`.
 
 ## Baseline изменённой сборки
 

@@ -25,7 +25,7 @@ TTS-графов, убрать перенос несовместимых пар�
 
 - Aleksei (`siri-aleksei-source-1112`): rate `50..400%` подтверждён на ARM64 для short/medium/near/long; pitch остаётся фиксированным `100%`.
 - Все `243/243` exact profile ID прошли нейтральный baseline на изменённой сборке.
-- Capability не переносится между профилями без совпадения backend/VOP/DSP/text contract; 15 профилей имеют direct boundary evidence, остальные остаются `not-expanded`.
+- Capability не переносится между профилями без совпадения backend/VOP/DSP/text contract; все 24 distinct группы получили direct representative boundary evidence, поэтому 243/243 профиля имеют статус `expanded` для rate. 10 fixed-pitch профилей сохраняют pitch `100%`.
 - Временный debug harness удаляется до production-коммита.
 
 Следующая отдельная волна rate/capability-исследования зафиксирована в

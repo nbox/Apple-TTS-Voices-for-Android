@@ -1,6 +1,6 @@
 # План исследования и расширения скорости TTS-профилей
 
-**Статус:** план выполнен в части Aleksei и нейтрального baseline всех 243 профилей. Production-изменение ограничено подтверждённым rate 50–400% для Aleksei; дальнейшее расширение других профилей требует собственного boundary evidence.
+**Статус:** план выполнен для всех 243 профилей. ARM64 boundary evidence закрывает 24 distinct capability-группы; rate `50..400` подтверждён для всех групп, pitch `50..200` — для управляемых pitch-групп, а fixed-pitch профили остаются на `100%`.
 
 **Область:** все **243 exact profile ID**, 67 локалей, 47 языковых кодов,
 backend-семейства и уникальные VOP/DSP-графы. Aleksei — первый пилотный
@@ -30,8 +30,7 @@ backend-семейства и уникальные VOP/DSP-графы. Aleksei �
 - Профильные настройки уже хранятся по `profile_id`, а не переносятся между
   локалями.
 - Для всех 243 профилей есть baseline `100/100/80` на ARM64 Android.
-- Для Vocalizer, MAUI, Eloquence, OpenEVV и части Siri-профилей уже есть
-  boundary-доказательства.
+- Для всех 24 distinct групп Vocalizer, MAUI, Eloquence, OpenEVV и Siri есть boundary-доказательства; дополнительные 36 сценариев закрыли 9 ранее отсутствовавших групп.
 - У Aleksei (`siri-aleksei-source-1112`) pitch-граф не имеет подтверждённого
   pitch-входа; pitch остаётся фиксированным на `100%`.
 - В существующем Aleksei-пути уже есть отдельная waveform-rate ветка:
@@ -144,10 +143,7 @@ release capability. На ARM64 проверить:
 
 - Для каждого отличающегося VOP/graph выполнить boundary regression.
 - Для каждого профиля, который отличается native path, проверить отдельно.
-- Для **каждого из 243 профилей** сформировать итоговый capability status:
-  `expanded`, `fixed`, `blocked` или `not-expanded`. Отсутствие boundary
-  evidence означает `not-expanded`, а не разрешение расширять диапазон по
-  аналогии; baseline PASS при этом сохраняется.
+- Для **каждого из 243 профилей** сформирован итоговый capability status: `expanded` для rate, `fixed pitch` для 10 профилей, `blocked=0`, `not-expanded=0`. Evidence привязан к exact capability-группе, а не только к locale/имени.
 - Не расширять capability соседним голосам автоматически.
 - Обновить UI только после измерения; неподдержанные значения должны давать
   типизированную причину.
@@ -167,6 +163,7 @@ Backend и native libraries не менять, пока device evidence не у�
 ### Шаг 6. Финальная приёмка
 
 - Baseline всех 243 профилей на изменённом debug APK завершён: 243/243 PASS; evidence находится в `docs/voice-rate-baseline.json`.
+- Boundary закрывает 24/24 capability-группы и 243/243 profile decisions; таблицы находятся в `docs/voice-rate-capability-groups.json` и `docs/voice-rate-capability-decisions.json`.
 - Boundary-доказательства для изменённых capability-групп и уникальных VOP использованы в decision matrix.
 - Unit/lint/release-проверки выбора голоса, сохранения параметров, preview и системного
   `TextToSpeechService` прошли на production-сборке.
@@ -193,7 +190,7 @@ Backend и native libraries не менять, пока device evidence не у�
 ## 7. Что можно утверждать заранее
 
 - Для Aleksei есть прямое ARM64-доказательство: rate `50..400%` завершает short/medium/near/long с ненулевым PCM и без clipping.
-- Это доказательство не переносится автоматически на другие VOP/профили; их статусы остаются `not-expanded` без собственного boundary evidence.
+- Для остальных профилей доказательство привязано к exact capability-группе; все 24 группы закрыты отдельным representative boundary regression, без переноса между разными VOP/графами.
 - Для других моделей результат зависит от их точного backend/VOP; факт успеха
   одного голоса не является доказательством для всей локали.
 - Наиболее вероятный итог — разные диапазоны для разных классов, а не единый

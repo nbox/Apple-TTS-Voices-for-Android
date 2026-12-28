@@ -24,7 +24,7 @@
 - Maui: `maui-yuri-high-2.0.0`, rate `50/400`, pitch `50/200`;
 - Siri model-scale: `siri-simone-neural-1276`, rate `50/400`, pitch `50/200`;
 - Siri Natural fixed-pitch: `siri-simone-natural-5029`, rate `50/400`, pitch `100`;
-- Aleksei fixed pipeline: `siri-aleksei-source-1112`, только подтверждённая точка `100/100`;
+- Aleksei fixed-pitch pipeline: `siri-aleksei-source-1112`, rate `50/400`, pitch `100`;
 - Eloquence: `eloquence-reed-enu-6.1`, rate `50/400`, pitch `50/200`;
 - OpenEVV: `openevv-enu-source-d3bd41d`, rate `50/400`, pitch `50/200`.
 - Fixed-pitch Siri-профили `Aaron`, `Marie`, `Helena`, `Luisa`, `Francesca`,
@@ -33,6 +33,20 @@
 
 Все 48 boundary-сценариев дали ненулевой PCM, `COMPLETED_NATIVE_PCM`,
 `native_error=null`; результаты — [`voice-parameter-boundary.json`](voice-parameter-boundary.json).
+
+
+## Дополнительная boundary-приёмка
+
+После первичных 48 сценариев были закрыты 9 оставшихся distinct групп: MAUI
+embedded-premium, MAUI embedded-pro, Vocalizer compact/pro, Siri Tara, Siri
+AMAN, Siri Yelena neural/source и OpenEVV fr-FR. Выполнено ещё **36
+сценариев** (`rate=50/400`, `pitch=50/200`), все `36/36 PASS`; install/delete
+для каждого representative профиля прошли. WAV проверены независимо: ненулевой
+PCM, ненулевая энергия, `clipped_samples=0`, callback
+`COMPLETED_NATIVE_PCM`, `native_error=null`.
+
+Итог: **24/24 capability-группы** закрыты boundary evidence; итоговая матрица
+243/243 профилей находится в [`voice-rate-capability-decisions.json`](voice-rate-capability-decisions.json), а список групп — в [`voice-rate-capability-groups.json`](voice-rate-capability-groups.json).
 
 ## Интерпретация
 
