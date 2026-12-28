@@ -67,8 +67,8 @@ class NativeBackend private constructor(private val context: Context) {
         val requested=requestedVoiceId?.let { id ->
             Profiles.all.single { it.id==id }.also { require(it.locale==defaultLocale) { "Голос не соответствует языку запроса" } }
         }
-        val primarySettings=settings.get(defaultLocale)
-        val primary=requested ?: Profiles.all.single { it.locale==defaultLocale && it.id==primarySettings.voiceId }
+        val primary=requested ?: Profiles.all.single { it.locale==defaultLocale && it.id==settings.get(defaultLocale).voiceId }
+        val primarySettings=requested?.let(settings::forProfile) ?: settings.get(defaultLocale)
         require(store.installed(primary)) { "Основной выбранный голос не установлен; подмены нет" }
         if(segments.isEmpty()) {
             // Emoji/punctuation-only requests legitimately contain no speech.
@@ -84,11 +84,11 @@ class NativeBackend private constructor(private val context: Context) {
             Backend.MAUI_RESEARCH,Backend.ELOQUENCE_RESEARCH,Backend.SIRI_RESEARCH) && store.installed(it) }.map { it.id }.toSet()
         val assignments=segments.map { segment ->
             val secondary=if(segment.unresolvedScript || segment.locale==defaultLocale) null else {
-                val preference=settings.get(segment.locale)
-                Profiles.all.single { it.locale==segment.locale && it.id==preference.voiceId }
+                val selection=settings.get(segment.locale)
+                Profiles.all.single { it.locale==segment.locale && it.id==selection.voiceId }
             }
             val profile=ForeignTextPolicy.profile(primary,secondary,available)
-            profile to if(profile.id==primary.id) primarySettings else settings.get(profile.locale)
+            profile to if(profile.id==primary.id) primarySettings else settings.forProfile(profile)
         }
         // A research-only installation must not require a Vocalizer package. Load
         // the latter only when an actual assignment (or its primary fallback)
@@ -102,7 +102,7 @@ class NativeBackend private constructor(private val context: Context) {
         // each backend's package validation and parameter checks unchanged.
         fun synthesizeResearch(profile:Profile,preference:LanguageSettings,value:String,
                                output:(ByteArray)->Boolean):Long {
-            val parameters=SettingRules.effective(preference,rate,pitch,volume)
+            val parameters=SettingRules.effective(profile,preference,rate,pitch,volume)
             return when(profile.backend) {
                 Backend.MAUI_RESEARCH -> maui.synthesize(profile,value,parameters,::canceled,output)
                 Backend.SIRI_RESEARCH -> simone.synthesize(profile,value,parameters,::canceled,output)
@@ -114,7 +114,7 @@ class NativeBackend private constructor(private val context: Context) {
             val native=engine ?: error("Выбранный Vocalizer backend не подготовлен")
             val voice=voices[profile.id] ?: error("Нет выбранного голоса; no fallback")
             if(!native.load(voice)) return false
-            val parameters=SettingRules.effective(preference,rate,pitch,volume)
+            val parameters=SettingRules.effective(profile,preference,rate,pitch,volume)
             native.parameters(parameters.rate,parameters.pitch,parameters.volume)
             Log.i("LocalVoices", "parameters locale=${profile.locale} profile=${profile.id} rate=${parameters.rate} pitch=${parameters.pitch} volume=${parameters.volume}")
             return true
@@ -140,7 +140,7 @@ class NativeBackend private constructor(private val context: Context) {
                 }
                 check(!limitExceeded) { "Foreign PCM buffer limit" }
                 if(canceled()) return null
-                val muted=SettingRules.effective(preference,rate,pitch,volume).volume==0
+                val muted=SettingRules.effective(profile,preference,rate,pitch,volume).volume==0
                 return pcm.toByteArray().takeIf { it.isNotEmpty() && (muted || it.any { byte -> byte.toInt()!=0 }) }
             }
             try {
@@ -164,7 +164,7 @@ class NativeBackend private constructor(private val context: Context) {
             }
             check(!limitExceeded) { "Foreign PCM buffer limit" }
             if(canceled()) return null
-            val muted=SettingRules.effective(preference,rate,pitch,volume).volume==0
+            val muted=SettingRules.effective(profile,preference,rate,pitch,volume).volume==0
             return pcm.toByteArray().takeIf { it.isNotEmpty() && (signal || muted) }
         }
         var outputAccepted=true
@@ -338,8 +338,8 @@ class NativeBackend private constructor(private val context: Context) {
             val settings=LanguageSettingsStore(File(context.filesDir.canonicalFile,"language-settings.properties"))
             val preference=settings.get(profile.locale)
             val produced=if(profile.backend==Backend.SIRI_RESEARCH)
-                simone.synthesize(profile,text,SettingRules.effective(preference,100,100,80),canceled) { output.write(it);true }
-            else eloquence.synthesize(profile,text,SettingRules.effective(preference,100,100,80),canceled) { output.write(it);true }
+                simone.synthesize(profile,text,SettingRules.effective(profile,preference,100,100,80),canceled) { output.write(it);true }
+            else eloquence.synthesize(profile,text,SettingRules.effective(profile,preference,100,100,80),canceled) { output.write(it);true }
             check(produced>0 && output.size()>0) { "Research backend returned no PCM; voice not activated" }
             activate()
         }

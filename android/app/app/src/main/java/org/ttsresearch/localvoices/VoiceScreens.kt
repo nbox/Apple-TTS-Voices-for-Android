@@ -428,9 +428,16 @@ private val actionShape=RoundedCornerShape(10.dp)
                 }
                 HorizontalDivider(Modifier.padding(horizontal=16.dp),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.65f))
                 Column(Modifier.padding(horizontal=16.dp)) {
-                    SettingSlider("Скорость",settings.rate,50..400,!busy) { manager.update(locale,settings.copy(rate=it)) }
+                    val capabilities=SettingRules.capabilities(profile)
+                    if(capabilities.rateRange.first==capabilities.rateRange.last) {
+                        Text(uiText("Скорость: ${capabilities.rateRange.first}%"),style=MaterialTheme.typography.bodyLarge,
+                            color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(vertical=16.dp))
+                    } else SettingSlider("Скорость",settings.rate,capabilities.rateRange,!busy) { manager.update(locale,settings.copy(rate=it)) }
                     HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.65f))
-                    SettingSlider("Высота",settings.pitch,50..200,!busy) { manager.update(locale,settings.copy(pitch=it)) }
+                    if(capabilities.pitchRange.first==capabilities.pitchRange.last) {
+                        Text(uiText("Высота: ${capabilities.pitchRange.first}%"),style=MaterialTheme.typography.bodyLarge,
+                            color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(vertical=16.dp))
+                    } else SettingSlider("Высота",settings.pitch,capabilities.pitchRange,!busy) { manager.update(locale,settings.copy(pitch=it)) }
                     HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.65f))
                     SettingSlider("Громкость",settings.volume,0..100,!busy) { manager.update(locale,settings.copy(volume=it)) }
                 }
@@ -462,7 +469,7 @@ private val actionShape=RoundedCornerShape(10.dp)
             }
         SettingsActions(profile,installed,playback,busy,textValid,preview,sampleConfigured,{ manager.reset(locale) },{ onDelete(profile) })
         ProfileOperationStatus(profile,download,playback)
-        Text(uiText("Прослушивание выбранного голоса с этими параметрами. Параметры сохраняются отдельно для каждого языка и региона."),
+        Text(uiText("Прослушивание выбранного голоса с этими параметрами. Скорость, высота и громкость сохраняются отдельно для каждого голоса."),
             style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=8.dp,bottom=20.dp))
         if(locale=="bg-BG") Text(uiText("Кириллица этого запроса читается по-болгарски, латиница — выбранным английским голосом. Русский и болгарский внутри одной кириллической части автоматически не различаются."),
             style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(bottom=20.dp))

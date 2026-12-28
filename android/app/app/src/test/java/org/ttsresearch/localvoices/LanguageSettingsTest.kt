@@ -21,14 +21,14 @@ class LanguageSettingsTest {
         assertTrue(message.contains("Данные голосов"))
         assertTrue(UiErrorMessages.startup().contains("перезапустите"))
     }
-    @Test fun removedDefaultUsesInstalledQualityAndPreservesParameters(): Unit = temporary { root ->
+    @Test fun removedDefaultUsesInstalledQualityAndResetsToProfileDefaults(): Unit = temporary { root ->
         val store=LanguageSettingsStore(File(root,"settings"))
         store.update("en-US",LanguageSettings("samantha-high-2.0.0",110,95,80))
         store.select(Profiles.all.single { it.id=="samantha-high-2.0.0" })
         val other=store.get("ru-RU")
         val repaired=store.repairUnavailableSelections(setOf("samantha-compact-1.0.2"))
         assertEquals(listOf("samantha-compact-1.0.2"),repaired.map { it.id })
-        assertEquals(LanguageSettings("samantha-compact-1.0.2",110,95,80),store.get("en-US"))
+        assertEquals(LanguageSettings("samantha-compact-1.0.2"),store.get("en-US"))
         assertEquals(other,store.get("ru-RU"))
     }
     @Test fun unavailableEnglishRegionMovesToInstalledIrishVoice(): Unit = temporary { root ->
@@ -120,18 +120,49 @@ class LanguageSettingsTest {
         val store=LanguageSettingsStore(File(root,"settings"))
         assertEquals(LanguageSettings(ru.id),store.get("ru-RU"));assertEquals(LanguageSettings(en.id),store.get("en-US"))
     }
-    @Test fun additionalQualityDoesNotChangeDefaultAndResetPreservesChoice(): Unit = temporary { root ->
+    @Test fun additionalQualityDoesNotChangeDefaultAndResetUsesProfileDefaults(): Unit = temporary { root ->
         val store=LanguageSettingsStore(File(root,"settings"))
         val enhanced=Profiles.all.single { it.id=="samantha-high-2.0.0" }
         assertEquals(en.id,store.get("en-US").voiceId)
         store.update("en-US",LanguageSettings(en.id,95,110,75));store.select(enhanced)
-        assertEquals(LanguageSettings(enhanced.id,95,110,75),store.get("en-US"))
+        assertEquals(LanguageSettings(enhanced.id),store.get("en-US"))
         store.reset("en-US");assertEquals(LanguageSettings(enhanced.id),store.get("en-US"))
         assertEquals(LanguageSettings(ru.id),store.get("ru-RU"))
     }
     @Test fun settingsPersistAcrossStoreInstances(): Unit = temporary { root ->
         val file=File(root,"settings");LanguageSettingsStore(file).update("ru-RU",LanguageSettings(ru.id,125,115,65))
         assertEquals(LanguageSettings(ru.id,125,115,65),LanguageSettingsStore(file).get("ru-RU"));assertFalse(File(root,"settings.tmp").exists())
+    }
+    @Test fun switchingVoicesUsesIndependentProfileParameters(): Unit = temporary { root ->
+        val file=File(root,"settings");val store=LanguageSettingsStore(file)
+        val milena=Profiles.all.single { it.id=="milena-high-1.0.6" }
+        val katya=Profiles.all.single { it.id=="katya-high-2.0.4" }
+        store.update("ru-RU",LanguageSettings(milena.id,125,115,65))
+        store.select(katya)
+        assertEquals(LanguageSettings(katya.id),store.get("ru-RU"))
+        store.select(milena)
+        assertEquals(LanguageSettings(milena.id,125,115,65),store.get("ru-RU"))
+    }
+    @Test fun fixedPitchProfileRejectsIncompatibleParameters(): Unit = temporary { root ->
+        if(!(BuildConfig.PRIVATE_RESEARCH && BuildConfig.SIRI_RESEARCH)) return@temporary
+        Profiles.enableSiriResearch(SimoneBackend.PROFILES)
+        val file=File(root,"settings");val store=LanguageSettingsStore(file)
+        val aleksei=Profiles.all.single { it.id=="siri-aleksei-source-1112" }
+        assertEquals(100,SettingRules.capabilities(aleksei).pitchRange.single())
+        try { store.update("ru-RU",LanguageSettings(aleksei.id,325,105,80));fail("fixed pitch must be rejected") }
+        catch(_: IllegalArgumentException) {}
+    }
+    @Test fun legacyLocaleParametersAreSanitizedForAlekseiOnMigration(): Unit = temporary { root ->
+        if(!(BuildConfig.PRIVATE_RESEARCH && BuildConfig.SIRI_RESEARCH)) return@temporary
+        Profiles.enableSiriResearch(SimoneBackend.PROFILES)
+        val file=File(root,"settings");LanguageSettingsStore(file)
+        val props=Properties().apply { file.inputStream().use { load(it) }
+            setProperty("ru-RU.voice","siri-aleksei-source-1112");setProperty("ru-RU.rate","325")
+            setProperty("ru-RU.pitch","105");setProperty("ru-RU.volume","80") }
+        file.outputStream().use { props.store(it,"legacy locale parameters") }
+        assertTrue(File(root,"settings.profiles").delete())
+        val migrated=LanguageSettingsStore(file).get("ru-RU")
+        assertEquals(LanguageSettings("siri-aleksei-source-1112"),migrated)
     }
     @Test fun batchReadIsFreshWithoutRewritingSettings(): Unit = temporary { root ->
         val file=File(root,"settings");val first=LanguageSettingsStore(file)
@@ -155,7 +186,7 @@ class LanguageSettingsTest {
         store.update("ru-RU",LanguageSettings(ru.id,105,105,75))
         listOf("katya-high-2.0.4","milena-compact-1.0.5").forEach { id ->
             store.select(Profiles.all.single { it.id==id })
-            assertEquals(LanguageSettings(id,105,105,75),store.get("ru-RU"))
+            assertEquals(LanguageSettings(id),store.get("ru-RU"))
             assertEquals(LanguageSettings(en.id),store.get("en-US"))
         }
     }

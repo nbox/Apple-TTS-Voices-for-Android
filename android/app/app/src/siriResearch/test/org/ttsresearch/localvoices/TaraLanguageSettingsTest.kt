@@ -23,7 +23,7 @@ class TaraLanguageSettingsTest {
             assertTrue(store.repairUnavailableSelections(setOf(p.id,candidate.id)).none { it.locale==p.locale })
             assertEquals(before.getValue(p.locale),store.get(p.locale))
             store.select(candidate)
-            assertEquals(LanguageSettings(candidate.id,110,105,70),LanguageSettingsStore(file).get(p.locale))
+            assertEquals(LanguageSettings(candidate.id),LanguageSettingsStore(file).get(p.locale))
             store.repairUnavailableSelections(setOf(p.id))
             assertEquals(before,store.all());assertEquals(regions,store.preferredRegions())
         } finally { root.deleteRecursively() }

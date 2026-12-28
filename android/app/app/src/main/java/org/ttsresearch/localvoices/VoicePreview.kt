@@ -93,7 +93,7 @@ class VoicePreview private constructor(private val context: Context) {
                 // app-private temporary files, outside Android's cache directory.
                 val directory=audioDirectory(context.filesDir.canonicalFile,run.export!=null,run.at)
                 val wav=File(directory,"${profile.id}-${run.at}.wav");run.wav=wav
-                val s=LanguageSettingsStore(File(context.filesDir.canonicalFile,"language-settings.properties")).get(profile.locale)
+                val s=LanguageSettingsStore(File(context.filesDir.canonicalFile,"language-settings.properties")).forProfile(profile)
                 // Preview the requested quality without changing the saved language choice.
                 // NativeBackend receives this exact profile; the parameters remain per-language.
                 run.report.put("settings",JSONObject().put("rate",s.rate).put("pitch",s.pitch).put("volume",s.volume))
