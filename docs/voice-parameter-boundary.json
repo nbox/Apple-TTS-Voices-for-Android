@@ -1,0 +1,1015 @@
+{
+  "schema_version": "voice-parameter-boundary-1",
+  "apk_sha256": "f7011c7f015175a78fbfb117cd62dff755ff2a0ddda146294c2dfbe6e2423a35",
+  "device": "emulator-5554 sdk_gphone16k_arm64 API36",
+  "results": [
+    {
+      "trial_id": "bound-1-allison-high-2-0-0-50-100",
+      "profile": "allison-high-2.0.0",
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798444975038,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 451066,
+      "wav": "boundary-bound-1-allison-high-2-0-0-50-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "VOCALIZER / Enhanced rate+pitch"
+    },
+    {
+      "trial_id": "bound-1-allison-high-2-0-0-400-100",
+      "profile": "allison-high-2.0.0",
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798444981507,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 57698,
+      "wav": "boundary-bound-1-allison-high-2-0-0-400-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "VOCALIZER / Enhanced rate+pitch"
+    },
+    {
+      "trial_id": "bound-1-allison-high-2-0-0-100-50",
+      "profile": "allison-high-2.0.0",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 50,
+        "volume": 80
+      },
+      "at": 1798444987722,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 236718,
+      "wav": "boundary-bound-1-allison-high-2-0-0-100-50.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "VOCALIZER / Enhanced rate+pitch"
+    },
+    {
+      "trial_id": "bound-1-allison-high-2-0-0-100-200",
+      "profile": "allison-high-2.0.0",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 200,
+        "volume": 80
+      },
+      "at": 1798444994069,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 218726,
+      "wav": "boundary-bound-1-allison-high-2-0-0-100-200.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "VOCALIZER / Enhanced rate+pitch"
+    },
+    {
+      "trial_id": "bound-2-maui-yuri-high-2-0-0-50-100",
+      "profile": "maui-yuri-high-2.0.0",
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445013946,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 575364,
+      "wav": "boundary-bound-2-maui-yuri-high-2-0-0-50-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "MAUI_RESEARCH / Enhanced rate+pitch"
+    },
+    {
+      "trial_id": "bound-2-maui-yuri-high-2-0-0-400-100",
+      "profile": "maui-yuri-high-2.0.0",
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445020594,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 83742,
+      "wav": "boundary-bound-2-maui-yuri-high-2-0-0-400-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "MAUI_RESEARCH / Enhanced rate+pitch"
+    },
+    {
+      "trial_id": "bound-2-maui-yuri-high-2-0-0-100-50",
+      "profile": "maui-yuri-high-2.0.0",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 50,
+        "volume": 80
+      },
+      "at": 1798445026822,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 302372,
+      "wav": "boundary-bound-2-maui-yuri-high-2-0-0-100-50.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "MAUI_RESEARCH / Enhanced rate+pitch"
+    },
+    {
+      "trial_id": "bound-2-maui-yuri-high-2-0-0-100-200",
+      "profile": "maui-yuri-high-2.0.0",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 200,
+        "volume": 80
+      },
+      "at": 1798445033398,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 277376,
+      "wav": "boundary-bound-2-maui-yuri-high-2-0-0-100-200.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "MAUI_RESEARCH / Enhanced rate+pitch"
+    },
+    {
+      "trial_id": "bound-3-siri-simone-neural-1276-50-100",
+      "profile": "siri-simone-neural-1276",
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445105646,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "WAVEFORM_DSP"
+      },
+      "pcm_bytes": 216970,
+      "wav": "boundary-bound-3-siri-simone-neural-1276-50-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "SIRI_RESEARCH model-scale rate+pitch"
+    },
+    {
+      "trial_id": "bound-3-siri-simone-neural-1276-400-100",
+      "profile": "siri-simone-neural-1276",
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445118120,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "WAVEFORM_DSP"
+      },
+      "pcm_bytes": 26460,
+      "wav": "boundary-bound-3-siri-simone-neural-1276-400-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "SIRI_RESEARCH model-scale rate+pitch"
+    },
+    {
+      "trial_id": "bound-3-siri-simone-neural-1276-100-50",
+      "profile": "siri-simone-neural-1276",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 50,
+        "volume": 80
+      },
+      "at": 1798445126820,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "WAVEFORM_DSP"
+      },
+      "pcm_bytes": 108044,
+      "wav": "boundary-bound-3-siri-simone-neural-1276-100-50.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "SIRI_RESEARCH model-scale rate+pitch"
+    },
+    {
+      "trial_id": "bound-3-siri-simone-neural-1276-100-200",
+      "profile": "siri-simone-neural-1276",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 200,
+        "volume": 80
+      },
+      "at": 1798445135596,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "WAVEFORM_DSP"
+      },
+      "pcm_bytes": 108044,
+      "wav": "boundary-bound-3-siri-simone-neural-1276-100-200.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "SIRI_RESEARCH model-scale rate+pitch"
+    },
+    {
+      "trial_id": "bound-4-siri-simone-natural-5029-50-100",
+      "profile": "siri-simone-natural-5029",
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445170149,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 100,
+        "pitch_max": 100,
+        "rate_mode": "WAVEFORM_DSP"
+      },
+      "pcm_bytes": 220356,
+      "wav": "boundary-bound-4-siri-simone-natural-5029-50-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "SIRI_RESEARCH fixed-pitch Natural"
+    },
+    {
+      "trial_id": "bound-4-siri-simone-natural-5029-400-100",
+      "profile": "siri-simone-natural-5029",
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445184696,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 100,
+        "pitch_max": 100,
+        "rate_mode": "WAVEFORM_DSP"
+      },
+      "pcm_bytes": 27754,
+      "wav": "boundary-bound-4-siri-simone-natural-5029-400-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "SIRI_RESEARCH fixed-pitch Natural"
+    },
+    {
+      "trial_id": "bound-4-siri-simone-natural-5029-100-100",
+      "profile": "siri-simone-natural-5029",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445199549,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 100,
+        "pitch_max": 100,
+        "rate_mode": "WAVEFORM_DSP"
+      },
+      "pcm_bytes": 110250,
+      "wav": "boundary-bound-4-siri-simone-natural-5029-100-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "SIRI_RESEARCH fixed-pitch Natural"
+    },
+    {
+      "trial_id": "bound-5-siri-aleksei-source-1112-100-100",
+      "profile": "siri-aleksei-source-1112",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445230753,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 100,
+        "rate_max": 100,
+        "pitch_min": 100,
+        "pitch_max": 100,
+        "rate_mode": "WAVEFORM_DSP"
+      },
+      "pcm_bytes": 147294,
+      "wav": "boundary-bound-5-siri-aleksei-source-1112-100-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "SIRI_RESEARCH fixed Aleksei"
+    },
+    {
+      "trial_id": "bound-6-eloquence-reed-enu-6-1-50-100",
+      "profile": "eloquence-reed-enu-6.1",
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445252492,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 467016,
+      "wav": "boundary-bound-6-eloquence-reed-enu-6-1-50-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "ELOQUENCE_RESEARCH rate+pitch"
+    },
+    {
+      "trial_id": "bound-6-eloquence-reed-enu-6-1-400-100",
+      "profile": "eloquence-reed-enu-6.1",
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445258699,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 18348,
+      "wav": "boundary-bound-6-eloquence-reed-enu-6-1-400-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "ELOQUENCE_RESEARCH rate+pitch"
+    },
+    {
+      "trial_id": "bound-6-eloquence-reed-enu-6-1-100-50",
+      "profile": "eloquence-reed-enu-6.1",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 50,
+        "volume": 80
+      },
+      "at": 1798445265258,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 278036,
+      "wav": "boundary-bound-6-eloquence-reed-enu-6-1-100-50.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "ELOQUENCE_RESEARCH rate+pitch"
+    },
+    {
+      "trial_id": "bound-6-eloquence-reed-enu-6-1-100-200",
+      "profile": "eloquence-reed-enu-6.1",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 200,
+        "volume": 80
+      },
+      "at": 1798445271569,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 278036,
+      "wav": "boundary-bound-6-eloquence-reed-enu-6-1-100-200.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "ELOQUENCE_RESEARCH rate+pitch"
+    },
+    {
+      "trial_id": "bound-7-openevv-enu-source-d3bd41d-50-100",
+      "profile": "openevv-enu-source-d3bd41d",
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445292106,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 206580,
+      "wav": "boundary-bound-7-openevv-enu-source-d3bd41d-50-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "ELOQUENCE_RESEARCH OpenEVV"
+    },
+    {
+      "trial_id": "bound-7-openevv-enu-source-d3bd41d-400-100",
+      "profile": "openevv-enu-source-d3bd41d",
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "at": 1798445298137,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 7260,
+      "wav": "boundary-bound-7-openevv-enu-source-d3bd41d-400-100.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "ELOQUENCE_RESEARCH OpenEVV"
+    },
+    {
+      "trial_id": "bound-7-openevv-enu-source-d3bd41d-100-50",
+      "profile": "openevv-enu-source-d3bd41d",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 50,
+        "volume": 80
+      },
+      "at": 1798445304442,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 127908,
+      "wav": "boundary-bound-7-openevv-enu-source-d3bd41d-100-50.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "ELOQUENCE_RESEARCH OpenEVV"
+    },
+    {
+      "trial_id": "bound-7-openevv-enu-source-d3bd41d-100-200",
+      "profile": "openevv-enu-source-d3bd41d",
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 200,
+        "volume": 80
+      },
+      "at": 1798445310896,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "capabilities": {
+        "rate_min": 50,
+        "rate_max": 400,
+        "pitch_min": 50,
+        "pitch_max": 200,
+        "rate_mode": "MODEL_SCALE"
+      },
+      "pcm_bytes": 127908,
+      "wav": "boundary-bound-7-openevv-enu-source-d3bd41d-100-200.wav",
+      "status": "PASS",
+      "native_error": null,
+      "capability_group": "ELOQUENCE_RESEARCH OpenEVV"
+    },
+    {
+      "trial_id": "bound-1-siri-aaron-natural-5030-50-100",
+      "profile": "siri-aaron-natural-5030",
+      "status": "PASS",
+      "pcm_bytes": 222006,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Aaron Natural",
+      "effective_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-1-siri-aaron-natural-5030-100-100",
+      "profile": "siri-aaron-natural-5030",
+      "status": "PASS",
+      "pcm_bytes": 111132,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Aaron Natural",
+      "effective_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-1-siri-aaron-natural-5030-400-100",
+      "profile": "siri-aaron-natural-5030",
+      "status": "PASS",
+      "pcm_bytes": 27782,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Aaron Natural",
+      "effective_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-5-siri-francesca-neural-1061-50-100",
+      "profile": "siri-francesca-neural-1061",
+      "status": "PASS",
+      "pcm_bytes": 218166,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Francesca",
+      "effective_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-5-siri-francesca-neural-1061-100-100",
+      "profile": "siri-francesca-neural-1061",
+      "status": "PASS",
+      "pcm_bytes": 109368,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Francesca",
+      "effective_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-5-siri-francesca-neural-1061-400-100",
+      "profile": "siri-francesca-neural-1061",
+      "status": "PASS",
+      "pcm_bytes": 27600,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Francesca",
+      "effective_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-3-siri-helena-neural-1068-50-100",
+      "profile": "siri-helena-neural-1068",
+      "status": "PASS",
+      "pcm_bytes": 239362,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Helena",
+      "effective_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-3-siri-helena-neural-1068-100-100",
+      "profile": "siri-helena-neural-1068",
+      "status": "PASS",
+      "pcm_bytes": 119952,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Helena",
+      "effective_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-3-siri-helena-neural-1068-400-100",
+      "profile": "siri-helena-neural-1068",
+      "status": "PASS",
+      "pcm_bytes": 30140,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Helena",
+      "effective_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-4-siri-luisa-neural-1011-50-100",
+      "profile": "siri-luisa-neural-1011",
+      "status": "PASS",
+      "pcm_bytes": 204246,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Luisa",
+      "effective_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-4-siri-luisa-neural-1011-100-100",
+      "profile": "siri-luisa-neural-1011",
+      "status": "PASS",
+      "pcm_bytes": 102312,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Luisa",
+      "effective_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-4-siri-luisa-neural-1011-400-100",
+      "profile": "siri-luisa-neural-1011",
+      "status": "PASS",
+      "pcm_bytes": 25664,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Luisa",
+      "effective_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-2-siri-marie-neural-1076-50-100",
+      "profile": "siri-marie-neural-1076",
+      "status": "PASS",
+      "pcm_bytes": 240918,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Marie",
+      "effective_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-2-siri-marie-neural-1076-100-100",
+      "profile": "siri-marie-neural-1076",
+      "status": "PASS",
+      "pcm_bytes": 120834,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Marie",
+      "effective_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-2-siri-marie-neural-1076-400-100",
+      "profile": "siri-marie-neural-1076",
+      "status": "PASS",
+      "pcm_bytes": 30230,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Marie",
+      "effective_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-7-siri-minji-neural-1039-50-100",
+      "profile": "siri-minji-neural-1039",
+      "status": "PASS",
+      "pcm_bytes": 281110,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Minji",
+      "effective_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-7-siri-minji-neural-1039-100-100",
+      "profile": "siri-minji-neural-1039",
+      "status": "PASS",
+      "pcm_bytes": 142002,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Minji",
+      "effective_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-7-siri-minji-neural-1039-400-100",
+      "profile": "siri-minji-neural-1039",
+      "status": "PASS",
+      "pcm_bytes": 35712,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Minji",
+      "effective_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-6-siri-oren-neural-1033-50-100",
+      "profile": "siri-oren-neural-1033",
+      "status": "PASS",
+      "pcm_bytes": 294396,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Oren",
+      "effective_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-6-siri-oren-neural-1033-100-100",
+      "profile": "siri-oren-neural-1033",
+      "status": "PASS",
+      "pcm_bytes": 149058,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Oren",
+      "effective_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-6-siri-oren-neural-1033-400-100",
+      "profile": "siri-oren-neural-1033",
+      "status": "PASS",
+      "pcm_bytes": 37264,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Oren",
+      "effective_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-8-siri-xander-neural-1045-50-100",
+      "profile": "siri-xander-neural-1045",
+      "status": "PASS",
+      "pcm_bytes": 179832,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Xander",
+      "effective_parameters": {
+        "rate": 50,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-8-siri-xander-neural-1045-100-100",
+      "profile": "siri-xander-neural-1045",
+      "status": "PASS",
+      "pcm_bytes": 89964,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Xander",
+      "effective_parameters": {
+        "rate": 100,
+        "pitch": 100,
+        "volume": 80
+      }
+    },
+    {
+      "trial_id": "bound-8-siri-xander-neural-1045-400-100",
+      "profile": "siri-xander-neural-1045",
+      "status": "PASS",
+      "pcm_bytes": 22490,
+      "callback": "COMPLETED_NATIVE_PCM",
+      "native_error": null,
+      "requested_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      },
+      "capability_group": "SIRI_RESEARCH fixed-pitch Xander",
+      "effective_parameters": {
+        "rate": 400,
+        "pitch": 100,
+        "volume": 80
+      }
+    }
+  ]
+}

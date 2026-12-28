@@ -152,6 +152,15 @@ class LanguageSettingsTest {
         try { store.update("ru-RU",LanguageSettings(aleksei.id,325,105,80));fail("fixed pitch must be rejected") }
         catch(_: IllegalArgumentException) {}
     }
+
+    @Test fun profileEffectiveRejectsOutOfCapabilityInsteadOfClamping(): Unit {
+        val profile=Profiles.all.single { it.id=="siri-aleksei-source-1112" }
+        val settings=SettingRules.default(profile)
+        try { SettingRules.effective(profile,settings,150,100,80); fail("rate must be rejected") }
+        catch(_: IllegalArgumentException) {}
+        try { SettingRules.effective(profile,settings,100,150,80); fail("pitch must be rejected") }
+        catch(_: IllegalArgumentException) {}
+    }
     @Test fun legacyLocaleParametersAreSanitizedForAlekseiOnMigration(): Unit = temporary { root ->
         if(!(BuildConfig.PRIVATE_RESEARCH && BuildConfig.SIRI_RESEARCH)) return@temporary
         Profiles.enableSiriResearch(SimoneBackend.PROFILES)
@@ -254,7 +263,8 @@ class LanguageSettingsTest {
         assertEquals(SpeechParameters(150,132,32),SettingRules.effective(LanguageSettings(ru.id,125,110,80),120,120,40))
     }
     @Test fun multiplicationCannotOverflow() {
-        assertEquals(SpeechParameters(400,200,100),SettingRules.effective(LanguageSettings(ru.id,400,200,100),Int.MAX_VALUE,Int.MAX_VALUE,Int.MAX_VALUE))
+        try { SettingRules.effective(LanguageSettings(ru.id,400,200,100),Int.MAX_VALUE,Int.MAX_VALUE,Int.MAX_VALUE); fail("out-of-range request must be rejected") }
+        catch(_: IllegalArgumentException) {}
     }
     @Test fun muteIsNotRaisedToAudibleMinimum() {
         assertEquals(0,SettingRules.effective(LanguageSettings(ru.id,volume=0),100,100,100).volume)

@@ -103,16 +103,31 @@ object SettingRules {
             else -> null
         }
     }
-    fun effective(settings: LanguageSettings, rate: Int, pitch: Int, volume: Int): SpeechParameters = SpeechParameters(
-        (rate.toLong()*settings.rate/100).coerceIn(50,400).toInt(),
-        (pitch.toLong()*settings.pitch/100).coerceIn(50,200).toInt(),
-        (volume.toLong()*settings.volume/100).coerceIn(0,100).toInt())
+    fun effective(settings: LanguageSettings, rate: Int, pitch: Int, volume: Int): SpeechParameters {
+        require(rate in 50..400 && pitch in 50..200 && volume in 0..100) { "Запрошенные параметры вне общего диапазона" }
+        val effectiveRate=rate.toLong()*settings.rate/100
+        val effectivePitch=pitch.toLong()*settings.pitch/100
+        require(effectiveRate in 50L..400L && effectivePitch in 50L..200L) { "Итоговые параметры вне общего диапазона" }
+        return SpeechParameters(effectiveRate.toInt(),effectivePitch.toInt(),(volume.toLong()*settings.volume/100).toInt())
+    }
     fun effective(profile: Profile, settings: LanguageSettings, rate: Int, pitch: Int, volume: Int): SpeechParameters {
         val cap=capabilities(profile)
+        require(rate in 50..400) { "Запрошенная скорость вне общего диапазона" }
+        require(pitch in 50..200) { "Запрошенная высота вне общего диапазона" }
+        require(volume in 0..100) { "Запрошенная громкость вне общего диапазона" }
+        val effectiveRate=rate.toLong()*settings.rate/100
+        val effectivePitch=pitch.toLong()*settings.pitch/100
+        // Do not silently clamp a system request to a different capability.
+        // The caller receives a typed synthesis failure instead of hearing a
+        // voice at an undocumented rate/pitch.
+        require(effectiveRate in cap.rateRange.first.toLong()..cap.rateRange.last.toLong()) {
+            "Итоговая скорость вне диапазона профиля ${profile.id}"
+        }
+        require(effectivePitch in cap.pitchRange.first.toLong()..cap.pitchRange.last.toLong()) {
+            "Итоговая высота вне диапазона профиля ${profile.id}"
+        }
         return SpeechParameters(
-            (rate.toLong()*settings.rate/100).coerceIn(cap.rateRange.first.toLong(),cap.rateRange.last.toLong()).toInt(),
-            (pitch.toLong()*settings.pitch/100).coerceIn(cap.pitchRange.first.toLong(),cap.pitchRange.last.toLong()).toInt(),
-            (volume.toLong()*settings.volume/100).coerceIn(0,100).toInt())
+            effectiveRate.toInt(), effectivePitch.toInt(), (volume.toLong()*settings.volume/100).toInt())
     }
 }
 

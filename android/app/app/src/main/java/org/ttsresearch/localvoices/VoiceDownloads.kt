@@ -67,8 +67,10 @@ class VoiceDownloads private constructor(private val context: Context) {
     /** APK assets are installed, not downloaded or reported as native PCM. */
     private fun installBundled(profile:Profile,trialId:String) {
         val bytes=profile.files.sumOf { it.bytes }
+        val baseline=SettingRules.default(profile)
         val report=JSONObject().put("trial_id",trialId).put("profile",profile.id)
             .put("at",System.currentTimeMillis()).put("stage","Bundled APK data: full hashes + journal activation before system synthesis")
+            .put("parameter_baseline",JSONObject().put("rate",baseline.rate).put("pitch",baseline.pitch).put("volume",baseline.volume))
             .put("source_url",JSONObject.NULL).put("host_staging_used",false).put("fallback_used",false)
             .put("wav",JSONObject.NULL).put("system_synthesis_verified",false).put("committed",false)
         val diagnostics=File(context.filesDir,"diagnostics").apply { mkdirs() }
@@ -134,9 +136,11 @@ class VoiceDownloads private constructor(private val context: Context) {
     private fun install(profile: Profile, trialId: String, remote: Boolean=false) {
         val began=System.currentTimeMillis();val remoteSpec=if(remote) requireNotNull(RemotePackageCatalog.spec(context,profile)) else null
         val spec=remoteSpec?.archive() ?: Profiles.archive(profile)
+        val selectedParameters=LanguageSettingsStore(File(context.filesDir.canonicalFile,"language-settings.properties")).parameters(profile)
         val report=JSONObject().put("trial_id",trialId).put("stage","K2 Android direct HTTPS + safe extraction + staged native probe + journal activation")
             .put("profile",profile.id).put("at",began).put("source_url",spec.url).put("expected_archive_sha256",spec.sha256)
             .put("expected_archive_bytes",spec.bytes).put("host_staging_used",false).put("fallback_used",false)
+            .put("effective_parameters",JSONObject().put("rate",selectedParameters.rate).put("pitch",selectedParameters.pitch).put("volume",selectedParameters.volume))
         val diagnostics=File(context.filesDir,"diagnostics").apply { mkdirs() }
         var operation: File?=null;var committed=false
         var archive: File?=null
