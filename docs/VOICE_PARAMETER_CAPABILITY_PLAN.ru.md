@@ -22,6 +22,11 @@ unit/lint/release-проверок они были незавершены; те�
 Финальная чистота дерева и локальная фиксация коммита остаются обязательными,
 а bump/push/release до отдельного решения пользователя по-прежнему запрещены.
 
+Следующая отдельная волна rate/capability-исследования зафиксирована в
+[VOICE_RATE_CAPABILITY_RESEARCH_PLAN.ru.md](VOICE_RATE_CAPABILITY_RESEARCH_PLAN.ru.md).
+Её goal prompt находится в
+[VOICE_RATE_RESEARCH_GOAL_PROMPT.ru.md](VOICE_RATE_RESEARCH_GOAL_PROMPT.ru.md).
+
 ## 1. Факты и границы
 
 - Сейчас скорость, высота и громкость хранятся на уровне locale. Поэтому
