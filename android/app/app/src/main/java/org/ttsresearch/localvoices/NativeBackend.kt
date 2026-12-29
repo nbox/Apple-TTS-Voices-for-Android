@@ -102,7 +102,9 @@ class NativeBackend private constructor(private val context: Context) {
         // each backend's package validation and parameter checks unchanged.
         fun synthesizeResearch(profile:Profile,preference:LanguageSettings,value:String,
                                output:(ByteArray)->Boolean):Long {
-            val parameters=SettingRules.effective(profile,preference,rate,pitch,volume)
+            val parameters=if(systemServiceRequest)
+                SettingRules.effectiveForSystemService(profile,preference,rate,pitch,volume)
+            else SettingRules.effective(profile,preference,rate,pitch,volume)
             return when(profile.backend) {
                 Backend.MAUI_RESEARCH -> maui.synthesize(profile,value,parameters,::canceled,output)
                 Backend.SIRI_RESEARCH -> simone.synthesize(profile,value,parameters,::canceled,output)
@@ -114,7 +116,9 @@ class NativeBackend private constructor(private val context: Context) {
             val native=engine ?: error("Выбранный Vocalizer backend не подготовлен")
             val voice=voices[profile.id] ?: error("Нет выбранного голоса; no fallback")
             if(!native.load(voice)) return false
-            val parameters=SettingRules.effective(profile,preference,rate,pitch,volume)
+            val parameters=if(systemServiceRequest)
+                SettingRules.effectiveForSystemService(profile,preference,rate,pitch,volume)
+            else SettingRules.effective(profile,preference,rate,pitch,volume)
             native.parameters(parameters.rate,parameters.pitch,parameters.volume)
             Log.i("LocalVoices", "parameters locale=${profile.locale} profile=${profile.id} rate=${parameters.rate} pitch=${parameters.pitch} volume=${parameters.volume}")
             return true
@@ -140,7 +144,9 @@ class NativeBackend private constructor(private val context: Context) {
                 }
                 check(!limitExceeded) { "Foreign PCM buffer limit" }
                 if(canceled()) return null
-                val muted=SettingRules.effective(profile,preference,rate,pitch,volume).volume==0
+                val muted=(if(systemServiceRequest)
+                    SettingRules.effectiveForSystemService(profile,preference,rate,pitch,volume)
+                else SettingRules.effective(profile,preference,rate,pitch,volume)).volume==0
                 return pcm.toByteArray().takeIf { it.isNotEmpty() && (muted || it.any { byte -> byte.toInt()!=0 }) }
             }
             try {
@@ -164,7 +170,9 @@ class NativeBackend private constructor(private val context: Context) {
             }
             check(!limitExceeded) { "Foreign PCM buffer limit" }
             if(canceled()) return null
-            val muted=SettingRules.effective(profile,preference,rate,pitch,volume).volume==0
+            val muted=(if(systemServiceRequest)
+                SettingRules.effectiveForSystemService(profile,preference,rate,pitch,volume)
+            else SettingRules.effective(profile,preference,rate,pitch,volume)).volume==0
             return pcm.toByteArray().takeIf { it.isNotEmpty() && (signal || muted) }
         }
         var outputAccepted=true

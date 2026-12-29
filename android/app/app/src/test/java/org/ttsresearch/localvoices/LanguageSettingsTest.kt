@@ -163,6 +163,32 @@ class LanguageSettingsTest {
         try { SettingRules.effective(profile,settings,100,150,80); fail("pitch must be rejected") }
         catch(_: IllegalArgumentException) {}
     }
+    @Test fun externalServiceComposesAndClampsWithoutWeakeningStrictRules() {
+        val profile=Profiles.all.single { it.id=="siri-aleksei-source-1112" }
+        val settings=LanguageSettings(profile.id,200,100,80)
+        assertEquals(SpeechParameters(400,100,80),
+            SettingRules.effectiveForSystemService(profile,settings,220,150,100))
+        try {
+            SettingRules.effective(profile,settings,220,150,100)
+            fail("strict profile validation must remain unchanged")
+        } catch(_: IllegalArgumentException) {}
+    }
+    @Test fun externalServiceKeepsInRangeParametersUnchanged() {
+        val profile=Profiles.all.singleOrNull { it.id=="maui-yuri-high-2.0.0" } ?: return
+        val settings=LanguageSettings(profile.id,100,100,80)
+        assertEquals(SpeechParameters(150,90,40),
+            SettingRules.effectiveForSystemService(profile,settings,150,90,50))
+    }
+    @Test fun externalServiceClampsObservedYuriSettings() {
+        val profile=Profiles.all.singleOrNull { it.id=="maui-yuri-high-2.0.0" } ?: return
+        val settings=LanguageSettings(profile.id,325,105,80)
+        assertEquals(SpeechParameters(400,105,80),
+            SettingRules.effectiveForSystemService(profile,settings,125,100,100))
+        try {
+            SettingRules.effective(profile,settings,125,100,100)
+            fail("strict UI/profile path must retain the old rejection")
+        } catch(_: IllegalArgumentException) {}
+    }
     @Test fun legacyLocaleParametersAreSanitizedForAlekseiOnMigration(): Unit = temporary { root ->
         if(!(BuildConfig.PRIVATE_RESEARCH && BuildConfig.SIRI_RESEARCH)) return@temporary
         Profiles.enableSiriResearch(SimoneBackend.PROFILES)

@@ -129,6 +129,7 @@ class VoiceManager private constructor(private val context: Context) {
                     .put("note",capability.note)))
         } }).put("own_service",context.packageName+"/org.ttsresearch.localvoices.VoiceService").put("reading_text_included",false)
         .put("preferred_language_regions",JSONObject(regions))
+        .put("last_service_failure",ServiceDiagnostics.read(context) ?: JSONObject.NULL)
         .put("physical_phone_compatibility_confirmed",false).put("screen_reader_delete_protection",protection.readerEnabled())
     }
     private fun writeSnapshot() {

@@ -129,6 +129,23 @@ object SettingRules {
         return SpeechParameters(
             effectiveRate.toInt(), effectivePitch.toInt(), (volume.toLong()*settings.volume/100).toInt())
     }
+
+    /** Compatibility boundary for Android's external TextToSpeech clients.
+     * The reader's rate/pitch is composed with the per-profile setting. Each
+     * input may be valid while the product is outside the measured capability
+     * (for example 220% × 220%). Saturation is intentionally limited to this
+     * service boundary; strict UI/profile validation and native code stay
+     * unchanged. */
+    fun effectiveForSystemService(profile: Profile, settings: LanguageSettings,
+                                  rate: Int, pitch: Int, volume: Int): SpeechParameters {
+        val cap=capabilities(profile)
+        return SpeechParameters(
+            (rate.toLong()*settings.rate/100)
+                .coerceIn(cap.rateRange.first.toLong(),cap.rateRange.last.toLong()).toInt(),
+            (pitch.toLong()*settings.pitch/100)
+                .coerceIn(cap.pitchRange.first.toLong(),cap.pitchRange.last.toLong()).toInt(),
+            (volume.toLong()*settings.volume/100).coerceIn(0,100).toInt())
+    }
 }
 
 /** Atomic app-private preferences. UI/service share known locale/profile keys.

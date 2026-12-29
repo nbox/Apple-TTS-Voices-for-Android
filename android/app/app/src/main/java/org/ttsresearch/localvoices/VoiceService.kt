@@ -129,8 +129,12 @@ class VoiceService: TextToSpeechService() {
     }
     override fun onIsValidVoiceName(voiceName: String)=if(Profiles.all.any { it.id==voiceName && store.installed(it) }) TextToSpeech.SUCCESS else TextToSpeech.ERROR
     override fun onLoadVoice(voiceName: String): Int {
-        val p=Profiles.all.firstOrNull { it.id==voiceName } ?: return TextToSpeech.ERROR
-        if(!backend.reserveServiceVoice(p)) return TextToSpeech.ERROR
+        val p=Profiles.all.firstOrNull { it.id==voiceName }
+        if(p==null) { ServiceDiagnostics.recordVoiceLoadFailure(this,voiceName,false);return TextToSpeech.ERROR }
+        if(!backend.reserveServiceVoice(p)) {
+            ServiceDiagnostics.recordVoiceLoadFailure(this,voiceName,false)
+            return TextToSpeech.ERROR
+        }
         selectedLocale=p.locale; return TextToSpeech.SUCCESS
     }
     override fun onDestroy() {
@@ -139,16 +143,24 @@ class VoiceService: TextToSpeechService() {
     override fun onStop() { backend.cancel() }
     override fun onSynthesizeText(request: SynthesisRequest,callback: SynthesisCallback) {
         val token=backend.token(); var accepted=true
+        var stage="received"; var resolvedLocale:String?=null; var requestedVoice:String?=null
         try {
+            stage="repair_defaults"
             repairDefaults()
+            stage="resolve_locale"
             val apiTag=rawTtsRequestLocale(request.language,request.country) ?: throw IllegalArgumentException("Неподдержанный язык")
+            stage="callback_start"
             if(callback.start(NativeBackend.SAMPLE_RATE,AudioFormat.ENCODING_PCM_16BIT,1)!=TextToSpeech.SUCCESS) return
-            val requested=request.voiceName?.takeIf { it.isNotBlank() }
+            requestedVoice=request.voiceName?.takeIf { it.isNotBlank() }
+            val requested=requestedVoice
+            stage="resolve_voice"
             val tag=Profiles.requestLocale(apiTag,requested,request.country.isNotBlank(),settings.preferredRegions())
+            resolvedLocale=tag
             // Public in the installed SDK. Older/missing implementations remain
             // unattributed and conservatively protected; never guess Binder UID
             // on the framework's queued synthesis thread.
             val caller=try { request.callerUid.takeIf { it>=0 } } catch(_: LinkageError) { null }
+            stage="backend_synthesis"
             val bytes=backend.synthesize(request.charSequenceText.toString(),tag,request.speechRate,request.pitch,100,token,
                 requestedVoiceId=requested,callerUid=caller,systemServiceRequest=true) { pcm ->
                 var offset=0; val chunkSize=(callback.maxBufferSize/2)*2
@@ -161,12 +173,14 @@ class VoiceService: TextToSpeechService() {
                 accepted
             }
             if(backend.token()==token && accepted) {
-                check(bytes>0) { "No PCM" }; callback.done()
+                check(bytes>0) { "No PCM" }; stage="callback_done"; callback.done()
             } // framework completes stopped requests, never done after cancellation.
         } catch(e: Exception) {
+            ServiceDiagnostics.recordFailure(this,request,stage,resolvedLocale,requestedVoice,e)
             Log.e("LocalVoices","TTS failed after applicable foreign-text recovery",e)
             if(backend.token()==token) callback.error(TextToSpeech.ERROR_SYNTHESIS)
         } catch(e: LinkageError) {
+            ServiceDiagnostics.recordFailure(this,request,stage,resolvedLocale,requestedVoice,e)
             Log.e("LocalVoices","Native runtime unavailable",e); callback.error(TextToSpeech.ERROR_SYNTHESIS)
         }
     }
