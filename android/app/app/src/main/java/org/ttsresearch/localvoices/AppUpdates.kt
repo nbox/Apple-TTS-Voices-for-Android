@@ -22,6 +22,12 @@ data class AppUpdateState(val repository: String="",val checking: Boolean=false,
 
 /** Small release check, not an APK installer or a voice/backend registry. */
 internal object GitHubReleaseRules {
+    internal fun apkNames(numericVersion: String): List<String> = listOf(
+        "Apple-TTS-Voices-for-Android-$numericVersion-arm64.apk",
+        "LocalVoices-$numericVersion-arm64.apk",
+        "local-voices-$numericVersion-arm64.apk"
+    )
+
     fun repository(text: String): GitHubRepository? = try {
         val uri=URI(text.trim())
         val parts=uri.path.orEmpty().trim('/').split('/')
@@ -63,13 +69,13 @@ internal object GitHubReleaseRules {
         else uri.path.removePrefix(prefix).takeIf { it.isNotBlank() && !it.contains('/') && it !in listOf(".","..") }
     } catch(_: Exception) { null }
 
-    fun updateFromLatestPage(repo: GitHubRepository,page: String,current: String,apkAvailable: Boolean): AppUpdate? {
+    fun updateFromLatestPage(repo: GitHubRepository,page: String,current: String,apkName: String?): AppUpdate? {
         val tag=releaseTag(page,repo) ?: return null
         if(!newer(tag,current)) return null
         val numeric=version(tag)?.joinToString(".") ?: return AppUpdate(tag,page,false)
-        val name="LocalVoices-$numeric-arm64.apk"
+        val name=apkName ?: return AppUpdate(tag,page,false)
         val apk="${repo.url}/releases/download/$tag/$name"
-        return AppUpdate(tag,if(apkAvailable) apk else page,apkAvailable)
+        return AppUpdate(tag,apk,true)
     }
 
     fun update(repo: GitHubRepository,release: PublishedRelease,current: String): AppUpdate? {
@@ -78,7 +84,7 @@ internal object GitHubReleaseRules {
         // Do not pick an arbitrary x86/other-project APK. If no explicit arm64
         // project asset exists, open the release page instead of guessing.
         val numericVersion=version(release.tag)?.joinToString(".") ?: return null
-        val apk=listOf("LocalVoices-$numericVersion-arm64.apk", "local-voices-$numericVersion-arm64.apk")
+        val apk=apkNames(numericVersion)
             .firstNotNullOfOrNull { name -> release.assets.firstOrNull { asset ->
                 asset.name==name && releaseLink(asset.url,repo,true) &&
                     URI(asset.url).path.equals("/${repo.owner}/${repo.name}/releases/download/${release.tag}/$name")
@@ -128,11 +134,12 @@ class AppUpdates private constructor(context: Context) {
                         val updateCandidate=tag?.let {
                             val numeric=it.trimStart('v','V')
                             if(!GitHubReleaseRules.supportedVersion(it)) null else {
-                                val apk="${repo.url}/releases/download/$it/LocalVoices-$numeric-arm64.apk"
-                                probeApk(apk)
+                                GitHubReleaseRules.apkNames(numeric).firstOrNull { name ->
+                                    probeApk("${repo.url}/releases/download/$it/$name")
+                                }
                             }
                         }
-                        val update=GitHubReleaseRules.updateFromLatestPage(repo,page,BuildConfig.VERSION_NAME,updateCandidate==true)
+                        val update=GitHubReleaseRules.updateFromLatestPage(repo,page,BuildConfig.VERSION_NAME,updateCandidate)
                         val message=when {
                             update!=null -> "Доступна новая версия ${update.tag}"
                             tag==null || !GitHubReleaseRules.supportedVersion(tag) ->

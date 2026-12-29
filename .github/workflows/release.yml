@@ -163,8 +163,8 @@ jobs:
               --title "Apple TTS Voices for Android $RELEASE_TAG" \
               --notes "Automated signed ARM64 release."
           gh release upload "$RELEASE_TAG" \
-            dist/LocalVoices-*-arm64.apk \
-            dist/LocalVoices-*-arm64.apk.sha256 \
+            dist/Apple-TTS-Voices-for-Android-*-arm64.apk \
+            dist/Apple-TTS-Voices-for-Android-*-arm64.apk.sha256 \
             dist/build-report.json \
             --repo "$GITHUB_REPOSITORY" \
             --clobber

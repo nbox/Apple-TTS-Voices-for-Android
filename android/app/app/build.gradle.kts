@@ -161,9 +161,9 @@ android {
         // 9071 is the first combined Siri/Maui delivery after the legacy
         // Premium mappings were folded into the confirmed catalogue. The
         // earlier 9070 Maui-only APK remains an immutable archive.
-        versionCode = if(onlineResearch) 295 else if(siriResearch && mauiResearch) 9075 else if(siriResearch) 9072 else if(privateResearch) 9071 else 271
+        versionCode = if(onlineResearch) 296 else if(siriResearch && mauiResearch) 9075 else if(siriResearch) 9072 else if(privateResearch) 9071 else 271
         versionName = when {
-            onlineResearch -> "0.90.23"
+            onlineResearch -> "0.90.24"
             siriResearch && mauiResearch -> "0.88.75-experimental-prerelease"
             siriResearch -> "0.88.72-research-siri-aaron"
             mauiResearch -> "0.88.70-research-maui-final"

@@ -6,7 +6,7 @@ import org.junit.Test
 class GitHubReleaseRulesTest {
     private val repo=GitHubRepository("example","local-voices")
     private val page="${repo.url}/releases/tag/v0.75.0"
-    private val apk="${repo.url}/releases/download/v0.75.0/local-voices-0.75.0-arm64.apk"
+    private val apk="${repo.url}/releases/download/v0.75.0/Apple-TTS-Voices-for-Android-0.75.0-arm64.apk"
 
     @Test fun repositoryIsEmptyUntilConfiguredAndRejectsOtherHostsOrCredentials() {
         assertNull(GitHubReleaseRules.repository(""))
@@ -30,7 +30,7 @@ class GitHubReleaseRulesTest {
     @Test fun newerStableReleaseUsesOnlyItsOwnExplicitArm64Apk() {
         val release=PublishedRelease("v0.75.0",page,assets=listOf(
             ReleaseAsset("local-voices-0.75.0-x86.apk","${repo.url}/releases/download/v0.75.0/x86.apk"),
-            ReleaseAsset("local-voices-0.75.0-arm64.apk",apk)))
+            ReleaseAsset("Apple-TTS-Voices-for-Android-0.75.0-arm64.apk",apk)))
         assertEquals(AppUpdate("v0.75.0",apk,true),GitHubReleaseRules.update(repo,release,"0.74.0-github-settings"))
         assertNull(GitHubReleaseRules.update(repo,release.copy(prerelease=true),"0.74.0"))
         assertNull(GitHubReleaseRules.update(repo,release.copy(draft=true),"0.74.0"))
@@ -38,10 +38,10 @@ class GitHubReleaseRulesTest {
     }
 
     @Test fun producedArm64FilenameWinsAndMustComeFromThisExactTag() {
-        val name="LocalVoices-0.75.0-arm64.apk"
+        val name="Apple-TTS-Voices-for-Android-0.75.0-arm64.apk"
         val download="${repo.url}/releases/download/v0.75.0/$name"
         val release=PublishedRelease("v0.75.0",page,assets=listOf(
-            ReleaseAsset("local-voices-0.75.0-arm64.apk",apk),ReleaseAsset(name,download)))
+            ReleaseAsset("LocalVoices-0.75.0-arm64.apk",apk),ReleaseAsset(name,download)))
         assertEquals(AppUpdate("v0.75.0",download,true),GitHubReleaseRules.update(repo,release,"0.74.0"))
         val wrong=release.copy(assets=listOf(ReleaseAsset(name,download.replace("/v0.75.0/","/v0.76.0/"))))
         assertEquals(AppUpdate("v0.75.0",page,false),GitHubReleaseRules.update(repo,wrong,"0.74.0"))
@@ -49,7 +49,7 @@ class GitHubReleaseRulesTest {
 
     @Test fun missingOrUnsafeAssetOpensTheVerifiedReleasePageWithoutGuessing() {
         val release=PublishedRelease("v0.75.0",page,assets=listOf(
-            ReleaseAsset("local-voices-0.75.0-arm64.apk","https://outside.test/app.apk")))
+            ReleaseAsset("Apple-TTS-Voices-for-Android-0.75.0-arm64.apk","https://outside.test/app.apk")))
         assertEquals(AppUpdate("v0.75.0",page,false),GitHubReleaseRules.update(repo,release,"0.74.0"))
         assertNull(GitHubReleaseRules.update(repo,release.copy(page="https://github.com/other/project/releases/tag/v0.75.0"),"0.74.0"))
         assertNull(GitHubReleaseRules.update(repo,release.copy(page="javascript:alert(1)"),"0.74.0"))
@@ -63,12 +63,12 @@ class GitHubReleaseRulesTest {
     }
 
     @Test fun latestReleasePageBuildsDirectApkLinkOnlyWhenHeadProbePassed() {
-        val direct="${repo.url}/releases/download/v0.75.0/LocalVoices-0.75.0-arm64.apk"
+        val direct="${repo.url}/releases/download/v0.75.0/Apple-TTS-Voices-for-Android-0.75.0-arm64.apk"
         assertEquals(AppUpdate("v0.75.0",direct,true),
-            GitHubReleaseRules.updateFromLatestPage(repo,page,"0.74.0",true))
+            GitHubReleaseRules.updateFromLatestPage(repo,page,"0.74.0","Apple-TTS-Voices-for-Android-0.75.0-arm64.apk"))
         assertEquals(AppUpdate("v0.75.0",page,false),
-            GitHubReleaseRules.updateFromLatestPage(repo,page,"0.74.0",false))
-        assertNull(GitHubReleaseRules.updateFromLatestPage(repo,page,"0.75.0",true))
+            GitHubReleaseRules.updateFromLatestPage(repo,page,"0.74.0",null))
+        assertNull(GitHubReleaseRules.updateFromLatestPage(repo,page,"0.75.0","Apple-TTS-Voices-for-Android-0.75.0-arm64.apk"))
     }
 
 }

@@ -82,7 +82,7 @@ def main():
    assert device_candidate_ready, 'online APK lacks a valid remote model manifest'
    assert {'lib/arm64-v8a/'+name for name in ('liblocalvoices_maui.so','libmaui_sdk_research.so',
        'liblocalvoices_simone.so','libonnxruntime.so','liblocalvoices_eloquence.so','libeci.so')} <= set(names), 'online APK missing native backends'
- args.dist.mkdir(parents=True,exist_ok=True);name=f"LocalVoices-{package.group(3)}-arm64.apk";dest=args.dist/name
+ args.dist.mkdir(parents=True,exist_ok=True);name=f"Apple-TTS-Voices-for-Android-{package.group(3)}-arm64.apk";dest=args.dist/name
  if apk != dest.resolve(): shutil.copy2(apk,dest)
  (args.dist/(name+'.sha256')).write_text(f"{digest}  {name}\n")
  report={"artifact":str(dest.relative_to(Path.cwd()) if dest.is_relative_to(Path.cwd()) else dest),"bytes":dest.stat().st_size,"sha256":digest,"package":package.group(1),"version_code":int(package.group(2)),"version_name":package.group(3),"abi":native.group(1).strip() if native else None,"signer_sha256":signer.group(1) if signer else None,"zipalign_16k":True,"signature_verified":True,"unit_tests":args.unit_tests,"apk_asset_audit":{"arm64_only":True,"model_assets_absent":True,"runtime_manifest_present":'assets/runtime-manifest.json' in names,"remote_manifest_present":remote_manifest_present,"preview_manifest_present":preview_manifest_present,"device_candidate_inputs_real":device_candidate_ready}}
