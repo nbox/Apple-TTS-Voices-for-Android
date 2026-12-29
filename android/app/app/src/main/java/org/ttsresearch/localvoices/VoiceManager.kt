@@ -107,13 +107,16 @@ class VoiceManager private constructor(private val context: Context) {
         // Previously each profile reparsed every locale for each removal check:
         // the growing catalogue caused a real startup ANR on the owned AVD.
         val settings=preferences.all()
+        val profileParameters=preferences.profileParameters()
         val regions=preferences.preferredRegions()
         val selected=settings.values.map { it.voiceId }.toSet()
         return JSONObject().put("app_version",BuildConfig.VERSION_NAME).put("version_code",BuildConfig.VERSION_CODE)
         .put("native_runtime_profile","private legacy-close-fix; rights not verified for public redistribution")
         .put("voices",JSONArray().apply { Profiles.all.forEach { p ->
             val s=settings.getValue(p.locale)
-            val profileSettings=preferences.forProfile(p)
+            val stored=profileParameters[p.id]
+            val profileSettings=if(stored==null) SettingRules.default(p)
+                else LanguageSettings(p.id,stored.rate,stored.pitch,stored.volume)
             val capability=SettingRules.capabilities(p)
             val decision=protection.decision(p.id,selected)
             val installed=store.installed(p)
@@ -131,6 +134,18 @@ class VoiceManager private constructor(private val context: Context) {
         .put("preferred_language_regions",JSONObject(regions))
         .put("last_service_failure",ServiceDiagnostics.read(context) ?: JSONObject.NULL)
         .put("physical_phone_compatibility_confirmed",false).put("screen_reader_delete_protection",protection.readerEnabled())
+    }
+    /** Diagnostics can inspect hundreds of profiles and installed-file states.
+     * Never run that work on the Compose/main thread. */
+    fun diagnosticsAsync(onSuccess: (JSONObject)->Unit, onError: (Throwable)->Unit) {
+        worker.execute {
+            try {
+                val report=diagnostics()
+                main.post { onSuccess(report) }
+            } catch(t: Throwable) {
+                main.post { onError(t) }
+            }
+        }
     }
     private fun writeSnapshot() {
         try { val directory=File(context.filesDir.canonicalFile,"diagnostics").apply { mkdirs() };File(directory,"ui-state.json").writeText(diagnostics().put("message",state.message).toString(2)) }

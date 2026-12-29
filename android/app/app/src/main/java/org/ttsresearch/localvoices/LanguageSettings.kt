@@ -340,6 +340,11 @@ class LanguageSettingsStore(private val file: File) {
         val value=profileSettings(profile,get(profile.locale).latinLocale)
         SpeechParameters(value.rate,value.pitch,value.volume)
     }
+    /** One validated bulk read for reports; avoids reparsing the profile file
+     * once per catalogue entry on the UI thread. */
+    fun profileParameters(): Map<String,SpeechParameters> = synchronized(lock) {
+        readProfileParameters()
+    }
     fun update(locale: String, settings: LanguageSettings) = synchronized(lock) {
         val profile=Profiles.all.singleOrNull { it.locale==locale && it.id==settings.voiceId }
             ?: error("Голос не соответствует языку")

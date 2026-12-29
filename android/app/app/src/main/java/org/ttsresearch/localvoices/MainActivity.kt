@@ -14,6 +14,7 @@ import java.io.File
 
 class MainActivity: ComponentActivity() {
     private var preview: VoicePreview?=null
+    private var diagnosticsInProgress=false
     override fun onNewIntent(request: android.content.Intent) {
         super.onNewIntent(request)
         setIntent(request)
@@ -50,18 +51,30 @@ class MainActivity: ComponentActivity() {
         }
     }
     private fun shareDiagnostics() {
-        try {
-            val directory=File(cacheDir.canonicalFile,"diagnostic-share");PackChecks.plain(directory)
-            check(directory.exists() || directory.mkdirs())
-            val file=File(directory,"local-voices-diagnostics.json")
-            file.writeText(VoiceManager.get(this).diagnostics().toString(2))
-            val uri=androidx.core.content.FileProvider.getUriForFile(this,packageName+".diagnostics",file)
-            val share=android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-                type="application/json";putExtra(android.content.Intent.EXTRA_STREAM,uri)
-                clipData=android.content.ClipData.newUri(contentResolver,"Local Voices diagnostics",uri)
-                addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-            startActivity(android.content.Intent.createChooser(share,"Выберите, куда отправить диагностику"))
-        } catch(t: Exception) { android.util.Log.e("LocalVoices","Diagnostics export failed",t);VoiceManager.get(this).refresh(UiErrorMessages.operation("Ошибка экспорта диагностики")) }
+        if(diagnosticsInProgress) return
+        diagnosticsInProgress=true
+        android.widget.Toast.makeText(this,"Подготовка диагностики…",android.widget.Toast.LENGTH_SHORT).show()
+        VoiceManager.get(this).diagnosticsAsync({ report ->
+            try {
+                val directory=File(cacheDir.canonicalFile,"diagnostic-share");PackChecks.plain(directory)
+                check(directory.exists() || directory.mkdirs())
+                val file=File(directory,"local-voices-diagnostics.json")
+                file.writeText(report.toString(2))
+                val uri=androidx.core.content.FileProvider.getUriForFile(this,packageName+".diagnostics",file)
+                val share=android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                    type="application/json";putExtra(android.content.Intent.EXTRA_STREAM,uri)
+                    clipData=android.content.ClipData.newUri(contentResolver,"Local Voices diagnostics",uri)
+                    addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                startActivity(android.content.Intent.createChooser(share,"Выберите, куда отправить диагностику"))
+            } catch(t: Exception) {
+                android.util.Log.e("LocalVoices","Diagnostics export failed",t)
+                VoiceManager.get(this).refresh(UiErrorMessages.operation("Ошибка экспорта диагностики"))
+            } finally { diagnosticsInProgress=false }
+        }, { t ->
+            android.util.Log.e("LocalVoices","Diagnostics generation failed",t)
+            VoiceManager.get(this).refresh(UiErrorMessages.operation("Ошибка экспорта диагностики"))
+            diagnosticsInProgress=false
+        })
     }
 }
