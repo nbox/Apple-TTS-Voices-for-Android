@@ -2,7 +2,9 @@ name: Build and publish signed APK
 
 on:
   push:
+    branches: [main]
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,7 +17,60 @@ env:
   PREVIEW_REPOSITORY: nbox/Apple-TTS-Voices-for-Android
 
 jobs:
+  version-check:
+    name: Detect version bump
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      tag: ${{ steps.check.outputs.tag }}
+      should_build: ${{ steps.check.outputs.should_build }}
+      should_release: ${{ steps.check.outputs.should_release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare current and previous application version
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          version_from_file() {
+            sed -nE 's/.*onlineResearch -> "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' android/app/app/build.gradle.kts | head -1
+          }
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+            TAG_NAME="${GITHUB_REF_NAME}"
+            SHOULD_BUILD=true
+            SHOULD_RELEASE=true
+          else
+            VERSION="$(version_from_file)"
+            TAG_NAME="v${VERSION}"
+            SHOULD_BUILD=true
+            SHOULD_RELEASE=true
+            BEFORE_SHA="${{ github.event.before }}"
+            if [[ -n "${BEFORE_SHA}" && "${BEFORE_SHA}" != "0000000000000000000000000000000000000000" ]] &&
+               git show "${BEFORE_SHA}:android/app/app/build.gradle.kts" >/dev/null 2>&1; then
+              PREVIOUS_VERSION="$(git show "${BEFORE_SHA}:android/app/app/build.gradle.kts" | sed -nE 's/.*onlineResearch -> "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' | head -1)"
+              if [[ "${PREVIOUS_VERSION}" == "${VERSION}" ]]; then
+                SHOULD_BUILD=false
+                SHOULD_RELEASE=false
+              fi
+            fi
+            if git show-ref --tags --quiet "refs/tags/${TAG_NAME}"; then
+              SHOULD_RELEASE=false
+            fi
+          fi
+          [[ -n "${VERSION}" ]] || { echo "onlineResearch version not found" >&2; exit 1; }
+          {
+            echo "version=${VERSION}"
+            echo "tag=${TAG_NAME}"
+            echo "should_build=${SHOULD_BUILD}"
+            echo "should_release=${SHOULD_RELEASE}"
+          } >> "$GITHUB_OUTPUT"
+
   release:
+    needs: version-check
+    if: needs.version-check.outputs.should_build == 'true' && needs.version-check.outputs.should_release == 'true'
     runs-on: ubuntu-latest
     environment: release
     steps:
@@ -100,12 +155,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$GITHUB_REF_NAME" \
+          RELEASE_TAG="${{ needs.version-check.outputs.tag }}"
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" \
               --repo "$GITHUB_REPOSITORY" \
-              --title "Apple TTS Voices for Android $GITHUB_REF_NAME" \
+              --target "$GITHUB_SHA" \
+              --title "Apple TTS Voices for Android $RELEASE_TAG" \
               --notes "Automated signed ARM64 release."
-          gh release upload "$GITHUB_REF_NAME" \
+          gh release upload "$RELEASE_TAG" \
             dist/LocalVoices-*-arm64.apk \
             dist/LocalVoices-*-arm64.apk.sha256 \
             dist/build-report.json \
